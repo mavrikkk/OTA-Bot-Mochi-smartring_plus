@@ -96,12 +96,23 @@ int8_t touch_poll(uint32_t now) {
 	bool touching = count == 1 && (data[1] >> 6) != 1;
 	int16_t x = ((data[1] & 0x0F) << 8) | data[2];
 	int16_t y = ((data[3] & 0x0F) << 8) | data[4];
+#if MOCHI_DISPLAY_ST77916
+	if (touching) {
+		x -= MOCHI_PANEL_OFFSET_X;
+		y -= MOCHI_PANEL_OFFSET_Y;
+		if (x < 0) { x = 0; }
+		if (y < 0) { y = 0; }
+		if (x >= LCD_WIDTH) { x = LCD_WIDTH - 1; }
+		if (y >= LCD_HEIGHT) { y = LCD_HEIGHT - 1; }
+	}
+#else
 	if (touching && (x >= LCD_WIDTH || y >= LCD_HEIGHT)) {
 		s_pressed = false;
 		s_actions.cancel();
 		s_swipe.update(false, 0, 0, now);
 		return 0;
 	}
+#endif
 	if (s_flipped) {
 		x = int16_t(LCD_WIDTH - 1 - x);
 		y = int16_t(LCD_HEIGHT - 1 - y);
