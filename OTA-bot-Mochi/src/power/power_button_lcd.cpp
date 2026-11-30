@@ -1,6 +1,6 @@
 /**
  * @file power_button_lcd.cpp
- * @brief Original LCD 1.69 power latch and USB-powered light-sleep fallback.
+ * @brief Original LCD 1.69 power latch and SmartRing-Plus soft-off backend.
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 #include "power_button.h"
@@ -11,6 +11,33 @@
 #include <Arduino.h>
 #include <driver/gpio.h>
 #include <esp_sleep.h>
+
+#if MOCHI_BOARD_SMARTRING_PLUS
+
+bool power_button_init() {
+	// SmartRing-Plus: GPIO 47 must stay LOW while running; holding HIGH for 3.5s powers off.
+	pinMode(SYS_EN, OUTPUT);
+	digitalWrite(SYS_EN, LOW);
+	return true;
+}
+
+bool power_button_poll(uint32_t) {
+	// Hardware power button is wired directly to EC190707, not to an ESP32 GPIO.
+	return false;
+}
+
+bool power_button_preview(uint32_t) { return false; }
+
+bool power_button_prepare_sleep() { return true; }
+
+bool power_button_sleep() {
+	digitalWrite(SYS_EN, HIGH);
+	delay(3500);
+	digitalWrite(SYS_EN, LOW);
+	return true;
+}
+
+#else
 
 namespace {
 PowerButtonHold button;
@@ -45,4 +72,6 @@ bool power_button_sleep() {
 	// so use GPIO light-sleep wake rather than an impossible deep-sleep wake.
 	return esp_light_sleep_start() == ESP_OK;
 }
+
+#endif
 #endif
