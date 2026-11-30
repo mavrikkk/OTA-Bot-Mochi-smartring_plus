@@ -336,7 +336,7 @@ static void menu_tests() {
 	settings_menu_tap(210, 65);
 	settings_menu_tap(210, 65);
 	settings_menu_tap(20, 100);
-	assert(settings_get().language == 1 && strcmp(tr(Text::Settings), "IMPOSTAZIONI") == 0);
+	assert(settings_get().language == 1 && strcmp(tr(Text::Settings), "НАСТРОЙКИ") == 0);
 	settings_menu_tap(20, 202);
 	assert(!settings_get().route_large);
 	assert(settings_menu_scroll(1));
@@ -381,7 +381,7 @@ static void menu_tests() {
 	assert(settings_menu_scroll(1) && settings_menu_scroll(1));
 	assert(!settings_menu_scroll(1));
 	settings_menu_draw(&gfx);
-	assert(std::find(gfx.text.begin(), gfx.text.end(), "PROVA SUONI") != gfx.text.end());
+	assert(std::find(gfx.text.begin(), gfx.text.end(), "ТЕСТ ЗВУКА") != gfx.text.end());
 	unsigned int writes = test_flash_writes;
 	assert(settings_menu_tap(20, 200) == MenuAction::Changed);
 	assert(test_flash_writes == writes);
@@ -399,7 +399,7 @@ static void menu_tests() {
 	assert(settings_menu_tap(239, 221) == MenuAction::Changed);
 	assert(settings_menu_grid_open());
 	settings_menu_draw(&gfx);
-	assert(std::find(gfx.text.begin(), gfx.text.end(), "NEUTRO") != gfx.text.end());
+	assert(std::find(gfx.text.begin(), gfx.text.end(), "НЕЙТРАЛЬНО") != gfx.text.end());
 	// Column gutters and out-of-range columns stay inert.
 	assert(settings_menu_tap(118, 103) == MenuAction::None);
 	assert(settings_menu_tap(238, 100) == MenuAction::None);
