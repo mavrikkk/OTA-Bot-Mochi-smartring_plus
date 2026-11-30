@@ -21,9 +21,9 @@ const char *tr(Text key) { return tr_language(key, settings_get().language); }
 /** @brief Six task-based sections without consuming expression translation IDs. */
 const char *tr_settings_tab(uint8_t index) {
 	static const char *titles[][2] = {
-		{"LOOK", "ASPETTO"}, {"DISPLAY", "DISPLAY"}, {"FACES", "FACCE"},
-		{"SENSORS", "SENSORI"}, {"SOUND", "SUONI"}, {"CAR", "AUTO"}, {"SYSTEM", "SISTEMA"}
-	};
+	{"LOOK", "ВИД"}, {"DISPLAY", "ЭКРАН"}, {"FACES", "ЛИЦА"},
+	{"SENSORS", "ДАТЧИКИ"}, {"SOUND", "ЗВУК"}, {"CAR", "АВТО"}, {"SYSTEM", "СИСТЕМА"}
+};
 	return index < 7 ? titles[index][settings_get().language == 1 ? 1 : 0] : "?";
 }
 
@@ -105,25 +105,25 @@ const char *tr_choice(uint8_t group, uint8_t index) {
 	if (group == 2) { return tr_expression(index); }
 	if (group == 3 && index < 3) { return tr(animations[index]); }
 	if (group == 4 && index < FACE_FLOW_COUNT) {
-		static const char *modes[][2] = {
-			{"RETURN", "RITORNO"}, {"GROUP OF 5", "GRUPPO DI 5"},
-			{"SEQUENCE", "SEQUENZA"}, {"CONTINUOUS", "CONTINUA"}
-		};
-		return modes[index][settings_get().language == 1 ? 1 : 0];
-	}
-	if (group == 7 && index < OBD_GAUGES) {
-		static const char *gauges[][2] = {{"BAR", "BARRA"}, {"SHIFT LIGHT", "SHIFT LIGHT"}, {"DIAL", "QUADRANTE"}, {"NUMBER ONLY", "SOLO NUMERO"}};
-		return gauges[index][settings_get().language == 1 ? 1 : 0];
-	}
-	if (group == 6 && index < OBD_SLOT_CHOICES) {
-		static const char *slots[][2] = {
-			{"HIDDEN", "NASCOSTO"}, {"COOLANT", "ACQUA"}, {"THROTTLE", "GAS"}, {"FUEL", "BENZINA"},
-			{"BATTERY", "BATTERIA"}, {"INTAKE AIR", "ARIA ASPIRATA"}, {"ENGINE LOAD", "CARICO MOTORE"}, {"MANIFOLD KPA", "COLLETTORE KPA"},
-			{"TIMING ADVANCE", "ANTICIPO"}, {"SHORT FUEL TRIM", "CORREZ. BREVE"}, {"LONG FUEL TRIM", "CORREZ. LUNGA"},
-			{"O2 SENSOR V", "SONDA LAMBDA V"}, {"ECU VOLTAGE", "TENSIONE ECU"}, {"MAF G/S", "MAF G/S"},
-			{"OUTSIDE TEMP", "TEMP. ESTERNA"}, {"BAROMETER KPA", "BAROMETRO KPA"}, {"ENGINE RUN TIME", "MOTORE ACCESO"}
-		};
-		return slots[index][settings_get().language == 1 ? 1 : 0];
-	}
+	static const char *modes[][2] = {
+		{"RETURN", "ВОЗВРАТ"}, {"GROUP OF 5", "ГРУППА ПО 5"},
+		{"SEQUENCE", "ПО ПОРЯДКУ"}, {"CONTINUOUS", "НЕПРЕРЫВНО"}
+	};
+	return modes[index][settings_get().language == 1 ? 1 : 0];
+}
+if (group == 7 && index < OBD_GAUGES) {
+	static const char *gauges[][2] = {{"BAR", "ШКАЛА"}, {"SHIFT LIGHT", "ШИФТ-ЛАЙТ"}, {"DIAL", "ЦИФЕРБЛАТ"}, {"NUMBER ONLY", "ТОЛЬКО ЦИФРЫ"}};
+	return gauges[index][settings_get().language == 1 ? 1 : 0];
+}
+if (group == 6 && index < OBD_SLOT_CHOICES) {
+	static const char *slots[][2] = {
+		{"HIDDEN", "СКРЫТО"}, {"COOLANT", "ОЖ"}, {"THROTTLE", "ГАЗ"}, {"FUEL", "ТОПЛИВО"},
+		{"BATTERY", "АКБ"}, {"INTAKE AIR", "ВПУСК"}, {"ENGINE LOAD", "НАГРУЗКА"}, {"MANIFOLD KPA", "ДАВЛ. КПА"},
+		{"TIMING ADVANCE", "УОЗ"}, {"SHORT FUEL TRIM", "КРАТК. КОРР."}, {"LONG FUEL TRIM", "ДОЛГ. КОРР."},
+		{"O2 SENSOR V", "ЛЯМБДА В"}, {"ECU VOLTAGE", "НАПР. ЭБУ"}, {"MAF G/S", "ДМРВ Г/С"},
+		{"OUTSIDE TEMP", "ТЕМП. УЛИЦЫ"}, {"BAROMETER KPA", "БАРОМЕТР КПА"}, {"ENGINE RUN TIME", "ВРЕМЯ РАБОТЫ"}
+	};
+	return slots[index][settings_get().language == 1 ? 1 : 0];
+}
 	return "?";
 }
