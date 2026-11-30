@@ -1,6 +1,6 @@
 /**
  * @file i18n.h
- * @brief Compile-time English/Italian labels; user payloads and USB command names are unchanged.
+ * @brief Compile-time English/Russian labels; user payloads and USB command names are unchanged.
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 #pragma once
@@ -9,535 +9,535 @@
 #define UI_TRANSLATIONS(X) \
 	UI_COMPANION_TRANSLATIONS(X) \
 	X(Eyes, "MOCHI", "MOCHI") \
-	X(Clock, "CLOCK", "OROLOGIO") \
-	X(MusicVolume, "VOLUME", "VOLUME") \
-	X(Music, "MUSIC", "MUSICA") \
-	X(MusicConnect, "CONNECT YOUR PHONE", "CONNETTI IL TELEFONO") \
-	X(MusicWaiting, "MUSIC UNAVAILABLE", "MUSICA NON DISPONIBILE") \
-	X(MusicOpen, "OPEN A PLAYER ON PHONE", "APRI UN LETTORE SUL TELEFONO") \
-	X(MusicEmpty, "NO TRACK", "NESSUN BRANO") \
-	X(MusicPlaying, "PLAYING", "IN RIPRODUZIONE") \
-	X(Route, "ROUTE", "NAVIGAZIONE") \
-	X(Alerts, "ALERTS", "NOTIFICHE") \
-	X(Weather, "WEATHER", "METEO") \
-	X(Settings, "SETTINGS", "IMPOSTAZIONI") \
-	X(FirmwareUpdate, "FIRMWARE UPDATE", "AGGIORNA FIRMWARE") \
-	X(SdFirmware, "FIRMWARE FROM SD", "FIRMWARE DA SD") \
-	X(SdChecking, "CHECKING SD FIRMWARE", "CONTROLLO FIRMWARE SD") \
-	X(SdConfirm, "INSTALL THIS FIRMWARE?", "INSTALLARE FIRMWARE?") \
-	X(SdKeepPower, "KEEP POWER AND SD IN", "NON SPEGNERE / TOGLIERE SD") \
-	X(OtaWifi, "CONNECT TO WI-FI:", "CONNETTI AL WI-FI:") \
-	X(OtaPassword, "WI-FI PASSWORD:", "PASSWORD WI-FI:") \
-	X(OtaBrowser, "OPEN BROWSER:", "APRI NEL BROWSER:") \
-	X(OtaReady, "READY / 5 MIN TIMEOUT", "PRONTO / SCADE IN 5 MIN") \
-	X(OtaWriting, "WRITING / KEEP POWER ON", "SCRITTURA / NON SPEGNERE") \
-	X(OtaRestart, "VERIFIED / RESTARTING", "VERIFICATO / RIAVVIO") \
-	X(OtaScan, "SCAN TO JOIN WI-FI", "SCANSIONA PER WI-FI") \
-	X(OtaDetails, "DETAILS", "DETTAGLI") \
-	X(OtaQr, "WI-FI QR", "QR WI-FI") \
-	X(Desk, "DESK TOOLS", "SCRIVANIA") \
-	X(Games, "GAMES", "GIOCHI") \
-	X(GamesHint, "SWIPE DOWN: GAMES", "SCENDI: GIOCHI") \
-	X(Dice, "POLYHEDRAL DICE", "DADI POLIEDRICI") \
-	X(DiceShakeRoll, "SHAKE OR TAP: ROLL", "SCUOTI O TOCCA: LANCIA") \
+	X(Clock, "CLOCK", "ЧАСЫ") \
+	X(MusicVolume, "VOLUME", "ГРОМКОСТЬ") \
+	X(Music, "MUSIC", "МУЗЫКА") \
+	X(MusicConnect, "CONNECT YOUR PHONE", "ПОДКЛЮЧИТЕ ТЕЛЕФОН") \
+	X(MusicWaiting, "MUSIC UNAVAILABLE", "МУЗЫКА НЕДОСТУПНА") \
+	X(MusicOpen, "OPEN A PLAYER ON PHONE", "ОТКРОЙТЕ ПЛЕЕР НА ТЕЛ.") \
+	X(MusicEmpty, "NO TRACK", "НЕТ ТРЕКА") \
+	X(MusicPlaying, "PLAYING", "ИГРАЕТ") \
+	X(Route, "ROUTE", "МАРШРУТ") \
+	X(Alerts, "ALERTS", "УВЕДОМЛЕНИЯ") \
+	X(Weather, "WEATHER", "ПОГОДА") \
+	X(Settings, "SETTINGS", "НАСТРОЙКИ") \
+	X(FirmwareUpdate, "FIRMWARE UPDATE", "ОБНОВЛЕНИЕ ПО") \
+	X(SdFirmware, "FIRMWARE FROM SD", "ПРОШИВКА С SD") \
+	X(SdChecking, "CHECKING SD FIRMWARE", "ПРОВЕРКА ПО НА SD") \
+	X(SdConfirm, "INSTALL THIS FIRMWARE?", "УСТАНОВИТЬ ПРОШИВКУ?") \
+	X(SdKeepPower, "KEEP POWER AND SD IN", "НЕ ВЫКЛЮЧАЙТЕ И НЕ ВЫНИМ. SD") \
+	X(OtaWifi, "CONNECT TO WI-FI:", "ПОДКЛЮЧИТЕСЬ К WI-FI:") \
+	X(OtaPassword, "WI-FI PASSWORD:", "ПАРОЛЬ WI-FI:") \
+	X(OtaBrowser, "OPEN BROWSER:", "ОТКРОЙТЕ БРАУЗЕР:") \
+	X(OtaReady, "READY / 5 MIN TIMEOUT", "ГОТОВО / ТАЙМАУТ 5 МИН") \
+	X(OtaWriting, "WRITING / KEEP POWER ON", "ЗАПИСЬ / НЕ ВЫКЛЮЧАЙТЕ") \
+	X(OtaRestart, "VERIFIED / RESTARTING", "ПРОВЕРЕНО / ПЕРЕЗАГРУЗКА") \
+	X(OtaScan, "SCAN TO JOIN WI-FI", "СКАНИРУЙТЕ ДЛЯ WI-FI") \
+	X(OtaDetails, "DETAILS", "ДЕТАЛИ") \
+	X(OtaQr, "WI-FI QR", "WI-FI QR") \
+	X(Desk, "DESK TOOLS", "СТОЛ") \
+	X(Games, "GAMES", "ИГРЫ") \
+	X(GamesHint, "SWIPE DOWN: GAMES", "ВНИЗ: ИГРЫ") \
+	X(Dice, "POLYHEDRAL DICE", "КУБИКИ") \
+	X(DiceShakeRoll, "SHAKE OR TAP: ROLL", "ТРЯХНИ ИЛИ НАЖМИ: БРОСОК") \
 	X(FlappyBird, "FLAPPY BIRD", "FLAPPY BIRD") \
-	X(FlappyStart, "TAP TO START", "TOCCA PER INIZIARE") \
-	X(FlappyTap, "TAP TO FLAP", "TOCCA PER VOLARE") \
-	X(FlappyRetry, "GAME OVER / TAP TO RETRY", "HAI PERSO / TOCCA: RIPROVA") \
-	X(Drive, "DRIVE", "CRUSCOTTO") \
-	X(DriveLean, "LEAN", "PIEGA") \
-	X(DriveTrip, "TRIP", "VIAGGIO") \
-	X(DriveHubTitle, "DRIVE TOOLS", "STRUMENTI GUIDA") \
-	X(DriveBigLean, "BIG LEAN", "PIEGA GRANDE") \
-	X(DriveGMeter, "G-METER", "G-METER") \
-	X(DriveGraphTitle, "LEAN GRAPH", "GRAFICO PIEGA") \
-	X(DriveMore, "SWIPE DOWN: DRIVE TOOLS", "SCENDI: STRUMENTI GUIDA") \
-	X(DriveBack2, "SWIPE UP: DRIVE", "SALI: CRUSCOTTO") \
-	X(DriveForward, "FWD", "AVANTI") \
-	X(DriveBack, "BACK", "INDIETRO") \
+	X(FlappyStart, "TAP TO START", "НАЖМИ ДЛЯ СТАРТА") \
+	X(FlappyTap, "TAP TO FLAP", "НАЖМИ ДЛЯ ВЗМАХА") \
+	X(FlappyRetry, "GAME OVER / TAP TO RETRY", "КОНЕЦ / НАЖМИ: ПОВТОР") \
+	X(Drive, "DRIVE", "АВТО") \
+	X(DriveLean, "LEAN", "КРЕН") \
+	X(DriveTrip, "TRIP", "ПОЕЗДКА") \
+	X(DriveHubTitle, "DRIVE TOOLS", "ИНСТРУМЕНТЫ АВТО") \
+	X(DriveBigLean, "BIG LEAN", "БОЛЬШОЙ КРЕН") \
+	X(DriveGMeter, "G-METER", "G-МЕТР") \
+	X(DriveGraphTitle, "LEAN GRAPH", "ГРАФИК КРЕНА") \
+	X(DriveMore, "SWIPE DOWN: DRIVE TOOLS", "ВНИЗ: ИНСТРУМЕНТЫ АВТО") \
+	X(DriveBack2, "SWIPE UP: DRIVE", "ВВЕРХ: АВТО") \
+	X(DriveForward, "FWD", "ВПЕРЁД") \
+	X(DriveBack, "BACK", "НАЗАД") \
 	X(DriveObd, "OBD", "OBD") \
-	X(ObdIdle, "OBD: IDLE", "OBD: INATTIVO") \
-	X(ObdScanning, "SEARCHING BLE OBD DONGLE", "CERCO DONGLE OBD BLE") \
-	X(ObdConnecting, "CONNECTING TO DONGLE", "CONNESSIONE AL DONGLE") \
-	X(ObdStarting, "STARTING ELM327", "AVVIO ELM327") \
-	X(ObdLive, "OBD LIVE", "OBD ATTIVO") \
-	X(ObdNoEcu, "IGNITION OFF / NO ECU", "QUADRO SPENTO / NO ECU") \
-	X(ObdWater, "H2O ", "ACQUA ") \
-	X(ObdThrottle, "GAS ", "GAS ") \
-	X(ObdFuel, "FUEL ", "BENZ. ") \
-	X(ObdBattery, "BAT ", "BAT ") \
-	X(ObdIntake, "AIR ", "ARIA ") \
-	X(ObdLoad, "LOAD ", "CARICO ") \
-	X(ObdMap, "MAP ", "MAP ") \
-	X(ObdRpmMax, "MAX RPM x100", "GIRI MAX x100") \
-	X(ObdSlot1, "OBD VALUE 1", "VALORE OBD 1") \
-	X(ObdSlot2, "OBD VALUE 2", "VALORE OBD 2") \
-	X(ObdSlot3, "OBD VALUE 3", "VALORE OBD 3") \
-	X(ObdSlot4, "OBD VALUE 4", "VALORE OBD 4") \
-	X(ObdGauge, "RPM GAUGE", "STILE CONTAGIRI") \
-	X(AlertSeconds, "ALERT TIME (S)", "DURATA AVVISI (S)") \
-	X(HomeSeconds, "BACK TO EYES (S, 0=OFF)", "TORNA AGLI OCCHI (S, 0=MAI)") \
-	X(ObdMil, "CHECK ENGINE ", "SPIA MOTORE ") \
-	X(ObdNoFaults, "NO STORED FAULTS", "NESSUN GUASTO") \
-	X(ObdOff, "OBD SCAN OFF (SETTINGS)", "OBD SPENTO (IMPOSTAZ.)") \
-	X(ObdScan, "OBD DONGLE SCAN", "RICERCA DONGLE OBD") \
-	X(DriveLegend, "LEAN / LATERAL G", "PIEGA / G LATERALE") \
-	X(DriveHint, "HOLD STILL TO ZERO", "TIENI FERMO PER AZZERARE") \
-	X(DriveZero, "ZERO", "AZZERA") \
-	X(DiceRoll, "ROLL", "LANCIA") \
-	X(DiceTotal, "TOTAL", "TOTALE") \
-	X(DiceFirst, "DIE 1", "DADO 1") \
-	X(DiceCritical, "CRITICAL", "CRITICO") \
-	X(DiceFumble, "FUMBLE", "FALLITO") \
-	X(BigClock, "BIG CLOCK", "OROLOGIO GRANDE") \
-	X(Overview, "DESK OVERVIEW", "RIEPILOGO") \
-	X(Timer, "FOCUS TIMER", "TIMER") \
-	X(Device, "DEVICE STATUS", "STATO DISPOSITIVO") \
-	X(Pong, "PONG", "PONG") \
-	X(AnalogClock, "ANALOG CLOCK", "OROLOGIO ANALOGICO") \
-	X(Tris, "TIC TAC TOE", "TRIS") \
-	X(TrisTurn, "YOUR TURN / X", "TOCCA A TE / X") \
-	X(TrisThinking, "MOCHI THINKS / O", "MOCHI PENSA / O") \
-	X(TrisWin, "YOU WIN!", "HAI VINTO!") \
-	X(TrisLose, "MOCHI WINS!", "VINCE MOCHI!") \
-	X(TrisDraw, "DRAW", "PAREGGIO") \
-	X(TrisNew, "NEW GAME", "NUOVA PARTITA") \
-	X(PongHint, "TAP TO MOVE LEFT PADDLE", "TOCCA: MUOVI RACCHETTA") \
-	X(CallTitle, "PHONE CALL", "CHIAMATA") \
-	X(CallTag, "CALL", "TEL") \
-	X(Quiet, "ALL QUIET FOR NOW", "NESSUNA NOTIFICA") \
-	X(AlertHint, "ALERTS APPEAR HERE", "LE NOTIFICHE APPAIONO QUI") \
-	X(Dismiss, "CLEAR", "TOGLI") \
-	X(CalibrateImu, "IMU ZERO", "ZERO IMU") \
-	X(Calibrating, "KEEP STILL", "FERMO") \
-	X(Calibrate, "CALIBRATE", "CALIBRA") \
-	X(Calibrated, "READY", "PRONTO") \
-	X(AutoRotate, "AUTO ROTATE", "AUTO RUOTA") \
-	X(Phone, "PHONE", "TELEFONO") \
-	X(Incoming, "INCOMING CALL", "CHIAMATA IN ARRIVO") \
-	X(UnknownCaller, "UNKNOWN CALLER", "NUMERO SCONOSCIUTO") \
-	X(AnswerPhone, "ANSWER ON YOUR PHONE", "RISPONDI DAL TELEFONO") \
-	X(NoRoute, "NO ACTIVE ROUTE", "NESSUN PERCORSO") \
-	X(RouteHint, "START A ROUTE ON PHONE", "AVVIA IL PERCORSO SUL TELEFONO") \
-	X(WeatherMissing, "WEATHER NOT SYNCED", "METEO NON SINCRONIZZATO") \
-	X(WeatherHint, "ENABLE WEATHER IN CHRONOS", "ATTIVA METEO IN CHRONOS") \
-	X(ForecastPending, "FORECAST PENDING", "PREVISIONI IN ATTESA") \
-	X(Stale, "STALE / OPEN CHRONOS", "DATI VECCHI / APRI CHRONOS") \
-	X(Updated, "UPDATED ", "AGGIORNATO ") \
-	X(SyncWeather, "SYNC / REFRESH", "SINCRONIZZA / AGGIORNA") \
-	X(LocalTime, "LOCAL TIME", "ORA LOCALE") \
-	X(PhoneSync, "PHONE SYNC", "SYNC TELEFONO") \
-	X(Waiting, "WAITING", "IN ATTESA") \
-	X(OpenChronos, "OPEN CHRONOS", "APRI CHRONOS") \
-	X(OpenSync, "OPEN CHRONOS TO SYNC", "APRI CHRONOS PER SYNC") \
-	X(TimeUnavailable, "TIME UNAVAILABLE", "ORA NON DISPONIBILE") \
-	X(Connected, "PHONE CONNECTED", "TELEFONO CONNESSO") \
-	X(Offline, "PHONE OFFLINE", "TELEFONO SCOLLEGATO") \
-	X(BackClock, "BACK TO CLOCK", "TORNA ALL'OROLOGIO") \
-	X(BackDesk, "BACK TO DESK", "TORNA ALLA SCRIVANIA") \
-	X(TimerMenu, "TIMER / POMODORO", "TIMER / POMODORO") \
-	X(DoneQuiet, "DONE", "FINE") \
-	X(Rest, "REST", "PAUSA") \
-	X(Focus, "FOCUS", "CONCENTRAZIONE") \
-	X(Pause, "PAUSE", "PAUSA") \
-	X(Start, "START", "AVVIA") \
-	X(Reset, "RESET", "AZZERA") \
-	X(Tally, "TALLY", "CONTATORE") \
-	X(Score, "SCOREBOARD", "PUNTEGGIO") \
-	X(TallyHint, "TAP TO COUNT", "TOCCA PER CONTARE") \
-	X(Timer5, "5 MIN", "5 MIN") \
-	X(Timer15, "15 MIN", "15 MIN") \
-	X(Pomodoro, "POMODORO 25/5", "POMODORO 25/5") \
-	X(TimerTea, "TEA 3 MIN", "TE 3 MIN") \
-	X(TimerPasta, "PASTA 10 MIN", "PASTA 10 MIN") \
-	X(TimerBreak, "BREAK EVERY 30", "PAUSA OGNI 30") \
-	X(TimerCustom, "CUSTOM", "PERSONALIZZATO") \
-	X(BreakTitle, "TIME FOR A BREAK", "FAI UNA PAUSA") \
-	X(BreakHint, "Stand up, stretch, drink some water.", "Alzati, sgranchisciti, bevi un po' d'acqua.") \
-	X(Stopwatch, "STOPWATCH", "CRONOMETRO") \
-	X(Elapsed, "ELAPSED", "TRASCORSO") \
-	X(BleConnected, "BLE: CONNECTED", "BLE: CONNESSO") \
-	X(BleOffline, "BLE: OFFLINE", "BLE: SCOLLEGATO") \
-	X(LightPrefix, "LIGHT: ", "LUCE: ") \
-	X(ImuReady, "IMU: READY", "IMU: PRONTO") \
-	X(ImuMissing, "IMU: UNAVAILABLE", "IMU: NON DISPONIBILE") \
-	X(ClockSynced, "CLOCK: SYNCED", "OROLOGIO: SINCRONIZZATO") \
-	X(ClockWaiting, "CLOCK: WAITING", "OROLOGIO: IN ATTESA") \
-	X(PrefsUnsaved, "PREFERENCES: UNSAVED", "PREFERENZE: NON SALVATE") \
-	X(PrefsSaved, "PREFERENCES: SAVED", "PREFERENZE: SALVATE") \
-	X(BatteryPrefix, "BATTERY: ", "BATTERIA: ") \
-	X(BatteryMissing, "NOT MEASURED", "NON MISURATA") \
-	X(ViewLarge, "VIEW: LARGE / TAP DETAILS", "GRANDE / TOCCA: DETTAGLI") \
-	X(ViewDetails, "VIEW: DETAILS / TAP LARGE", "DETTAGLI / TOCCA: GRANDE") \
-	X(LookTab, "LOOK", "OCCHI") \
-	X(LightTab, "LIGHT", "LUCE") \
-	X(DriveTab, "DRIVE", "AUTO") \
-	X(MoveTab, "MOVE", "ANIM") \
-	X(AudioTab, "AUDIO", "AUDIO") \
-	X(EyesLabel, "EYES", "OCCHI") \
-	X(ColorLabel, "COLOR", "COLORE") \
-	X(MoodLabel, "MOOD", "ESPRESSIONE") \
-	X(RouteDefault, "ROUTE DEFAULT", "NAV PREDEF.") \
-	X(Large, "LARGE", "GRANDE") \
-	X(Details, "DETAILS", "DETTAGLI") \
-	X(DayLevel, "DAY LEVEL", "LUCE GIORNO") \
-	X(NightAuto, "AUTO NIGHT", "NOTTE AUTOMATICA") \
-	X(NightStart, "NIGHT STARTS", "INIZIO NOTTE") \
-	X(NightEnd, "NIGHT ENDS", "FINE NOTTE") \
-	X(NightManual, "MANUAL NIGHT", "NOTTE MANUALE") \
-	X(Night, "NIGHT", "NOTTE") \
-	X(NightLevel, "NIGHT LEVEL", "LUCE NOTTE") \
-	X(IdleDim, "IDLE DIM", "LUCE INATTIVA") \
-	X(ScreenFlip, "SCREEN FLIP", "RUOTA SCHERMO") \
-	X(Dashboard, "DASHBOARD", "DASHBOARD") \
-	X(Shake, "SHAKE DIZZY", "SCOSSA") \
-	X(RandomMood, "RANDOM MOOD", "FACCE CASUALI") \
-	X(ImuMood, "IMU MOOD", "FACCE IMU") \
-	X(Animation, "ANIMATION", "ANIMAZIONE") \
-	X(Language, "LANGUAGE", "LINGUA") \
-	X(MotionHint, "DASHBOARD/NIGHT: CALMER", "AUTO/NOTTE: MOVIMENTI RIDOTTI") \
-	X(SoundSd, "SD SOUNDS", "SUONI DA SD") \
-	X(Sound, "SOUND", "SUONI") \
-	X(Level, "LEVEL", "LIVELLO") \
-	X(NightMute, "NIGHT MUTE", "MUTO NOTTE") \
-	X(SoundOptions, "SOUND OPTIONS", "OPZIONI SUONI") \
-	X(TestSound, "TEST SOUND", "PROVA SUONI") \
-	X(Test, "TEST", "PROVA") \
-	X(Open, "OPEN", "APRI") \
-	X(Faces, "FACES", "FACCE") \
-	X(FaceLibrary, "FACE LIBRARY", "LIBRERIA FACCE") \
-	X(Favorites, "FAVORITES", "PREFERITE") \
-	X(EditFavorites, "EDIT FAVORITES", "MODIFICA PREFERITE") \
-	X(NoFavorites, "NO FAVORITES ENABLED", "NESSUNA PREFERITA ATTIVA") \
-	X(KeepOneFace, "KEEP ONE FACE", "TIENI UNA FACCIA") \
-	X(Enabled, "ENABLED", "ATTIVE") \
-	X(FacesWifi, "WI-FI SETTINGS", "IMPOSTAZIONI WI-FI") \
-	X(FacesReady, "SETTINGS IN BROWSER", "MODIFICA DAL BROWSER") \
-	X(WebSettings, "WI-FI SETTINGS", "IMPOSTAZIONI WI-FI") \
-	X(WebScan, "SCAN TO OPEN SETTINGS", "SCANSIONA PER IMPOSTAZIONI") \
-	X(WebSameWifi, "USE THE SAME WI-FI", "USA LO STESSO WI-FI") \
-	X(WebAuthorize, "SCAN QR TO AUTHORIZE", "SCANSIONA QR PER ACCEDERE") \
-	X(WebQr, "WEB QR", "QR WEB") \
-	X(WeatherStaleWifi, "STALE / CHECK WI-FI", "DATI VECCHI / WI-FI") \
-	X(TimerLabel, "TIMER", "TIMER") \
-	X(CallsAlerts, "ALERTS / CALLS", "AVVISI / TEL.") \
-	X(Ambient, "AMBIENT", "SPONTANEI") \
-	X(Charging, "CHARGING", "RICARICA") \
-	X(On, "ON", "SI") \
-	X(Off, "OFF", "NO") \
-	X(Save, "SAVE", "SALVA") \
-	X(Saved, "SAVED", "SALVATO") \
-	X(ChangesSaved, "Changes saved", "Modifiche salvate") \
-	X(Font, "Font", "Font") \
-	X(Failed, "FAILED", "ERRORE") \
-	X(EyesButton, "EYES", "OCCHI") \
-	X(Back, "BACK", "INDIETRO") \
-	X(Normal, "NORMAL", "NORMALE") \
-	X(Flipped, "FLIPPED", "GIRATO") \
+	X(ObdIdle, "OBD: IDLE", "OBD: ОЖИДАНИЕ") \
+	X(ObdScanning, "SEARCHING BLE OBD DONGLE", "ПОИСК BLE OBD АДАПТЕРА") \
+	X(ObdConnecting, "CONNECTING TO DONGLE", "ПОДКЛЮЧЕНИЕ К OBD") \
+	X(ObdStarting, "STARTING ELM327", "ЗАПУСК ELM327") \
+	X(ObdLive, "OBD LIVE", "OBD АКТИВЕН") \
+	X(ObdNoEcu, "IGNITION OFF / NO ECU", "ЗАЖИГАНИЕ ВЫКЛ / НЕТ ЭБУ") \
+	X(ObdWater, "H2O ", "ОЖ ") \
+	X(ObdThrottle, "GAS ", "ГАЗ ") \
+	X(ObdFuel, "FUEL ", "ТОПЛ. ") \
+	X(ObdBattery, "BAT ", "АКБ ") \
+	X(ObdIntake, "AIR ", "ВПУСК ") \
+	X(ObdLoad, "LOAD ", "НАГР. ") \
+	X(ObdMap, "MAP ", "ДАВЛ. ") \
+	X(ObdRpmMax, "MAX RPM x100", "МАКС ОБ/М x100") \
+	X(ObdSlot1, "OBD VALUE 1", "OBD СЛОТ 1") \
+	X(ObdSlot2, "OBD VALUE 2", "OBD СЛОТ 2") \
+	X(ObdSlot3, "OBD VALUE 3", "OBD СЛОТ 3") \
+	X(ObdSlot4, "OBD VALUE 4", "OBD СЛОТ 4") \
+	X(ObdGauge, "RPM GAUGE", "СТИЛЬ ТАХОМЕТРА") \
+	X(AlertSeconds, "ALERT TIME (S)", "ВРЕМЯ УВЕД. (С)") \
+	X(HomeSeconds, "BACK TO EYES (S, 0=OFF)", "НАЗАД К ГЛАЗАМ (С, 0=ВЫКЛ)") \
+	X(ObdMil, "CHECK ENGINE ", "ЧЕК ДВИГ. ") \
+	X(ObdNoFaults, "NO STORED FAULTS", "ОШИБОК НЕТ") \
+	X(ObdOff, "OBD SCAN OFF (SETTINGS)", "OBD ВЫКЛ (НАСТРОЙКИ)") \
+	X(ObdScan, "OBD DONGLE SCAN", "ПОИСК OBD АДАПТЕРА") \
+	X(DriveLegend, "LEAN / LATERAL G", "КРЕН / БОК. G") \
+	X(DriveHint, "HOLD STILL TO ZERO", "УДЕРЖИВАЙ ДЛЯ СБРОСА") \
+	X(DriveZero, "ZERO", "НОЛЬ") \
+	X(DiceRoll, "ROLL", "БРОСОК") \
+	X(DiceTotal, "TOTAL", "ИТОГО") \
+	X(DiceFirst, "DIE 1", "КУБИК 1") \
+	X(DiceCritical, "CRITICAL", "КРИТ") \
+	X(DiceFumble, "FUMBLE", "ПРОМАХ") \
+	X(BigClock, "BIG CLOCK", "БОЛЬШИЕ ЧАСЫ") \
+	X(Overview, "DESK OVERVIEW", "СВОДКА") \
+	X(Timer, "FOCUS TIMER", "ТАЙМЕР") \
+	X(Device, "DEVICE STATUS", "СТАТУС УСТРОЙСТВА") \
+	X(Pong, "PONG", "ПОНГ") \
+	X(AnalogClock, "ANALOG CLOCK", "СТРЕЛОЧНЫЕ ЧАСЫ") \
+	X(Tris, "TIC TAC TOE", "КРЕСТИКИ-НОЛИКИ") \
+	X(TrisTurn, "YOUR TURN / X", "ТВОЙ ХОД / X") \
+	X(TrisThinking, "MOCHI THINKS / O", "MOCHI ДУМАЕТ / O") \
+	X(TrisWin, "YOU WIN!", "ТЫ ПОБЕДИЛ!") \
+	X(TrisLose, "MOCHI WINS!", "ПОБЕДИЛ MOCHI!") \
+	X(TrisDraw, "DRAW", "НИЧЬЯ") \
+	X(TrisNew, "NEW GAME", "НОВАЯ ИГРА") \
+	X(PongHint, "TAP TO MOVE LEFT PADDLE", "НАЖМИ: ДВИГАТЬ РАКЕТКУ") \
+	X(CallTitle, "PHONE CALL", "ЗВОНОК") \
+	X(CallTag, "CALL", "ТЕЛ") \
+	X(Quiet, "ALL QUIET FOR NOW", "УВЕДОМЛЕНИЙ НЕТ") \
+	X(AlertHint, "ALERTS APPEAR HERE", "УВЕДОМЛЕНИЯ ПОЯВЯТСЯ ЗДЕСЬ") \
+	X(Dismiss, "CLEAR", "ОЧИСТИТЬ") \
+	X(CalibrateImu, "IMU ZERO", "НОЛЬ IMU") \
+	X(Calibrating, "KEEP STILL", "НЕ ДВИГАЙ") \
+	X(Calibrate, "CALIBRATE", "КАЛИБРОВКА") \
+	X(Calibrated, "READY", "ГОТОВО") \
+	X(AutoRotate, "AUTO ROTATE", "АВТОПОВОРОТ") \
+	X(Phone, "PHONE", "ТЕЛЕФОН") \
+	X(Incoming, "INCOMING CALL", "ВХОДЯЩИЙ ЗВОНОК") \
+	X(UnknownCaller, "UNKNOWN CALLER", "НЕИЗВЕСТНЫЙ НОМЕР") \
+	X(AnswerPhone, "ANSWER ON YOUR PHONE", "ОТВЕТЬТЕ НА ТЕЛЕФОНЕ") \
+	X(NoRoute, "NO ACTIVE ROUTE", "НЕТ МАРШРУТА") \
+	X(RouteHint, "START A ROUTE ON PHONE", "ЗАПУСТИТЕ МАРШРУТ НА ТЕЛ.") \
+	X(WeatherMissing, "WEATHER NOT SYNCED", "ПОГОДА НЕ СИНХР.") \
+	X(WeatherHint, "ENABLE WEATHER IN CHRONOS", "ВКЛ. ПОГОДУ В CHRONOS") \
+	X(ForecastPending, "FORECAST PENDING", "ОЖИДАНИЕ ПРОГНОЗА") \
+	X(Stale, "STALE / OPEN CHRONOS", "УСТАРЕЛО / ОТКР. CHRONOS") \
+	X(Updated, "UPDATED ", "ОБНОВЛЕНО ") \
+	X(SyncWeather, "SYNC / REFRESH", "ОБНОВИТЬ") \
+	X(LocalTime, "LOCAL TIME", "МЕСТНОЕ ВРЕМЯ") \
+	X(PhoneSync, "PHONE SYNC", "СИНХР. ТЕЛ.") \
+	X(Waiting, "WAITING", "ОЖИДАНИЕ") \
+	X(OpenChronos, "OPEN CHRONOS", "ОТКР. CHRONOS") \
+	X(OpenSync, "OPEN CHRONOS TO SYNC", "ОТКР. CHRONOS ДЛЯ СИНХР.") \
+	X(TimeUnavailable, "TIME UNAVAILABLE", "ВРЕМЯ НЕДОСТУПНО") \
+	X(Connected, "PHONE CONNECTED", "ТЕЛЕФОН ПОДКЛЮЧЁН") \
+	X(Offline, "PHONE OFFLINE", "ТЕЛЕФОН ОТКЛЮЧЁН") \
+	X(BackClock, "BACK TO CLOCK", "НАЗАД К ЧАСАМ") \
+	X(BackDesk, "BACK TO DESK", "НАЗАД НА СТОЛ") \
+	X(TimerMenu, "TIMER / POMODORO", "ТАЙМЕР / ПОМОДОРО") \
+	X(DoneQuiet, "DONE", "ГОТОВО") \
+	X(Rest, "REST", "ОТДЫХ") \
+	X(Focus, "FOCUS", "ФОКУС") \
+	X(Pause, "PAUSE", "ПАУЗА") \
+	X(Start, "START", "СТАРТ") \
+	X(Reset, "RESET", "СБРОС") \
+	X(Tally, "TALLY", "СЧЁТЧИК") \
+	X(Score, "SCOREBOARD", "ТАБЛО") \
+	X(TallyHint, "TAP TO COUNT", "НАЖМИ ДЛЯ ПОДСЧЁТА") \
+	X(Timer5, "5 MIN", "5 МИН") \
+	X(Timer15, "15 MIN", "15 МИН") \
+	X(Pomodoro, "POMODORO 25/5", "ПОМОДОРО 25/5") \
+	X(TimerTea, "TEA 3 MIN", "ЧАЙ 3 МИН") \
+	X(TimerPasta, "PASTA 10 MIN", "ПАСТА 10 МИН") \
+	X(TimerBreak, "BREAK EVERY 30", "ПЕРЕРЫВ КАЖДЫЕ 30") \
+	X(TimerCustom, "CUSTOM", "СВОЙ") \
+	X(BreakTitle, "TIME FOR A BREAK", "ВРЕМЯ ПЕРЕРЫВА") \
+	X(BreakHint, "Stand up, stretch, drink some water.", "Встань, разомнись, попей воды.") \
+	X(Stopwatch, "STOPWATCH", "СЕКУНДОМЕР") \
+	X(Elapsed, "ELAPSED", "ПРОШЛО") \
+	X(BleConnected, "BLE: CONNECTED", "BLE: ПОДКЛЮЧЁН") \
+	X(BleOffline, "BLE: OFFLINE", "BLE: ОТКЛЮЧЁН") \
+	X(LightPrefix, "LIGHT: ", "ЯРКОСТЬ: ") \
+	X(ImuReady, "IMU: READY", "IMU: ГОТОВ") \
+	X(ImuMissing, "IMU: UNAVAILABLE", "IMU: НЕДОСТУПЕН") \
+	X(ClockSynced, "CLOCK: SYNCED", "ЧАСЫ: СИНХР.") \
+	X(ClockWaiting, "CLOCK: WAITING", "ЧАСЫ: ОЖИДАНИЕ") \
+	X(PrefsUnsaved, "PREFERENCES: UNSAVED", "НАСТРОЙКИ: НЕ СОХР.") \
+	X(PrefsSaved, "PREFERENCES: SAVED", "НАСТРОЙКИ: СОХРАНЕНЫ") \
+	X(BatteryPrefix, "BATTERY: ", "БАТАРЕЯ: ") \
+	X(BatteryMissing, "NOT MEASURED", "НЕ ИЗМЕРЕНА") \
+	X(ViewLarge, "VIEW: LARGE / TAP DETAILS", "КРУПНО / НАЖМИ: ДЕТАЛИ") \
+	X(ViewDetails, "VIEW: DETAILS / TAP LARGE", "ДЕТАЛИ / НАЖМИ: КРУПНО") \
+	X(LookTab, "LOOK", "ВИД") \
+	X(LightTab, "LIGHT", "СВЕТ") \
+	X(DriveTab, "DRIVE", "АВТО") \
+	X(MoveTab, "MOVE", "ДВИЖ.") \
+	X(AudioTab, "AUDIO", "ЗВУК") \
+	X(EyesLabel, "EYES", "ГЛАЗА") \
+	X(ColorLabel, "COLOR", "ЦВЕТ") \
+	X(MoodLabel, "MOOD", "ЭМОЦИЯ") \
+	X(RouteDefault, "ROUTE DEFAULT", "ВИД МАРШРУТА") \
+	X(Large, "LARGE", "КРУПНО") \
+	X(Details, "DETAILS", "ДЕТАЛИ") \
+	X(DayLevel, "DAY LEVEL", "ЯРКОСТЬ ДНЁМ") \
+	X(NightAuto, "AUTO NIGHT", "АВТО НОЧЬ") \
+	X(NightStart, "NIGHT STARTS", "НАЧАЛО НОЧИ") \
+	X(NightEnd, "NIGHT ENDS", "КОНЕЦ НОЧИ") \
+	X(NightManual, "MANUAL NIGHT", "НОЧНОЙ РЕЖИМ") \
+	X(Night, "NIGHT", "НОЧЬ") \
+	X(NightLevel, "NIGHT LEVEL", "ЯРКОСТЬ НОЧЬЮ") \
+	X(IdleDim, "IDLE DIM", "ЗАТУХАНИЕ") \
+	X(ScreenFlip, "SCREEN FLIP", "ПЕРЕВОРОТ ЭКРАНА") \
+	X(Dashboard, "DASHBOARD", "ПАНЕЛЬ АВТО") \
+	X(Shake, "SHAKE DIZZY", "ТРЯСКА") \
+	X(RandomMood, "RANDOM MOOD", "СЛУЧ. ЭМОЦИИ") \
+	X(ImuMood, "IMU MOOD", "ЭМОЦИИ IMU") \
+	X(Animation, "ANIMATION", "АНИМАЦИЯ") \
+	X(Language, "LANGUAGE", "ЯЗЫК") \
+	X(MotionHint, "DASHBOARD/NIGHT: CALMER", "АВТО/НОЧЬ: СПОКОЙНЕЕ") \
+	X(SoundSd, "SD SOUNDS", "ЗВУКИ С SD") \
+	X(Sound, "SOUND", "ЗВУК") \
+	X(Level, "LEVEL", "ГРОМКОСТЬ") \
+	X(NightMute, "NIGHT MUTE", "ТИШИНА НОЧЬЮ") \
+	X(SoundOptions, "SOUND OPTIONS", "ОПЦИИ ЗВУКА") \
+	X(TestSound, "TEST SOUND", "ТЕСТ ЗВУКА") \
+	X(Test, "TEST", "ТЕСТ") \
+	X(Open, "OPEN", "ОТКРЫТЬ") \
+	X(Faces, "FACES", "ЛИЦА") \
+	X(FaceLibrary, "FACE LIBRARY", "БИБЛИОТЕКА ЛИЦ") \
+	X(Favorites, "FAVORITES", "ИЗБРАННОЕ") \
+	X(EditFavorites, "EDIT FAVORITES", "РЕД. ИЗБРАННОЕ") \
+	X(NoFavorites, "NO FAVORITES ENABLED", "НЕТ ИЗБРАННЫХ") \
+	X(KeepOneFace, "KEEP ONE FACE", "ОСТАВЬТЕ ХОТЯ БЫ ОДНО") \
+	X(Enabled, "ENABLED", "ВКЛЮЧЕНЫ") \
+	X(FacesWifi, "WI-FI SETTINGS", "НАСТРОЙКИ WI-FI") \
+	X(FacesReady, "SETTINGS IN BROWSER", "НАСТРОЙКИ В БРАУЗЕРЕ") \
+	X(WebSettings, "WI-FI SETTINGS", "НАСТРОЙКИ WI-FI") \
+	X(WebScan, "SCAN TO OPEN SETTINGS", "СКАНИРУЙТЕ ДЛЯ НАСТРОЕК") \
+	X(WebSameWifi, "USE THE SAME WI-FI", "ИСПОЛЬЗУЙТЕ ТОТ ЖЕ WI-FI") \
+	X(WebAuthorize, "SCAN QR TO AUTHORIZE", "СКАНИРУЙТЕ QR ДЛЯ ВХОДА") \
+	X(WebQr, "WEB QR", "ВЕБ QR") \
+	X(WeatherStaleWifi, "STALE / CHECK WI-FI", "УСТАРЕЛО / WI-FI") \
+	X(TimerLabel, "TIMER", "ТАЙМЕР") \
+	X(CallsAlerts, "ALERTS / CALLS", "УВЕД. / ЗВОНКИ") \
+	X(Ambient, "AMBIENT", "ФОНОВЫЕ") \
+	X(Charging, "CHARGING", "ЗАРЯДКА") \
+	X(On, "ON", "ВКЛ") \
+	X(Off, "OFF", "ВЫКЛ") \
+	X(Save, "SAVE", "СОХРАНИТЬ") \
+	X(Saved, "SAVED", "СОХРАНЕНО") \
+	X(ChangesSaved, "Changes saved", "Изменения сохранены") \
+	X(Font, "Font", "Шрифт") \
+	X(Failed, "FAILED", "ОШИБКА") \
+	X(EyesButton, "EYES", "ГЛАЗА") \
+	X(Back, "BACK", "НАЗАД") \
+	X(Normal, "NORMAL", "ОБЫЧНЫЙ") \
+	X(Flipped, "FLIPPED", "ПЕРЕВЁРНУТ") \
 	X(Mochi, "MOCHI", "MOCHI") \
 	X(Bloub, "BLOUB", "BLOUB") \
-	X(Trapez, "TRAPEZ", "TRAPEZ") \
-	X(Anime, "ANIME", "ANIME") \
-	X(Kitsune, "KITSUNE", "KITSUNE") \
-	X(Drl, "HEADLIGHT DRL", "FARI DRL") \
-	X(Pixel, "PIXEL", "PIXEL") \
-	X(Round, "ROUND", "TONDI") \
-	X(Visor, "VISOR", "VISIERA") \
-	X(White, "WHITE", "BIANCO") \
-	X(Mint, "MINT", "MENTA") \
-	X(Cyan, "CYAN", "CIANO") \
-	X(Amber, "AMBER", "AMBRA") \
-	X(Pink, "PINK", "ROSA") \
-	X(Blue, "BLUE", "BLU") \
-	X(ExprNeutral, "NEUTRAL", "NEUTRO") \
-	X(ExprHappy, "HAPPY", "FELICE") \
-	X(ExprSad, "SAD", "TRISTE") \
-	X(ExprAngry, "ANGRY", "ARRABBIATO") \
-	X(ExprSurprised, "SURPRISED", "SORPRESO") \
-	X(ExprSleepy, "SLEEPY", "ASSONNATO") \
-	X(ExprLove, "LOVE", "AMORE") \
-	X(ExprDizzy, "DIZZY", "GIRATO") \
-	X(ExprGlee, "GLEE", "GIOIA") \
-	X(ExprWorried, "WORRIED", "INQUIETO") \
-	X(ExprFocused, "FOCUSED", "ATTENTO") \
-	X(ExprAnnoyed, "ANNOYED", "SECCATO") \
-	X(ExprSkeptic, "SKEPTIC", "SCETTICO") \
-	X(ExprFrustrated, "FRUSTRATED", "FRUSTRATO") \
-	X(ExprUnimpressed, "UNIMPRESSED", "NOIOSO") \
-	X(ExprSuspicious, "SUSPICIOUS", "SOSPETTOSO") \
-	X(ExprSquint, "SQUINT", "STRIZZATA") \
-	X(ExprFurious, "FURIOUS", "FURIOSO") \
-	X(ExprScared, "SCARED", "SPAVENTATO") \
-	X(ExprAwe, "AWE", "STUPORE") \
-	X(ExprSleepyEyes, "SLEEPY EYES", "ASSONNATI") \
-	X(ExprSadDown, "SAD DOWN", "TRISTE GIU") \
-	X(ExprSadUp, "SAD UP", "TRISTE SU") \
-	X(ExprExcited, "EXCITED", "ESALTATO") \
-	X(ExprTerrified, "TERRIFIED", "TERRORE") \
-	X(ExprDisgusted, "DISGUSTED", "DISGUSTATO") \
-	X(ExprShy, "SHY", "TIMIDO") \
-	X(ExprProud, "PROUD", "ORGOGLIOSO") \
-	X(ExprTired, "TIRED", "STANCO") \
-	X(ExprGrin, "GRIN", "GHIGNO") \
-	X(ExprPanicked, "PANICKED", "IN PANICO") \
-	X(ExprGlum, "GLUM", "MESTO") \
-	X(ExprSmug, "SMUG", "SDEGNO") \
-	X(ExprDeadpan, "DEADPAN", "IMPASSIBILE") \
-	X(ExprZombie, "ZOMBIE", "ZOMBIE") \
-	X(ExprConfused, "CONFUSED", "CONFUSO") \
-	X(ExprCurious, "CURIOUS", "CURIOSO") \
-	X(ExprWink, "WINK", "OCCHIOLINO") \
-	X(ExprWondering, "WONDERING", "PERPLESSO") \
-	X(ExprStar, "STAR", "STELLA") \
-	X(ExprCrying, "CRYING", "PIANGE") \
-	X(ExprSwirly, "SWIRLY", "VORTICE") \
-	X(ExprCat, "CAT", "GATTO") \
-	X(ExprHalo, "HALO", "AUREOLA") \
-	X(ExprDevil, "DEVIL", "DIAVOLO") \
-	X(ExprFire, "FIRE", "FUOCO") \
-	X(ExprMoon, "MOON", "LUNA") \
-	X(ExprSparkle, "SPARKLE", "SCINTILLA") \
-	X(ExprBolt, "BOLT", "FULMINE") \
-	X(ExprDiamond, "DIAMOND", "DIAMANTE") \
-	X(ExprRing, "RING", "ANELLO") \
-	X(ExprTarget, "TARGET", "BERSAGLIO") \
-	X(ExprMoney, "MONEY", "SOLDI") \
-	X(ExprMildHappy, "MILD HAPPY", "SODDISFATTO") \
-	X(ExprSmirk, "SMIRK", "SMORFIA") \
-	X(ExprPout, "POUT", "MUSO") \
-	X(ExprKiss, "KISS", "BACIO") \
-	X(ExprNervous, "NERVOUS", "NERVOSO") \
-	X(ExprShocked, "SHOCKED", "SORPRESO") \
-	X(ExprMelting, "MELTING", "SCIOGLIE") \
-	X(ExprLazy, "LAZY", "PIGRO") \
-	X(ExprDoze, "DOZE", "PISOLINO") \
-	X(ExprGroggy, "GROGGY", "STORDITO") \
-	X(ExprDaydream, "DAYDREAM", "SOGNANTE") \
-	X(ExprGrumpy, "GRUMPY", "BRONTOLO") \
-	X(ExprSassy, "SASSY", "SFACCIATO") \
-	X(ExprCheeky, "CHEEKY", "BIRICHINO") \
-	X(ExprFlirt, "FLIRT", "LUSINGA") \
-	X(ExprZen, "ZEN", "ZEN") \
-	X(ExprMerciful, "MERCIFUL", "PIETOSO") \
-	X(ExprManic, "MANIC", "FRENETICO") \
-	X(ExprSideEye, "SIDE EYE", "DI TRAVERSO") \
-	X(ExprBeaming, "BEAMING", "RAGGIANTE") \
-	X(ExprMusic, "MUSIC", "MUSICA") \
-	X(ExprLowBatt, "LOW BATTERY", "SCARICA") \
-	X(ExprPower, "POWER", "STAND-BY") \
-	X(ExprLoading, "LOADING", "ATTENDI") \
-	X(ExprIdea, "IDEA", "IDEA") \
-	X(ExprHyper, "HYPER", "IPER") \
-	X(ExprSquish, "SQUISH", "SCHIACCIATO") \
-	X(ExprDerp, "DERP", "DERP") \
-	X(ExprGlitch, "GLITCH", "GLITCH") \
-	X(ExprTwitch, "TWITCH", "TIC") \
-	X(ExprSneeze, "SNEEZE", "STARNUTO") \
-	X(ExprJudge, "JUDGE", "GIUDICE") \
-	X(ExprQuestion, "QUESTION", "DOMANDA") \
-	X(ExprCalculating, "CALCULATING", "CALCOLA") \
-	X(ExprCyborg, "CYBORG", "CYBORG") \
-	X(ExprArcHappy, "HAPPY ARCS", "ARCHI FELICI") \
-	X(ExprArcSad, "SAD ARCS", "ARCHI TRISTI") \
-	X(ExprSqueezed, "SQUEEZED", "STRIZZATI") \
-	X(ExprTilted, "TILTED", "INCLINATI") \
-	X(ExprPong, "PONG DEMO", "PONG DEMO") \
-	X(ExprClockEyes, "CLOCK EYES", "OCCHI OROLOGIO") \
-	X(ExprGauge, "GAUGE DEMO", "TACHIMETRO DEMO") \
-	X(ExprGlow, "COLOR GLOW", "BAGLIORE COLORI") \
-	X(ExprHeadlights, "HEADLIGHTS", "OCCHI FARO") \
-	X(ExprDancing, "DANCING", "EQUALIZZATORE") \
-	X(ExprPolice, "RED / BLUE", "ROSSO / BLU") \
-	X(ExprRain, "RAIN", "PIOGGIA") \
-	X(ExprGrowing, "GROWING", "CRESCITA") \
-	X(ExprShrink, "SHRINK", "RESTRINGI") \
-	X(ExprSwinging, "SWINGING", "DONDOLIO") \
-	X(ExprBlinding, "AMBER RAYS", "RAGGI AMBRA") \
-	X(ExprBuzzing, "BUZZING", "RONZIO") \
-	X(ExprSick, "SICK", "MALESSERE") \
-	X(ExprSplash, "SPLASH", "ONDA") \
-	X(ExprSpraying, "SPRAYING", "SPRUZZI") \
-	X(ExprSushi, "SUSHI", "SUSHI") \
-	X(ExprEnergetic, "TURBINES", "TURBINE") \
-	X(ExprSmoke, "SMOKE", "NUVOLE") \
-	X(ExprMenacing, "ORBITAL RINGS", "ANELLI ORBITALI") \
-	X(ExprHello, "HELLO", "SALUTO") \
-	X(ExprDistracted, "DISTRACTED", "DISTRATTO") \
-	X(ExprLookLeft, "LOOK LEFT", "GUARDA SINISTRA") \
-	X(ExprLookRight, "LOOK RIGHT", "GUARDA DESTRA") \
-	X(ExprLookDown, "LOOK DOWN", "GUARDA GIU") \
-	X(ExprStargazing, "STARGAZING", "CIELO STELLATO") \
-	X(ExprMistake, "MISTAKE", "ERRORE") \
-	X(ExprEncouragement, "ENCOURAGE", "INCORAGGIA") \
-	X(ExprAdore, "ADORE", "ADORARE") \
-	X(ExprLaughing, "LAUGHING", "RIDERE") \
-	X(ExprEnraged, "ENRAGED", "INFURIATO") \
-	X(ExprTraffic, "TRAFFIC", "SEMAFORO") \
-	X(ExprNeon, "NEON", "NEON") \
-	X(ExprWheels, "WHEELS", "RUOTE") \
-	X(ExprSakura, "SAKURA", "PETALI") \
-	X(ExprSamurai, "SAMURAI", "SAMURAI") \
-	X(ExprMecha, "MECHA", "MECHA") \
-	X(ExprBamboo, "BAMBOO", "BAMBU") \
-	X(ExprTitan, "TITAN", "TITANO") \
-	X(ExprUpsideDown, "UPSIDE DOWN", "CAPOVOLTO") \
+	X(Trapez, "TRAPEZ", "ТРАПЕЦИЯ") \
+	X(Anime, "ANIME", "АНИМЕ") \
+	X(Kitsune, "KITSUNE", "КИЦУНЭ") \
+	X(Drl, "HEADLIGHT DRL", "ФАРЫ ДХО") \
+	X(Pixel, "PIXEL", "ПИКСЕЛЬ") \
+	X(Round, "ROUND", "КРУГЛЫЕ") \
+	X(Visor, "VISOR", "ВИЗОР") \
+	X(White, "WHITE", "БЕЛЫЙ") \
+	X(Mint, "MINT", "МЯТНЫЙ") \
+	X(Cyan, "CYAN", "ГОЛУБОЙ") \
+	X(Amber, "AMBER", "ЯНТАРНЫЙ") \
+	X(Pink, "PINK", "РОЗОВЫЙ") \
+	X(Blue, "BLUE", "СИНИЙ") \
+	X(ExprNeutral, "NEUTRAL", "НЕЙТРАЛЬНО") \
+	X(ExprHappy, "HAPPY", "СЧАСТЛИВ") \
+	X(ExprSad, "SAD", "ГРУСТЬ") \
+	X(ExprAngry, "ANGRY", "ЗЛОСТЬ") \
+	X(ExprSurprised, "SURPRISED", "УДИВЛЁН") \
+	X(ExprSleepy, "SLEEPY", "СОННЫЙ") \
+	X(ExprLove, "LOVE", "ЛЮБОВЬ") \
+	X(ExprDizzy, "DIZZY", "ГОЛОВОКРУЖ.") \
+	X(ExprGlee, "GLEE", "РАДОСТЬ") \
+	X(ExprWorried, "WORRIED", "ТРЕВОГА") \
+	X(ExprFocused, "FOCUSED", "ФОКУС") \
+	X(ExprAnnoyed, "ANNOYED", "РАЗДРАЖЁН") \
+	X(ExprSkeptic, "SKEPTIC", "СКЕПСИС") \
+	X(ExprFrustrated, "FRUSTRATED", "ДОСАДА") \
+	X(ExprUnimpressed, "UNIMPRESSED", "СКУКА") \
+	X(ExprSuspicious, "SUSPICIOUS", "ПОДОЗРЕНИЕ") \
+	X(ExprSquint, "SQUINT", "ПРИЩУР") \
+	X(ExprFurious, "FURIOUS", "ЯРОСТЬ") \
+	X(ExprScared, "SCARED", "ИСПУГ") \
+	X(ExprAwe, "AWE", "ВОСТОРГ") \
+	X(ExprSleepyEyes, "SLEEPY EYES", "СОННЫЕ ГЛАЗА") \
+	X(ExprSadDown, "SAD DOWN", "ГРУСТЬ ВНИЗ") \
+	X(ExprSadUp, "SAD UP", "ГРУСТЬ ВВЕРХ") \
+	X(ExprExcited, "EXCITED", "ВЗВОЛНОВАН") \
+	X(ExprTerrified, "TERRIFIED", "УЖАС") \
+	X(ExprDisgusted, "DISGUSTED", "ОТВРАЩЕНИЕ") \
+	X(ExprShy, "SHY", "СМУЩЕНИЕ") \
+	X(ExprProud, "PROUD", "ГОРДОСТЬ") \
+	X(ExprTired, "TIRED", "УСТАЛОСТЬ") \
+	X(ExprGrin, "GRIN", "УХМЫЛКА") \
+	X(ExprPanicked, "PANICKED", "ПАНИКА") \
+	X(ExprGlum, "GLUM", "ХМУРЫЙ") \
+	X(ExprSmug, "SMUG", "САМОДОВОЛЕН") \
+	X(ExprDeadpan, "DEADPAN", "КАМЕННОЕ ЛИЦО") \
+	X(ExprZombie, "ZOMBIE", "ЗОМБИ") \
+	X(ExprConfused, "CONFUSED", "СБИТ С ТОЛКУ") \
+	X(ExprCurious, "CURIOUS", "ЛЮБОПЫТСТВО") \
+	X(ExprWink, "WINK", "ПОДМИГИВАНИЕ") \
+	X(ExprWondering, "WONDERING", "ЗАДУМЧИВЫЙ") \
+	X(ExprStar, "STAR", "ЗВЕЗДА") \
+	X(ExprCrying, "CRYING", "ПЛАЧ") \
+	X(ExprSwirly, "SWIRLY", "СПИРАЛИ") \
+	X(ExprCat, "CAT", "КОТИК") \
+	X(ExprHalo, "HALO", "НИМБ") \
+	X(ExprDevil, "DEVIL", "ЧЁРТИК") \
+	X(ExprFire, "FIRE", "ОГОНЬ") \
+	X(ExprMoon, "MOON", "ЛУНА") \
+	X(ExprSparkle, "SPARKLE", "ИСКРЫ") \
+	X(ExprBolt, "BOLT", "МОЛНИЯ") \
+	X(ExprDiamond, "DIAMOND", "АЛМАЗ") \
+	X(ExprRing, "RING", "КОЛЬЦО") \
+	X(ExprTarget, "TARGET", "МИШЕНЬ") \
+	X(ExprMoney, "MONEY", "ДЕНЬГИ") \
+	X(ExprMildHappy, "MILD HAPPY", "ДОВОЛЕН") \
+	X(ExprSmirk, "SMIRK", "УСМЕШКА") \
+	X(ExprPout, "POUT", "НАДУЛСЯ") \
+	X(ExprKiss, "KISS", "ПОЦЕЛУЙ") \
+	X(ExprNervous, "NERVOUS", "НЕРВНИЧАЕТ") \
+	X(ExprShocked, "SHOCKED", "ШОК") \
+	X(ExprMelting, "MELTING", "ТАЕТ") \
+	X(ExprLazy, "LAZY", "ЛЕНЬ") \
+	X(ExprDoze, "DOZE", "ДРЁМА") \
+	X(ExprGroggy, "GROGGY", "ВЯЛЫЙ") \
+	X(ExprDaydream, "DAYDREAM", "МЕЧТАЕТ") \
+	X(ExprGrumpy, "GRUMPY", "ВОРЧУН") \
+	X(ExprSassy, "SASSY", "ДЕРЗКИЙ") \
+	X(ExprCheeky, "CHEEKY", "ХИТРЫЙ") \
+	X(ExprFlirt, "FLIRT", "ФЛИРТ") \
+	X(ExprZen, "ZEN", "ДЗЕН") \
+	X(ExprMerciful, "MERCIFUL", "МИЛОСЕРДИЕ") \
+	X(ExprManic, "MANIC", "БЕЗУМИЕ") \
+	X(ExprSideEye, "SIDE EYE", "КОСОЙ ВЗГЛЯД") \
+	X(ExprBeaming, "BEAMING", "СИЯЕТ") \
+	X(ExprMusic, "MUSIC", "МУЗЫКА") \
+	X(ExprLowBatt, "LOW BATTERY", "РАЗРЯД") \
+	X(ExprPower, "POWER", "ОЖИДАНИЕ") \
+	X(ExprLoading, "LOADING", "ЗАГРУЗКА") \
+	X(ExprIdea, "IDEA", "ИДЕЯ") \
+	X(ExprHyper, "HYPER", "ГИПЕР") \
+	X(ExprSquish, "SQUISH", "СПЛЮЩЕН") \
+	X(ExprDerp, "DERP", "ДЕРП") \
+	X(ExprGlitch, "GLITCH", "ГЛЮК") \
+	X(ExprTwitch, "TWITCH", "ТИК") \
+	X(ExprSneeze, "SNEEZE", "ЧИХ") \
+	X(ExprJudge, "JUDGE", "ОСУЖДЕНИЕ") \
+	X(ExprQuestion, "QUESTION", "ВОПРОС") \
+	X(ExprCalculating, "CALCULATING", "РАСЧЁТ") \
+	X(ExprCyborg, "CYBORG", "КИБОРГ") \
+	X(ExprArcHappy, "HAPPY ARCS", "ВЕСЁЛЫЕ ДУГИ") \
+	X(ExprArcSad, "SAD ARCS", "ГРУСТНЫЕ ДУГИ") \
+	X(ExprSqueezed, "SQUEEZED", "СЖАТЫЕ") \
+	X(ExprTilted, "TILTED", "НАКЛОН") \
+	X(ExprPong, "PONG DEMO", "ПОНГ ДЕМО") \
+	X(ExprClockEyes, "CLOCK EYES", "ГЛАЗА-ЧАСЫ") \
+	X(ExprGauge, "GAUGE DEMO", "ПРИБОР ДЕМО") \
+	X(ExprGlow, "COLOR GLOW", "СВЕЧЕНИЕ") \
+	X(ExprHeadlights, "HEADLIGHTS", "ФАРЫ") \
+	X(ExprDancing, "DANCING", "ЭКВАЛАЙЗЕР") \
+	X(ExprPolice, "RED / BLUE", "МИГАЛКА") \
+	X(ExprRain, "RAIN", "ДОЖДЬ") \
+	X(ExprGrowing, "GROWING", "РОСТ") \
+	X(ExprShrink, "SHRINK", "СЖАТИЕ") \
+	X(ExprSwinging, "SWINGING", "КАЧАНИЕ") \
+	X(ExprBlinding, "AMBER RAYS", "ЛУЧИ") \
+	X(ExprBuzzing, "BUZZING", "ЖУЖЖАНИЕ") \
+	X(ExprSick, "SICK", "БОЛЕЕТ") \
+	X(ExprSplash, "SPLASH", "ВОЛНА") \
+	X(ExprSpraying, "SPRAYING", "БРЫЗГИ") \
+	X(ExprSushi, "SUSHI", "СУШИ") \
+	X(ExprEnergetic, "TURBINES", "ТУРБИНЫ") \
+	X(ExprSmoke, "SMOKE", "ОБЛАКА") \
+	X(ExprMenacing, "ORBITAL RINGS", "ОРБИТЫ") \
+	X(ExprHello, "HELLO", "ПРИВЕТ") \
+	X(ExprDistracted, "DISTRACTED", "ОТВЛЁКСЯ") \
+	X(ExprLookLeft, "LOOK LEFT", "ВЗГЛЯД ВЛЕВО") \
+	X(ExprLookRight, "LOOK RIGHT", "ВЗГЛЯД ВПРАВО") \
+	X(ExprLookDown, "LOOK DOWN", "ВЗГЛЯД ВНИЗ") \
+	X(ExprStargazing, "STARGAZING", "ЗВЁЗДНОЕ НЕБО") \
+	X(ExprMistake, "MISTAKE", "ОШИБКА") \
+	X(ExprEncouragement, "ENCOURAGE", "ПОДДЕРЖКА") \
+	X(ExprAdore, "ADORE", "ОБОЖАНИЕ") \
+	X(ExprLaughing, "LAUGHING", "СМЕХ") \
+	X(ExprEnraged, "ENRAGED", "В БЕШЕНСТВЕ") \
+	X(ExprTraffic, "TRAFFIC", "СВЕТОФОР") \
+	X(ExprNeon, "NEON", "НЕОН") \
+	X(ExprWheels, "WHEELS", "КОЛЁСА") \
+	X(ExprSakura, "SAKURA", "САКУРА") \
+	X(ExprSamurai, "SAMURAI", "САМУРАЙ") \
+	X(ExprMecha, "MECHA", "МЕХА") \
+	X(ExprBamboo, "BAMBOO", "БАМБУК") \
+	X(ExprTitan, "TITAN", "ТИТАН") \
+	X(ExprUpsideDown, "UPSIDE DOWN", "ВВЕРХ ДНОМ") \
 	X(ExprUwu, "UWU", "UWU") \
-	X(ExprYokai, "YOKAI", "YOKAI") \
-	X(ExprTicTacToe, "TIC TAC TOE", "TRIS") \
-	X(ExprMechaMask, "MECHA MASK", "MECHA MASCHERA") \
-	X(ExprMechaBreak, "MECHA BREAK", "MECHA PEZZI") \
-	X(ExprHollowAnger, "HOLLOW ANGER", "RABBIA CAVA") \
-	X(ExprSnickering, "SNICKERING", "RISATINA") \
-	X(ExprHiccup, "HICCUP", "SINGHIOZZO") \
-	X(ExprRetroTv, "RETRO TV", "TV RETRO") \
-	X(ExprMechaPilot, "MECHA PILOT", "MECHA PILOTA") \
-	X(ExprComet, "COMET", "COMETA") \
-	X(ExprYakura, "YAKURA", "YAKURA") \
-	X(ExprChineseDragon, "RED DRAGON", "DRAGO ROSSO") \
-	X(ExprAngel, "ANGEL", "ANGELO") \
-	X(ExprHacker, "HACKER", "HACKER") \
-	X(ExprBerserk, "BERSERK", "FURIA") \
-	X(ExprPortal, "PORTAL", "PORTALE") \
-	X(ExprOrigami, "ORIGAMI", "ORIGAMI") \
-	X(ExprGhost, "GHOST", "FANTASMA") \
-	X(ExprEclipse, "ECLIPSE", "ECLISSI") \
-	X(ExprDetective, "DETECTIVE", "DETECTIVE") \
-	X(ExprPixelCrash, "PIXEL CRASH", "PIXEL CRASH") \
-	X(ExprPowerUp, "POWER UP", "POTENZIAMENTO") \
-	X(ExprNinja, "NINJA", "NINJA") \
-	X(ExprAlchemist, "ALCHEMIST", "ALCHIMISTA") \
-	X(ExprMagicalGirl, "MAGICAL GIRL", "MAGHETTA") \
-	X(ExprMechaLock, "MECHA LOCK", "MECHA AGGANCIO") \
-	X(ExprSpiritSeal, "SPIRIT SEAL", "SIGILLO") \
-	X(ExprSweatDrop, "SWEAT DROP", "GOCCIA SUDORE") \
-	X(ExprAnimeVein, "ANIME VEIN", "VENA RABBIA") \
-	X(ExprChibiPanic, "CHIBI PANIC", "PANICO CHIBI") \
-	X(ExprTsundere, "TSUNDERE", "TSUNDERE") \
-	X(ExprMangaShock, "MANGA SHOCK", "SHOCK MANGA") \
-	X(ExprChibiJoy, "CHIBI JOY", "GIOIA CHIBI") \
-	X(ExprRubberBand, "RUBBER BAND", "ELASTICO") \
-	X(ExprPeekaboo, "PEEKABOO", "CUCU") \
-	X(ExprPopcorn, "POPCORN", "POPCORN") \
-	X(ExprSpringEyes, "SPRING EYES", "OCCHI A MOLLA") \
-	X(ExprComicGlasses, "COMIC GLASSES", "OCCHIALI BUFFI") \
-	X(ExprBalloonEyes, "BALLOON EYES", "PALLONCINI") \
-	X(ExprWipers, "WIPERS", "TERGICRISTALLI") \
-	X(ExprTurnSignal, "TURN SIGNAL", "FRECCIA") \
-	X(ExprFuelLow, "FUEL LOW", "RISERVA") \
-	X(ExprDrift, "DRIFT", "DERAPATA") \
-	X(ExprCarWash, "CAR WASH", "AUTOLAVAGGIO") \
-	X(ExprParkingSensor, "PARKING", "PARCHEGGIO") \
-	X(ExprTunnel, "TUNNEL", "GALLERIA") \
-	X(ExprGearShift, "GEAR SHIFT", "CAMBIO MARCIA") \
-	X(ExprCheckEngine, "CHECK ENGINE", "SPIA MOTORE") \
-	X(ExprYandere, "YANDERE", "YANDERE") \
-	X(ExprNapBubble, "NAP BUBBLE", "BOLLA PISOLINO") \
-	X(ExprGloom, "GLOOM", "NUVOLETTA") \
-	X(ExprDotEyes, "DOT EYES", "OCCHI A PUNTO") \
-	X(ExprSteamBlush, "STEAM BLUSH", "VAPORE ROSSO") \
-	X(ExprSnowfall, "SNOWFALL", "NEVICATA") \
-	X(ExprHeatwave, "HEATWAVE", "AFA") \
-	X(ExprRainbow, "RAINBOW", "ARCOBALENO") \
-	X(ExprThunderstorm, "THUNDERSTORM", "TEMPORALE") \
-	X(ExprFoggy, "FOGGY", "NEBBIA") \
-	X(ExprWindy, "WINDY", "VENTO") \
-	X(ExprHail, "HAIL", "GRANDINE") \
-	X(ExprSunrise, "SUNRISE", "ALBA") \
-	X(ExprTornado, "TORNADO", "TORNADO") \
-	X(ExprFrosty, "FROSTY", "GELO") \
-	X(ExprRamen, "RAMEN", "RAMEN") \
-	X(ExprIceCream, "ICE CREAM", "GELATO") \
-	X(ExprCoffee, "COFFEE", "CAFFE") \
-	X(ExprPizza, "PIZZA", "PIZZA") \
-	X(ExprBubbleTea, "BUBBLE TEA", "BUBBLE TEA") \
-	X(ExprDonut, "DONUT", "CIAMBELLA") \
-	X(ExprOnigiri, "ONIGIRI", "ONIGIRI") \
-	X(ExprCookie, "COOKIE", "BISCOTTO") \
-	X(ExprBunny, "BUNNY", "CONIGLIO") \
-	X(ExprFrog, "FROG", "RANA") \
-	X(ExprOwl, "OWL", "GUFO") \
-	X(ExprPenguin, "PENGUIN", "PINGUINO") \
-	X(ExprBee, "BEE", "APE") \
-	X(ExprFishBowl, "FISH BOWL", "ACQUARIO") \
-	X(ExprPuppy, "PUPPY", "CUCCIOLO") \
-	X(ExprButterfly, "BUTTERFLY", "FARFALLA") \
-	X(ExprShoujoStars, "SHOUJO STARS", "STELLINE") \
-	X(ExprChibiCry, "CHIBI CRY", "PIANTO CHIBI") \
-	X(ExprDetermined, "DETERMINED", "DETERMINATO") \
-	X(ExprFaint, "FAINT", "SVENUTO") \
-	X(ExprKawaiiWink, "KAWAII WINK", "OCCHIOLINO") \
-	X(ExprSneaky, "SNEAKY", "FURTIVO") \
-	X(ExprHypnotized, "HYPNOTIZED", "IPNOTIZZATO") \
-	X(ExprBrainFreeze, "BRAIN FREEZE", "GELO TESTA") \
-	X(ExprDj, "DJ", "DJ") \
-	X(ExprKaraoke, "KARAOKE", "KARAOKE") \
-	X(ExprDisco, "DISCO", "DISCOTECA") \
-	X(ExprDrumRoll, "DRUM ROLL", "RULLO TAMBURI") \
-	X(ExprPartyPopper, "PARTY POPPER", "CORIANDOLI") \
-	X(ExprBirthday, "BIRTHDAY", "COMPLEANNO") \
-	X(ExprFireworks, "FIREWORKS", "FUOCHI") \
-	X(ExprMaracas, "MARACAS", "MARACAS") \
-	X(ExprWifiSearch, "WIFI SEARCH", "CERCA WIFI") \
-	X(ExprDownload, "DOWNLOAD", "DOWNLOAD") \
-	X(ExprPairing, "PAIRING", "ABBINAMENTO") \
-	X(ExprCursor, "CURSOR", "CURSORE") \
-	X(ExprErrorSign, "ERROR SIGN", "ERRORE") \
-	X(ExprSyncSpin, "SYNC SPIN", "SINCRONIA") \
-	X(ExprCharging, "CHARGING", "RICARICA") \
-	X(ExprTyping, "TYPING", "DIGITAZIONE") \
-	X(ExprSoccer, "SOCCER", "CALCIO") \
-	X(ExprBasketball, "BASKETBALL", "BASKET") \
-	X(ExprBowling, "BOWLING", "BOWLING") \
-	X(ExprDiceRoll, "DICE ROLL", "DADI") \
-	X(ExprFishing, "FISHING", "PESCA") \
-	X(ExprYoyo, "YOYO", "YO-YO") \
-	X(ExprJuggling, "JUGGLING", "GIOCOLIERE") \
-	X(ExprTennis, "TENNIS", "TENNIS") \
-	X(ExprUfo, "UFO", "UFO") \
-	X(ExprRocket, "ROCKET", "RAZZO") \
-	X(ExprPlanetRing, "PLANET RING", "PIANETA") \
-	X(ExprBlackHole, "BLACK HOLE", "BUCO NERO") \
-	X(ExprCrystalBall, "CRYSTAL BALL", "SFERA") \
-	X(ExprWizard, "WIZARD", "MAGO") \
-	X(ExprDragonEgg, "DRAGON EGG", "UOVO DRAGO") \
-	X(ExprVampire, "VAMPIRE", "VAMPIRO") \
-	X(ExprPumpkin, "PUMPKIN", "ZUCCA") \
-	X(ExprAstronaut, "ASTRONAUT", "ASTRONAUTA") \
-	X(Calm, "CALM", "CALMO") \
-	X(Dasai, "NORMAL", "NORMALE") \
-	X(Playful, "PLAYFUL", "VIVACE") \
-	X(Sunday, "SUN", "DOM") \
-	X(Monday, "MON", "LUN") \
-	X(Tuesday, "TUE", "MAR") \
-	X(Wednesday, "WED", "MER") \
-	X(Thursday, "THU", "GIO") \
-	X(Friday, "FRI", "VEN") \
-	X(Saturday, "SAT", "SAB") \
-	X(SoundOff, "SOUND: OFF", "SUONI: SPENTI") \
-	X(SoundNight, "SOUND: NIGHT MUTE", "SUONI: MUTO NOTTE") \
-	X(SoundArmed, "SOUND: ARMED", "SUONI: ABILITATI") \
-	X(SoundReady, "SOUND: PWM READY", "SUONI: PWM PRONTO") \
-		X(SoundError, "SOUND: PWM FAILED", "SUONI: ERRORE PWM") \
-	X(FaceFlow, "FACE FLOW", "CICLO FACCE") \
-	X(PhoneMode, "PHONE MODE (RESTART)", "TELEFONO (RIAVVIO)") \
+	X(ExprYokai, "YOKAI", "ЁКАЙ") \
+	X(ExprTicTacToe, "TIC TAC TOE", "КРЕСТИКИ") \
+	X(ExprMechaMask, "MECHA MASK", "МЕХА МАСКА") \
+	X(ExprMechaBreak, "MECHA BREAK", "МЕХА СБОЙ") \
+	X(ExprHollowAnger, "HOLLOW ANGER", "ПУСТАЯ ЗЛОСТЬ") \
+	X(ExprSnickering, "SNICKERING", "ХИХИКАНЬЕ") \
+	X(ExprHiccup, "HICCUP", "ИКОТА") \
+	X(ExprRetroTv, "RETRO TV", "РЕТРО ТВ") \
+	X(ExprMechaPilot, "MECHA PILOT", "МЕХА ПИЛОТ") \
+	X(ExprComet, "COMET", "КОМЕТА") \
+	X(ExprYakura, "YAKURA", "ЯКУРА") \
+	X(ExprChineseDragon, "RED DRAGON", "ДРАКОН") \
+	X(ExprAngel, "ANGEL", "АНГЕЛ") \
+	X(ExprHacker, "HACKER", "ХАКЕР") \
+	X(ExprBerserk, "BERSERK", "БЕРСЕРК") \
+	X(ExprPortal, "PORTAL", "ПОРТАЛ") \
+	X(ExprOrigami, "ORIGAMI", "ОРИГАМИ") \
+	X(ExprGhost, "GHOST", "ПРИЗРАК") \
+	X(ExprEclipse, "ECLIPSE", "ЗАТМЕНИЕ") \
+	X(ExprDetective, "DETECTIVE", "ДЕТЕКТИВ") \
+	X(ExprPixelCrash, "PIXEL CRASH", "ПИКСЕЛЬ КРАШ") \
+	X(ExprPowerUp, "POWER UP", "УСИЛЕНИЕ") \
+	X(ExprNinja, "NINJA", "НИНДЗЯ") \
+	X(ExprAlchemist, "ALCHEMIST", "АЛХИМИК") \
+	X(ExprMagicalGirl, "MAGICAL GIRL", "ВОЛШЕБНИЦА") \
+	X(ExprMechaLock, "MECHA LOCK", "МЕХА ЗАХВАТ") \
+	X(ExprSpiritSeal, "SPIRIT SEAL", "ПЕЧАТЬ ДУХА") \
+	X(ExprSweatDrop, "SWEAT DROP", "КАПЛЯ ПОТА") \
+	X(ExprAnimeVein, "ANIME VEIN", "ЖИЛКА ЗЛОСТИ") \
+	X(ExprChibiPanic, "CHIBI PANIC", "ЧИБИ ПАНИКА") \
+	X(ExprTsundere, "TSUNDERE", "ЦУНДЭРЭ") \
+	X(ExprMangaShock, "MANGA SHOCK", "МАНГА ШОК") \
+	X(ExprChibiJoy, "CHIBI JOY", "ЧИБИ РАДОСТЬ") \
+	X(ExprRubberBand, "RUBBER BAND", "РЕЗИНКА") \
+	X(ExprPeekaboo, "PEEKABOO", "КУ-КУ") \
+	X(ExprPopcorn, "POPCORN", "ПОПКОРН") \
+	X(ExprSpringEyes, "SPRING EYES", "ПРУЖИНКИ") \
+	X(ExprComicGlasses, "COMIC GLASSES", "СМЕШНЫЕ ОЧКИ") \
+	X(ExprBalloonEyes, "BALLOON EYES", "ШАРИКИ") \
+	X(ExprWipers, "WIPERS", "ДВОРНИКИ") \
+	X(ExprTurnSignal, "TURN SIGNAL", "ПОВОРОТНИК") \
+	X(ExprFuelLow, "FUEL LOW", "МАЛО ТОПЛИВА") \
+	X(ExprDrift, "DRIFT", "ДРИФТ") \
+	X(ExprCarWash, "CAR WASH", "МОЙКА") \
+	X(ExprParkingSensor, "PARKING", "ПАРКТРОНИК") \
+	X(ExprTunnel, "TUNNEL", "ТУННЕЛЬ") \
+	X(ExprGearShift, "GEAR SHIFT", "ПЕРЕКЛЮЧЕНИЕ") \
+	X(ExprCheckEngine, "CHECK ENGINE", "ЧЕК ДВИГ.") \
+	X(ExprYandere, "YANDERE", "ЯНДЭРЭ") \
+	X(ExprNapBubble, "NAP BUBBLE", "СОННЫЙ ПУЗЫРЬ") \
+	X(ExprGloom, "GLOOM", "ТУЧКА") \
+	X(ExprDotEyes, "DOT EYES", "ТОЧКИ") \
+	X(ExprSteamBlush, "STEAM BLUSH", "ПАР ОТ СМУЩ.") \
+	X(ExprSnowfall, "SNOWFALL", "СНЕГОПАД") \
+	X(ExprHeatwave, "HEATWAVE", "ЖАРА") \
+	X(ExprRainbow, "RAINBOW", "РАДУГА") \
+	X(ExprThunderstorm, "THUNDERSTORM", "ГРОЗА") \
+	X(ExprFoggy, "FOGGY", "ТУМАН") \
+	X(ExprWindy, "WINDY", "ВЕТЕР") \
+	X(ExprHail, "HAIL", "ГРАД") \
+	X(ExprSunrise, "SUNRISE", "РАССВЕТ") \
+	X(ExprTornado, "TORNADO", "ТОРНАДО") \
+	X(ExprFrosty, "FROSTY", "МОРОЗ") \
+	X(ExprRamen, "RAMEN", "РАМЕН") \
+	X(ExprIceCream, "ICE CREAM", "МОРОЖЕНОЕ") \
+	X(ExprCoffee, "COFFEE", "КОФЕ") \
+	X(ExprPizza, "PIZZA", "ПИЦЦА") \
+	X(ExprBubbleTea, "BUBBLE TEA", "БАБЛ-ТИ") \
+	X(ExprDonut, "DONUT", "ПОНЧИК") \
+	X(ExprOnigiri, "ONIGIRI", "ОНИГИРИ") \
+	X(ExprCookie, "COOKIE", "ПЕЧЕНЬКА") \
+	X(ExprBunny, "BUNNY", "ЗАЙЧИК") \
+	X(ExprFrog, "FROG", "ЛЯГУШКА") \
+	X(ExprOwl, "OWL", "СОВА") \
+	X(ExprPenguin, "PENGUIN", "ПИНГВИН") \
+	X(ExprBee, "BEE", "ПЧЕЛА") \
+	X(ExprFishBowl, "FISH BOWL", "АКВАРИУМ") \
+	X(ExprPuppy, "PUPPY", "ЩЕНОК") \
+	X(ExprButterfly, "BUTTERFLY", "БАБОЧКА") \
+	X(ExprShoujoStars, "SHOUJO STARS", "ЗВЁЗДОЧКИ") \
+	X(ExprChibiCry, "CHIBI CRY", "ЧИБИ ПЛАЧ") \
+	X(ExprDetermined, "DETERMINED", "РЕШИМОСТЬ") \
+	X(ExprFaint, "FAINT", "ОБМОРОК") \
+	X(ExprKawaiiWink, "KAWAII WINK", "МИЛЫЙ ПОДМИГ") \
+	X(ExprSneaky, "SNEAKY", "ХИТРЕЦ") \
+	X(ExprHypnotized, "HYPNOTIZED", "ГИПНОЗ") \
+	X(ExprBrainFreeze, "BRAIN FREEZE", "ЗАМЁРЗ МОЗГ") \
+	X(ExprDj, "DJ", "ДИДЖЕЙ") \
+	X(ExprKaraoke, "KARAOKE", "КАРАОКЕ") \
+	X(ExprDisco, "DISCO", "ДИСКО") \
+	X(ExprDrumRoll, "DRUM ROLL", "БАРАБАН. ДРОБЬ") \
+	X(ExprPartyPopper, "PARTY POPPER", "ХЛОПУШКА") \
+	X(ExprBirthday, "BIRTHDAY", "ДЕНЬ РОЖДЕНИЯ") \
+	X(ExprFireworks, "FIREWORKS", "САЛЮТ") \
+	X(ExprMaracas, "MARACAS", "МАРАКАСЫ") \
+	X(ExprWifiSearch, "WIFI SEARCH", "ПОИСК WI-FI") \
+	X(ExprDownload, "DOWNLOAD", "ЗАГРУЗКА") \
+	X(ExprPairing, "PAIRING", "СОПРЯЖЕНИЕ") \
+	X(ExprCursor, "CURSOR", "КУРСОР") \
+	X(ExprErrorSign, "ERROR SIGN", "ОШИБКА") \
+	X(ExprSyncSpin, "SYNC SPIN", "СИНХР.") \
+	X(ExprCharging, "CHARGING", "ЗАРЯДКА") \
+	X(ExprTyping, "TYPING", "ПЕЧАТАЕТ") \
+	X(ExprSoccer, "SOCCER", "ФУТБОЛ") \
+	X(ExprBasketball, "BASKETBALL", "БАСКЕТБОЛ") \
+	X(ExprBowling, "BOWLING", "БОУЛИНГ") \
+	X(ExprDiceRoll, "DICE ROLL", "КУБИКИ") \
+	X(ExprFishing, "FISHING", "РЫБАЛКА") \
+	X(ExprYoyo, "YOYO", "ЙО-ЙО") \
+	X(ExprJuggling, "JUGGLING", "ЖОНГЛЁР") \
+	X(ExprTennis, "TENNIS", "ТЕННИС") \
+	X(ExprUfo, "UFO", "НЛО") \
+	X(ExprRocket, "ROCKET", "РАКЕТА") \
+	X(ExprPlanetRing, "PLANET RING", "ПЛАНЕТА") \
+	X(ExprBlackHole, "BLACK HOLE", "ЧЁРНАЯ ДЫРА") \
+	X(ExprCrystalBall, "CRYSTAL BALL", "МАГ. ШАР") \
+	X(ExprWizard, "WIZARD", "МАГ") \
+	X(ExprDragonEgg, "DRAGON EGG", "ЯЙЦО ДРАКОНА") \
+	X(ExprVampire, "VAMPIRE", "ВАМПИР") \
+	X(ExprPumpkin, "PUMPKIN", "ТЫКВА") \
+	X(ExprAstronaut, "ASTRONAUT", "КОСМОНАВТ") \
+	X(Calm, "CALM", "СПОКОЙНО") \
+	X(Dasai, "NORMAL", "ОБЫЧНО") \
+	X(Playful, "PLAYFUL", "ИГРИВО") \
+	X(Sunday, "SUN", "ВС") \
+	X(Monday, "MON", "ПН") \
+	X(Tuesday, "TUE", "ВТ") \
+	X(Wednesday, "WED", "СР") \
+	X(Thursday, "THU", "ЧТ") \
+	X(Friday, "FRI", "ПТ") \
+	X(Saturday, "SAT", "СБ") \
+	X(SoundOff, "SOUND: OFF", "ЗВУК: ВЫКЛ") \
+	X(SoundNight, "SOUND: NIGHT MUTE", "ЗВУК: ТИШИНА НОЧЬЮ") \
+	X(SoundArmed, "SOUND: ARMED", "ЗВУК: ВКЛЮЧЁН") \
+	X(SoundReady, "SOUND: PWM READY", "ЗВУК: ГОТОВ") \
+	X(SoundError, "SOUND: PWM FAILED", "ЗВУК: ОШИБКА") \
+	X(FaceFlow, "FACE FLOW", "СМЕНА ЛИЦ") \
+	X(PhoneMode, "PHONE MODE (RESTART)", "РЕЖИМ ТЕЛ. (ПЕРЕЗАГР.)") \
 	X(AndroidMode, "ANDROID / CHRONOS", "ANDROID / CHRONOS") \
 	X(IphoneMode, "IPHONE / ANCS", "IPHONE / ANCS") \
-	X(Diagnostics, "DIAGNOSTICS", "DIAGNOSTICA") \
-	X(DiagBoard, "BOARD", "SCHEDA") \
-	X(DiagPhone, "PHONE / BLE", "TELEFONO / BLE") \
-	X(DiagWifi, "WI-FI STATION", "CONNESSIONE WI-FI") \
-	X(DiagImu, "MOTION SENSOR", "SENSORE MOVIMENTO") \
-	X(DiagSd, "SD: LAST AUDIO ATTEMPT", "SD: ULTIMO USO AUDIO") \
-	X(DiagHeap, "FREE INTERNAL RAM", "RAM INTERNA LIBERA") \
-	X(DiagMinimum, "MINIMUM FREE RAM", "MINIMO RAM LIBERA") \
-	X(DiagPsram, "FREE PSRAM", "PSRAM LIBERA") \
-	X(DiagUptime, "UPTIME", "TEMPO ACCESO") \
-	X(DiagReset, "LAST RESET REASON", "ULTIMO RIAVVIO") \
-	X(DiagUnsupported, "NOT SUPPORTED", "NON SUPPORTATA") \
-	X(DiagReady, "READY", "PRONTA") \
-	X(DiagArmed, "ENABLED", "ABILITATO") \
-	X(DiagMissing, "UNAVAILABLE", "NON DISPONIBILE") \
-	X(DiagUnchecked, "NOT CHECKED", "NON VERIFICATA")
+	X(Diagnostics, "DIAGNOSTICS", "ДИАГНОСТИКА") \
+	X(DiagBoard, "BOARD", "ПЛАТА") \
+	X(DiagPhone, "PHONE / BLE", "ТЕЛЕФОН / BLE") \
+	X(DiagWifi, "WI-FI STATION", "WI-FI СЕТЬ") \
+	X(DiagImu, "MOTION SENSOR", "ДАТЧИК ДВИЖЕНИЯ") \
+	X(DiagSd, "SD: LAST AUDIO ATTEMPT", "SD: ПОСЛЕДНИЙ ЗВУК") \
+	X(DiagHeap, "FREE INTERNAL RAM", "СВОБОДНАЯ RAM") \
+	X(DiagMinimum, "MINIMUM FREE RAM", "МИН. СВОБОД. RAM") \
+	X(DiagPsram, "FREE PSRAM", "СВОБОДНАЯ PSRAM") \
+	X(DiagUptime, "UPTIME", "ВРЕМЯ РАБОТЫ") \
+	X(DiagReset, "LAST RESET REASON", "ПРИЧИНА СБРОСА") \
+	X(DiagUnsupported, "NOT SUPPORTED", "НЕ ПОДДЕРЖ.") \
+	X(DiagReady, "READY", "ГОТОВО") \
+	X(DiagArmed, "ENABLED", "ВКЛЮЧЕНО") \
+	X(DiagMissing, "UNAVAILABLE", "НЕДОСТУПНО") \
+	X(DiagUnchecked, "NOT CHECKED", "НЕ ПРОВЕРЕНО")
 enum class Text : uint16_t {
 #define UI_ENUM(key, en, it) key,
 	UI_TRANSLATIONS(UI_ENUM)
@@ -548,7 +548,7 @@ enum class Text : uint16_t {
 const char *tr(Text key);
 /** @brief Localized settings section title. @param index Section index. @return Title or "?". */
 const char *tr_settings_tab(uint8_t index);
-/** @brief Inspect a translation safely. @param key Key. @param language 0 English/1 Italian. @return Text. */
+/** @brief Inspect a translation safely. @param key Key. @param language 0 English/1 Russian. @return Text. */
 const char *tr_language(Text key, uint8_t language);
 /** @brief Localize preset groups without changing USB names. @param group 0 style/1 color/2 mood/3 animation. @param index Choice. @return Label. */
 const char *tr_choice(uint8_t group, uint8_t index);
