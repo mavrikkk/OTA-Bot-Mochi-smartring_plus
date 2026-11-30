@@ -64,6 +64,14 @@ bool ios_mode_boot = false;
 Arduino_DataBus *bus = new Arduino_ESP32SPI(LCD_DC, LCD_CS, LCD_SCK, LCD_MOSI);
 Arduino_GFX *display = new Arduino_ST7789(bus, LCD_RST, 0, true,
 	LCD_WIDTH, LCD_HEIGHT, MOCHI_PANEL_OFFSET_X, MOCHI_PANEL_OFFSET_Y, 0, 0);
+#elif MOCHI_DISPLAY_ST77916
+#include "src/boards/st77916_rev_b_init.h"
+Arduino_DataBus *bus = new Arduino_ESP32QSPI(
+	LCD_CS, LCD_SCLK, LCD_SDIO0, LCD_SDIO1, LCD_SDIO2, LCD_SDIO3);
+Arduino_GFX *display = new Arduino_ST77916(bus, LCD_RST, 0, true,
+	LCD_WIDTH, LCD_HEIGHT, MOCHI_PANEL_OFFSET_X, MOCHI_PANEL_OFFSET_Y,
+	MOCHI_PANEL_OFFSET_X, MOCHI_PANEL_OFFSET_Y,
+	st77916_rev_b_init_operations, sizeof(st77916_rev_b_init_operations));
 #else
 Arduino_DataBus *bus = new Arduino_ESP32QSPI(
 	LCD_CS, LCD_SCLK, LCD_SDIO0, LCD_SDIO1, LCD_SDIO2, LCD_SDIO3);
