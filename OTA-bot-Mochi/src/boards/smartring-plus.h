@@ -18,7 +18,7 @@
 #define MOCHI_POWER_LATCH     1  /* Soft-off через GPIO 47 (hold HIGH 3.5s) */
 #define MOCHI_PANEL_EXPANDER  0
 
-#define MOCHI_CHRONOS_SCREEN CS_240x240_128_RTF
+#define MOCHI_CHRONOS_SCREEN CS_240x240_128_CTF
 
 /*
  * Круглый экран 360x360: вписываем рабочую область 254x254 в центр круга
