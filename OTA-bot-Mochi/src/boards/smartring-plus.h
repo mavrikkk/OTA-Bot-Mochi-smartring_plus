@@ -13,7 +13,7 @@
 #define MOCHI_DISPLAY_ST77916 1
 
 #define MOCHI_HAS_AXP2101     0
-#define MOCHI_HAS_ES8311      0  /* Этап 2 */
+#define MOCHI_HAS_ES8311      1
 #define MOCHI_HAS_SD_AUDIO    0  /* Этап 2 */
 #define MOCHI_POWER_LATCH     1  /* Soft-off через GPIO 47 (hold HIGH 3.5s) */
 #define MOCHI_PANEL_EXPANDER  0
