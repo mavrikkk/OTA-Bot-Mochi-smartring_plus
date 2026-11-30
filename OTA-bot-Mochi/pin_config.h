@@ -1,12 +1,14 @@
 /** @file pin_config.h @brief Select one hardware profile; modules depend on capabilities, not board names. */
 #pragma once
-#if (defined(MOCHI_BOARD_AMOLED_18) + defined(MOCHI_BOARD_LCD_169) + defined(MOCHI_BOARD_PROFILE)) > 1
+#if (defined(MOCHI_BOARD_AMOLED_18) + defined(MOCHI_BOARD_LCD_169) + defined(MOCHI_BOARD_PROFILE)) + defined(MOCHI_BOARD_SMARTRING_PLUS) > 1
 #error "Select only one Mochi board profile"
 #endif
 #if defined(MOCHI_BOARD_PROFILE)
 #include MOCHI_BOARD_PROFILE
 #elif defined(MOCHI_BOARD_LCD_169)
 #include "src/boards/lcd-169.h"
+#elif defined(MOCHI_BOARD_SMARTRING_PLUS)
+#include "src/boards/smartring-plus.h"
 #else
 // Preserve the existing Arduino IDE default.
 #ifndef MOCHI_BOARD_AMOLED_18
