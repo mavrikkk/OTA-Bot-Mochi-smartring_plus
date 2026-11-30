@@ -25,13 +25,13 @@
 	X(SdFirmware, "FIRMWARE FROM SD", "ПРОШИВКА С SD") \
 	X(SdChecking, "CHECKING SD FIRMWARE", "ПРОВЕРКА ПО НА SD") \
 	X(SdConfirm, "INSTALL THIS FIRMWARE?", "УСТАНОВИТЬ ПРОШИВКУ?") \
-	X(SdKeepPower, "KEEP POWER AND SD IN", "НЕ ВЫКЛЮЧАЙТЕ И НЕ ВЫНИМ. SD") \
+	X(SdKeepPower, "KEEP POWER AND SD IN", "НЕ ВЫКЛ. ПИТАНИЕ И SD") \
 	X(OtaWifi, "CONNECT TO WI-FI:", "ПОДКЛЮЧИТЕСЬ К WI-FI:") \
 	X(OtaPassword, "WI-FI PASSWORD:", "ПАРОЛЬ WI-FI:") \
 	X(OtaBrowser, "OPEN BROWSER:", "ОТКРОЙТЕ БРАУЗЕР:") \
 	X(OtaReady, "READY / 5 MIN TIMEOUT", "ГОТОВО / ТАЙМАУТ 5 МИН") \
 	X(OtaWriting, "WRITING / KEEP POWER ON", "ЗАПИСЬ / НЕ ВЫКЛЮЧАЙТЕ") \
-	X(OtaRestart, "VERIFIED / RESTARTING", "ПРОВЕРЕНО / ПЕРЕЗАГРУЗКА") \
+	X(OtaRestart, "VERIFIED / RESTARTING", "ПРОВЕРЕНО / РЕСТАРТ") \
 	X(OtaScan, "SCAN TO JOIN WI-FI", "СКАНИРУЙТЕ ДЛЯ WI-FI") \
 	X(OtaDetails, "DETAILS", "ДЕТАЛИ") \
 	X(OtaQr, "WI-FI QR", "WI-FI QR") \
@@ -129,7 +129,7 @@
 	X(PhoneSync, "PHONE SYNC", "СИНХР. ТЕЛ.") \
 	X(Waiting, "WAITING", "ОЖИДАНИЕ") \
 	X(OpenChronos, "OPEN CHRONOS", "ОТКР. CHRONOS") \
-	X(OpenSync, "OPEN CHRONOS TO SYNC", "ОТКР. CHRONOS ДЛЯ СИНХР.") \
+	X(OpenSync, "OPEN CHRONOS TO SYNC", "ОТКР. CHRONOS: СИНХР.") \
 	X(TimeUnavailable, "TIME UNAVAILABLE", "ВРЕМЯ НЕДОСТУПНО") \
 	X(Connected, "PHONE CONNECTED", "ТЕЛЕФОН ПОДКЛЮЧЁН") \
 	X(Offline, "PHONE OFFLINE", "ТЕЛЕФОН ОТКЛЮЧЁН") \
@@ -209,13 +209,13 @@
 	X(Favorites, "FAVORITES", "ИЗБРАННОЕ") \
 	X(EditFavorites, "EDIT FAVORITES", "РЕД. ИЗБРАННОЕ") \
 	X(NoFavorites, "NO FAVORITES ENABLED", "НЕТ ИЗБРАННЫХ") \
-	X(KeepOneFace, "KEEP ONE FACE", "ОСТАВЬТЕ ХОТЯ БЫ ОДНО") \
+	X(KeepOneFace, "KEEP ONE FACE", "МИНИМУМ 1 ЛИЦО") \
 	X(Enabled, "ENABLED", "ВКЛЮЧЕНЫ") \
 	X(FacesWifi, "WI-FI SETTINGS", "НАСТРОЙКИ WI-FI") \
 	X(FacesReady, "SETTINGS IN BROWSER", "НАСТРОЙКИ В БРАУЗЕРЕ") \
 	X(WebSettings, "WI-FI SETTINGS", "НАСТРОЙКИ WI-FI") \
 	X(WebScan, "SCAN TO OPEN SETTINGS", "СКАНИРУЙТЕ ДЛЯ НАСТРОЕК") \
-	X(WebSameWifi, "USE THE SAME WI-FI", "ИСПОЛЬЗУЙТЕ ТОТ ЖЕ WI-FI") \
+	X(WebSameWifi, "USE THE SAME WI-FI", "НУЖЕН ТОТ ЖЕ WI-FI") \
 	X(WebAuthorize, "SCAN QR TO AUTHORIZE", "СКАНИРУЙТЕ QR ДЛЯ ВХОДА") \
 	X(WebQr, "WEB QR", "ВЕБ QR") \
 	X(WeatherStaleWifi, "STALE / CHECK WI-FI", "УСТАРЕЛО / WI-FI") \
@@ -225,7 +225,7 @@
 	X(Charging, "CHARGING", "ЗАРЯДКА") \
 	X(On, "ON", "ВКЛ") \
 	X(Off, "OFF", "ВЫКЛ") \
-	X(Save, "SAVE", "СОХРАНИТЬ") \
+	X(Save, "SAVE", "СОХР.") \
 	X(Saved, "SAVED", "СОХРАНЕНО") \
 	X(ChangesSaved, "Changes saved", "Изменения сохранены") \
 	X(Font, "Font", "Шрифт") \
@@ -519,7 +519,7 @@
 	X(SoundReady, "SOUND: PWM READY", "ЗВУК: ГОТОВ") \
 	X(SoundError, "SOUND: PWM FAILED", "ЗВУК: ОШИБКА") \
 	X(FaceFlow, "FACE FLOW", "СМЕНА ЛИЦ") \
-	X(PhoneMode, "PHONE MODE (RESTART)", "РЕЖИМ ТЕЛ. (ПЕРЕЗАГР.)") \
+	X(PhoneMode, "PHONE MODE (RESTART)", "ТЕЛЕФОН (РЕСТАРТ)") \
 	X(AndroidMode, "ANDROID / CHRONOS", "ANDROID / CHRONOS") \
 	X(IphoneMode, "IPHONE / ANCS", "IPHONE / ANCS") \
 	X(Diagnostics, "DIAGNOSTICS", "ДИАГНОСТИКА") \
