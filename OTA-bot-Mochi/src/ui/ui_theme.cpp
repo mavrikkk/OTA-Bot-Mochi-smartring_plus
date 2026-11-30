@@ -140,6 +140,11 @@ void ui_label(Arduino_GFX *gfx, const String &text, int16_t x, int16_t y,
 		gfx->print(safe);
 		return;
 	}
+#if !defined(ESP32)
+	gfx->setCursor(x, y);
+	gfx->print(text);
+	return;
+#endif
 	int16_t cx = x;
 	for (unsigned int i = 0; i < safe.length(); ++i) {
 		uint8_t c = uint8_t(safe[i]);
