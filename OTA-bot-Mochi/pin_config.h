@@ -1,6 +1,6 @@
 /** @file pin_config.h @brief Select one hardware profile; modules depend on capabilities, not board names. */
 #pragma once
-#if (defined(MOCHI_BOARD_AMOLED_18) + defined(MOCHI_BOARD_LCD_169) + defined(MOCHI_BOARD_PROFILE)) + defined(MOCHI_BOARD_SMARTRING_PLUS) > 1
+#if (defined(MOCHI_BOARD_AMOLED_18) + defined(MOCHI_BOARD_LCD_169) + defined(MOCHI_BOARD_SMARTRING_PLUS) + defined(MOCHI_BOARD_PROFILE)) > 1
 #error "Select only one Mochi board profile"
 #endif
 #if defined(MOCHI_BOARD_PROFILE)
@@ -18,5 +18,8 @@
 #endif
 #ifndef MOCHI_BOARD_LCD_169
 #define MOCHI_BOARD_LCD_169 0
+#endif
+#ifndef MOCHI_BOARD_SMARTRING_PLUS
+#define MOCHI_BOARD_SMARTRING_PLUS 0
 #endif
 #include "src/boards/validate.h"
