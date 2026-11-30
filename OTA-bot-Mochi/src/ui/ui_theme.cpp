@@ -141,8 +141,18 @@ void ui_label(Arduino_GFX *gfx, const String &text, int16_t x, int16_t y,
 		return;
 	}
 #if !defined(ESP32)
+	String utf8;
+	utf8.reserve(safe.length() * 2);
+	for (unsigned int i = 0; i < safe.length(); ++i) {
+		uint8_t c = uint8_t(safe[i]);
+		if (c == 0xC0) { utf8 += char(0xD0); utf8 += char(0x81); }
+		else if (c == 0xC1) { utf8 += char(0xD1); utf8 += char(0x91); }
+		else if (c >= 0x80 && c <= 0xAF) { utf8 += char(0xD0); utf8 += char(c + 0x10); }
+		else if (c >= 0xB0 && c <= 0xBF) { utf8 += char(0xD1); utf8 += char(c - 0x30); }
+		else { utf8 += char(c); }
+	}
 	gfx->setCursor(x, y);
-	gfx->print(text);
+	gfx->print(utf8);
 	return;
 #endif
 	int16_t cx = x;
