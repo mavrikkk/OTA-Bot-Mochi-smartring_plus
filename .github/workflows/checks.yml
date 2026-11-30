@@ -75,6 +75,25 @@ jobs:
             --build-path "$RUNNER_TEMP/arduino-build" \
             --output-dir "$RUNNER_TEMP/firmware" \
             OTA-bot-Mochi
+      - name: Compile the SmartRing-Plus board profile
+        shell: bash
+        run: |
+          set -euo pipefail
+          arduino-cli compile --jobs 4 --warnings all \
+            --fqbn "esp32:esp32:esp32s3:CDCOnBoot=cdc,PSRAM=opi,FlashSize=16M" \
+            --build-property "upload.maximum_size=6553600" \
+            --build-property "compiler.cpp.extra_flags=-DMOCHI_BOARD_SMARTRING_PLUS" \
+            --build-path "$RUNNER_TEMP/arduino-build-smartring" \
+            --output-dir "$RUNNER_TEMP/firmware-smartring" \
+            OTA-bot-Mochi
+
+      - name: Publish SmartRing-Plus profile artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mochi-esp32s3-smartring-${{ github.sha }}
+          path: ${{ runner.temp }}/firmware-smartring/
+          if-no-files-found: error
+          retention-days: 14
       - name: Compile the AMOLED board profile, without connecting to a device
         shell: bash
         run: |
