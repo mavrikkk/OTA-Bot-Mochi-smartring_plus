@@ -130,6 +130,16 @@ void ui_label(Arduino_GFX *gfx, const String &text, int16_t x, int16_t y,
 	gfx->setTextWrap(false);
 	gfx->setTextSize(size);
 	gfx->setTextColor(color);
+	bool has_cyrillic = false;
+	for (unsigned int i = 0; i < safe.length(); ++i) {
+		uint8_t c = uint8_t(safe[i]);
+		if (c >= 0x80 && c <= 0xC1) { has_cyrillic = true; break; }
+	}
+	if (!has_cyrillic) {
+		gfx->setCursor(x, y);
+		gfx->print(safe);
+		return;
+	}
 	int16_t cx = x;
 	for (unsigned int i = 0; i < safe.length(); ++i) {
 		uint8_t c = uint8_t(safe[i]);
