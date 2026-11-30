@@ -5,6 +5,7 @@
  */
 #include "ui_theme.h"
 #include "ui_font.h"
+#include "cyrillic_font.h"
 #include "../../pin_config.h"
 #include "../power/backlight.h"
 #include "../power/battery.h"
@@ -72,6 +73,20 @@ String ui_ascii(const String &text) {
 			out += (c == '\n' || c >= 32) ? char(c) : ' ';
 			continue;
 		}
+		if (c >= 0x80 && c <= 0xC1) {
+			out += char(c);
+			continue;
+		}
+		if (c == 0xD0 && i + 1 < text.length()) {
+			uint8_t next = text[i + 1];
+			if (next == 0x81) { out += char(0xC0); ++i; continue; }
+			if (next >= 0x90 && next <= 0xBF) { out += char(next - 0x10); ++i; continue; }
+		}
+		if (c == 0xD1 && i + 1 < text.length()) {
+			uint8_t next = text[i + 1];
+			if (next == 0x91) { out += char(0xC1); ++i; continue; }
+			if (next >= 0x80 && next <= 0x8F) { out += char(next + 0x30); ++i; continue; }
+		}
 		char replacement = '?';
 		if (c == 0xC3 && i + 1 < text.length()) {
 			uint8_t next = text[i + 1];
@@ -115,8 +130,17 @@ void ui_label(Arduino_GFX *gfx, const String &text, int16_t x, int16_t y,
 	gfx->setTextWrap(false);
 	gfx->setTextSize(size);
 	gfx->setTextColor(color);
-	gfx->setCursor(x, y);
-	gfx->print(safe);
+	int16_t cx = x;
+	for (unsigned int i = 0; i < safe.length(); ++i) {
+		uint8_t c = uint8_t(safe[i]);
+		if (c >= 0x80 && c <= 0xC1) {
+			draw_cyrillic_glyph(gfx, c, cx, y, size, color);
+		} else {
+			gfx->setCursor(cx, y);
+			gfx->write(c);
+		}
+		cx += 6 * size;
+	}
 }
 
 void ui_center(Arduino_GFX *gfx, const String &text, int16_t y, uint8_t size, uint16_t color) {
