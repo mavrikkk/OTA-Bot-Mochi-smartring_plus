@@ -70,7 +70,7 @@ static void public_tests() {
 	assert(eyes_set_expression_by_name("sadup") && eyes_config().expression == SAD_UP);
 	static_assert(ANGEL == 145 && HALO == 43 && DEVIL == 44, "Keep existing face IDs stable");
 	assert(strcmp(tr_language(Text::ExprAngel, 0), "ANGEL") == 0);
-	assert(strcmp(tr_language(Text::ExprAngel, 1), "ANGELO") == 0);
+	assert(strcmp(tr_language(Text::ExprAngel, 1), "АНГЕЛ") == 0);
 	for (Expression id : {TIRED, FOCUSED, SLEEPY_EYES}) {
 		Serial.clear(); Serial.feed(std::string("mood ") + eyes_expression_name(id) + "\n");
 		while (Serial.available()) { settings_usb_poll(); }
