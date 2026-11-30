@@ -137,7 +137,7 @@ void ui_label(Arduino_GFX *gfx, const String &text, int16_t x, int16_t y,
 			draw_cyrillic_glyph(gfx, c, cx, y, size, color);
 		} else {
 			gfx->setCursor(cx, y);
-			gfx->write(c);
+			gfx->print(String(char(c)));
 		}
 		cx += 6 * size;
 	}
