@@ -435,8 +435,8 @@ static void locale_tests(Arduino_GFX &gfx, ChronosESP32 &watch) {
 	for (uint8_t page = 0; page < uint8_t(UiPage::Count); ++page) {
 		screens_draw(&gfx, watch, static_cast<UiPage>(page), 31000000 + page * 1000);
 	}
-	assert(std::find(gfx.text.begin(), gfx.text.end(), "IMPOSTAZIONI") != gfx.text.end());
-	assert(strcmp(tr_choice(1, 0), "BIANCO") == 0);
+	assert(std::find(gfx.text.begin(), gfx.text.end(), "НАСТРОЙКИ") != gfx.text.end());
+	assert(strcmp(tr_choice(1, 0), "БЕЛЫЙ") == 0);
 	assert(settings_save() && settings_init() && settings_get().language == 1);
 }
 
