@@ -1,6 +1,9 @@
 /** @file validate.h @brief Reject unsupported profile combinations before hardware initialization. */
 #pragma once
-#if (MOCHI_DISPLAY_ST7789 + MOCHI_DISPLAY_CO5300) != 1
+#ifndef MOCHI_DISPLAY_ST77916
+#define MOCHI_DISPLAY_ST77916 0
+#endif
+#if (MOCHI_DISPLAY_ST7789 + MOCHI_DISPLAY_CO5300 + MOCHI_DISPLAY_ST77916) != 1
 #error "Select exactly one supported display driver"
 #endif
 #if TP_SDA != IIC_SDA || TP_SCL != IIC_SCL || QMI_SDA != IIC_SDA || QMI_SCL != IIC_SCL || RTC_SDA != IIC_SDA || RTC_SCL != IIC_SCL
