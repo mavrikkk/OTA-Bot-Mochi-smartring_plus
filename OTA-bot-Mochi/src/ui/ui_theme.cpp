@@ -169,7 +169,11 @@ void ui_label(Arduino_GFX *gfx, const String &text, int16_t x, int16_t y,
 }
 
 void ui_center(Arduino_GFX *gfx, const String &text, int16_t y, uint8_t size, uint16_t color) {
+#if defined(MOCHI_DISPLAY_ST77916) && MOCHI_DISPLAY_ST77916 && LCD_WIDTH == 360 && LCD_HEIGHT == 360
+	const int16_t room = LCD_WIDTH - 80;
+#else
 	const int16_t room = LCD_WIDTH - ui_s(48);
+#endif
 	const String clipped = ui_font::fit(ui_ascii(text), room, size);
 	const int16_t width = ui_font::width(clipped, size);
 	ui_label(gfx, clipped, (LCD_WIDTH - width) / 2, ui_s(y), room, size, color);
@@ -190,7 +194,11 @@ void ui_status(Arduino_GFX *gfx, int16_t y, bool good, const String &text) {
 
 /** @brief Draw a content card. @param gfx Canvas. @param y Top (design space). @param height Height (design space). */
 void ui_card(Arduino_GFX *gfx, int16_t y, int16_t height) {
+#if defined(MOCHI_DISPLAY_ST77916) && MOCHI_DISPLAY_ST77916 && LCD_WIDTH == 360 && LCD_HEIGHT == 360
+	ui_box(gfx, 36, ui_s(y), LCD_WIDTH - 72, ui_s(height), UI_CARD, true);
+#else
 	ui_box(gfx, ui_s(12), ui_s(y), LCD_WIDTH - 2 * ui_s(12), ui_s(height), UI_CARD, true);
+#endif
 }
 
 /**
@@ -246,6 +254,15 @@ void ui_chrome(Arduino_GFX *gfx, const char *title, bool connected, uint8_t page
 	gfx->fillRect(0, 0, LCD_WIDTH, ui_s(52), UI_BG);
 	uint8_t charge = battery_percent();
 	bool charging = charging_active();
+#if defined(MOCHI_DISPLAY_ST77916) && MOCHI_DISPLAY_ST77916 && LCD_WIDTH == 360 && LCD_HEIGHT == 360
+	ui_sound_badge(gfx, 128, 18);
+	ui_label(gfx, charge == BATTERY_UNAVAILABLE ? String("--%") : String(charge) + "%",
+		158, 20, 44, 1, charging ? UI_ACCENT : UI_MUTED);
+	if (charging) { ui_charge_badge(gfx, 204, 18); }
+	gfx->fillCircle(224, 24, 3, connected ? UI_ACCENT : UI_MUTED);
+	gfx->fillRoundRect(68, 42, 5, 20, 2, UI_ACCENT);
+	ui_label(gfx, title, 80, 42, 210, 2, UI_TEXT);
+#else
 	ui_label(gfx, charge == BATTERY_UNAVAILABLE ? String("--%") : String(charge) + "%",
 		ui_s(174), ui_s(12), ui_s(32), 1, charging ? UI_ACCENT : UI_MUTED);
 	if (charging) { ui_charge_badge(gfx, ui_s(208), ui_s(11)); }
@@ -253,9 +270,9 @@ void ui_chrome(Arduino_GFX *gfx, const char *title, bool connected, uint8_t page
 	ui_sound_badge(gfx, ui_s(150), ui_s(11));
 	gfx->fillRoundRect(ui_s(6), ui_s(30), ui_s(4), ui_s(16), ui_s(2), UI_ACCENT);
 	ui_label(gfx, title, ui_s(16), ui_s(30), ui_s(208), 2, UI_TEXT);
+#endif
 	gfx->fillRect(0, ui_s(258), LCD_WIDTH, ui_s(22), UI_BG);
 	if (settings_page && ui_font::Supported) { return; }
-	// Pagination: a short accent pill marks the current page between small dots.
 	const int16_t step = ui_s(12), pill = ui_s(16), dot = ui_s(2) < 2 ? 2 : ui_s(2);
 	int16_t x = int16_t((LCD_WIDTH - (7 * step + pill)) / 2), y = ui_s(267);
 	for (uint8_t i = 0; i < 8; ++i) {
