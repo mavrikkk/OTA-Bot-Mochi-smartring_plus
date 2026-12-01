@@ -238,7 +238,6 @@ UiPage screens_scroll(UiPage page, int8_t scroll) {
 	}
 	if (page == UiPage::Clock) { return UiPage::Desk; }
 	if (page == UiPage::Desk) { return UiPage::Games; }
-	if (page == UiPage::Games || page == UiPage::Dice) { return page; }
 	if (page == UiPage::Navigation) {
 		view_route_temporary(!view_route_large(settings_get().route_large));
 		screens_invalidate();
