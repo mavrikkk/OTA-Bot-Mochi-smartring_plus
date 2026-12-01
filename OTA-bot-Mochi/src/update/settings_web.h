@@ -82,7 +82,7 @@ inline void state(WebServer &s, int code = 200) {
 		if (f.choices >= 0) {
 			for (uint8_t n = 0; n <= f.maximum; ++n) {
 				if (n) { json += ','; }
-				const char *label = f.choices == 5 ? (n ? "Italiano" : "English") : tr_choice(f.choices, n);
+				const char *label = f.choices == 5 ? (n ? "Русский" : "English") : tr_choice(f.choices, n);
 				json += String("{\"label\":") + face_web::quoted(label) + ",\"enabled\":" +
 					(f.choices != 2 || face_filter().allows(Expression(n)) ? "true" : "false") + "}";
 			}
