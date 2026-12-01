@@ -144,8 +144,8 @@ void save_band(Arduino_GFX *gfx, const char *right) {
 		centered_label(gfx, right, right_x + ui_s(6), width - 2 * ui_s(6), mid, UI_TEXT, UI_CARD);
 		return;
 	}
-	ui_button(gfx, ui_s(2), top, ui_s(116), bottom - top, tr(left), settings_dirty() || save_failed);
-	ui_button(gfx, ui_s(122), top, ui_s(116), bottom - top, right);
+	ui_button(gfx, ui_ox() + ui_s(2), top, ui_s(116), bottom - top, tr(left), settings_dirty() || save_failed);
+	ui_button(gfx, ui_ox() + ui_s(122), top, ui_s(116), bottom - top, right);
 }
 
 /** @brief Fit a setting label and right-aligned value on one line with a trailing chevron. */
@@ -190,15 +190,16 @@ void row(Arduino_GFX *gfx, uint8_t index, const char *label, const String &value
 		row_inline(gfx, index, y, label, value);
 		return;
 	}
+	int16_t ox = ui_ox();
 	ui_card(gfx, design_y + 2, 40);
 	bool on = value == tr(Text::On), off = value == tr(Text::Off);
-	ui_label(gfx, label, ui_s(24), y + ui_s(7), on || off ? ui_s(156) : ui_s(192), 1, UI_MUTED);
-	if (!on && !off) { ui_label(gfx, value, ui_s(24), y + ui_s(23), ui_s(192), 1, UI_ACCENT); return; }
+	ui_label(gfx, label, ox + ui_s(24), y + ui_s(7), on || off ? ui_s(156) : ui_s(192), 1, UI_MUTED);
+	if (!on && !off) { ui_label(gfx, value, ox + ui_s(24), y + ui_s(23), ui_s(192), 1, UI_ACCENT); return; }
 	// Toggle rows show a switch instead of a yes/no word.
-	int16_t sx = ui_s(184), sy = y + ui_s(14), sw = ui_s(32), sh = ui_s(16);
+	int16_t sx = ox + ui_s(184), sy = y + ui_s(14), sw = ui_s(32), sh = ui_s(16);
 	gfx->fillRoundRect(sx, sy, sw, sh, sh / 2, on ? UI_ACCENT : UI_LINE);
 	gfx->fillCircle(on ? sx + sw - sh / 2 : sx + sh / 2, sy + sh / 2, sh / 2 - ui_s(3), on ? UI_BG : UI_MUTED);
-	ui_label(gfx, value, ui_s(24), y + ui_s(23), ui_s(120), 1, on ? UI_TEXT : UI_MUTED);
+	ui_label(gfx, value, ox + ui_s(24), y + ui_s(23), ui_s(120), 1, on ? UI_TEXT : UI_MUTED);
 }
 
 /** @brief Cycle to the next bounded brightness preset. @param value Current. @param night Night range. @return Next. */
@@ -393,41 +394,44 @@ void settings_menu_draw(Arduino_GFX *gfx) {
 	if (AMOLED_MENU) {
 		category_pill(gfx, tr_settings_tab(tab));
 	} else {
-		ui_box(gfx, ui_s(2), ui_s(52), ui_s(68), ui_s(36), UI_CARD, true);
-		ui_box(gfx, ui_s(170), ui_s(52), ui_s(68), ui_s(36), UI_CARD, true);
-		ui_label(gfx, "<", ui_s(30), ui_s(62), ui_s(24), 2, UI_ACCENT);
-		ui_label(gfx, ">", ui_s(198), ui_s(62), ui_s(24), 2, UI_ACCENT);
-		ui_label(gfx, tr_settings_tab(tab), ui_s(78), ui_s(58), ui_s(84), 1, UI_ACCENT);
-		ui_label(gfx, String(tab + 1) + "/" + String(uint8_t(TAB_COUNT)), ui_s(108), ui_s(74), ui_s(24), 1, UI_MUTED);
+		int16_t ox = ui_ox();
+		ui_box(gfx, ox + ui_s(2), ui_s(52), ui_s(68), ui_s(36), UI_CARD, true);
+		ui_box(gfx, ox + ui_s(170), ui_s(52), ui_s(68), ui_s(36), UI_CARD, true);
+		ui_label(gfx, "<", ox + ui_s(30), ui_s(62), ui_s(24), 2, UI_ACCENT);
+		ui_label(gfx, ">", ox + ui_s(198), ui_s(62), ui_s(24), 2, UI_ACCENT);
+		ui_label(gfx, tr_settings_tab(tab), ox + ui_s(78), ui_s(58), ui_s(84), 1, UI_ACCENT);
+		ui_label(gfx, String(tab + 1) + "/" + String(uint8_t(TAB_COUNT)), ox + ui_s(108), ui_s(74), ui_s(24), 1, UI_MUTED);
 	}
 	if (tab < 3) { basic_rows(gfx, p); } else { extra_rows(gfx, p); }
 	if (row_count() > 3) {
 		uint8_t max_scroll = row_count() - 3;
-		gfx->fillRoundRect(ui_s(232), ui_s(92), ui_s(3), ui_s(128), ui_s(1), UI_LINE);
-		gfx->fillRoundRect(ui_s(232), ui_s(int16_t(92 + first_row * (128 - 60) / max_scroll)), ui_s(3), ui_s(60), ui_s(1), UI_ACCENT);
+		int16_t ox = ui_ox();
+		gfx->fillRoundRect(ox + ui_s(232), ui_s(92), ui_s(3), ui_s(128), ui_s(1), UI_LINE);
+		gfx->fillRoundRect(ox + ui_s(232), ui_s(int16_t(92 + first_row * (128 - 60) / max_scroll)), ui_s(3), ui_s(60), ui_s(1), UI_ACCENT);
 	}
 	save_band(gfx, tr(tab == 4 && sound_options ? Text::Back : Text::EyesButton));
 }
 
 /** @brief Interpret tap coordinates without conflating swipes/holds. @param x X. @param y Y. @return Action. */
 MenuAction settings_menu_tap(int16_t x, int16_t y) {
+	int16_t ox = ui_ox();
 	if (x < 0 || x >= LCD_WIDTH || y < 0 || y >= LCD_HEIGHT) { return MenuAction::None; }
 	if (diagnostics_open) {
 		if (y < ui_s(224) || y >= bottom_band_bottom()) { return MenuAction::None; }
 		diagnostics_open = false; return MenuAction::Changed;
 	}
 	if (grid_open) {
-		if (filter_open && x >= ui_s(170) && y >= ui_s(52) && y < ui_s(88)) { return MenuAction::FacesWeb; }
+		if (filter_open && x >= ox + ui_s(170) && y >= ui_s(52) && y < ui_s(88)) { return MenuAction::FacesWeb; }
 		if (y >= ui_s(224) && y < bottom_band_bottom()) {
-			if (x < ui_s(120)) { save_from_menu(); } else { grid_close(); }
+			if (x < ox + ui_s(120)) { save_from_menu(); } else { grid_close(); }
 			return MenuAction::Changed;
 		}
 		return grid_cell(x, y) ? MenuAction::Changed : MenuAction::None;
 	}
 	if (y >= ui_s(52) && y < ui_s(90)) {
-		if (x >= ui_s(72) && x < ui_s(168)) { return MenuAction::None; }
+		if (x >= ox + ui_s(72) && x < ox + ui_s(168)) { return MenuAction::None; }
 		sliding_row = NO_ROW;
-		const int8_t direction = x < ui_s(72) ? -1 : 1;
+		const int8_t direction = x < ox + ui_s(72) ? -1 : 1;
 		previous_tab = tab;
 		tab = (tab + TAB_COUNT + direction) % TAB_COUNT;
 		if (AMOLED_MENU) { title_direction = direction; slide_pending = true; }
@@ -435,7 +439,7 @@ MenuAction settings_menu_tap(int16_t x, int16_t y) {
 		return MenuAction::Changed;
 	}
 	if (y >= ui_s(224) && y < bottom_band_bottom()) {
-		if (x >= ui_s(120)) {
+		if (x >= ox + ui_s(120)) {
 			if (tab == 4 && sound_options) { sound_options = false; first_row = 0; return MenuAction::Changed; }
 			grid_close();
 			return MenuAction::Exit;
