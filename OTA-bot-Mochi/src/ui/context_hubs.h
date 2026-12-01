@@ -35,9 +35,10 @@ inline ContextHub context_hub(UiPage page) {
 /** @brief Render scaled tiles and the adjacent layer's navigation hint. @param gfx Canvas. @param page Hub page. */
 inline void context_hub_draw(Arduino_GFX *gfx, UiPage page) {
 	const auto hub = context_hub(page);
+	const int16_t ox = ui_ox();
 	uint8_t columns = uint8_t((ui_s(88) - 4) / (6 * ui_text_size(1)));
 	for (uint8_t i = 0; i < hub.count; ++i) {
-		int16_t x = ui_s(i % 2 ? 126 : 6), y = ui_s(56 + (i / 2) * 45);
+		int16_t x = ox + ui_s(i % 2 ? 126 : 6), y = ui_s(56 + (i / 2) * 45);
 		ui_box(gfx, x, y, ui_s(108), ui_s(40), UI_CARD, true);
 		gfx->fillRoundRect(x + ui_s(6), y + ui_s(12), ui_s(3), ui_s(16), ui_s(1), UI_ACCENT);
 		TextLines lines = wrap_text(tr(hub.tiles[i].label), columns, ui_s(88) - 4);
@@ -46,13 +47,14 @@ inline void context_hub_draw(Arduino_GFX *gfx, UiPage page) {
 			ui_label(gfx, lines.line[l], x + ui_s(15), top + l * ui_s(16), ui_s(86), 1, UI_TEXT);
 		}
 	}
-	ui_label(gfx, tr(page == UiPage::DriveHub ? Text::DriveBack2 : (page == UiPage::Games ? Text::BackDesk : Text::GamesHint)), ui_s(12), ui_s(238), ui_s(216), 1, UI_MUTED);
+	ui_center(gfx, tr(page == UiPage::DriveHub ? Text::DriveBack2 : (page == UiPage::Games ? Text::BackDesk : Text::GamesHint)), 238, 1, UI_MUTED);
 }
 /** @brief Ignore card gaps, hidden entries and the footer hint. @param page Hub page. @param x Pixel X. @param y Pixel Y. @return Selected page or hub. */
 inline UiPage context_hub_tap(UiPage page, int16_t x, int16_t y) {
 	const auto hub = context_hub(page);
+	const int16_t ox = ui_ox();
 	for (uint8_t i = 0; i < hub.count; ++i) {
-		int16_t left = ui_s(i % 2 ? 126 : 6), top = ui_s(56 + (i / 2) * 45);
+		int16_t left = ox + ui_s(i % 2 ? 126 : 6), top = ui_s(56 + (i / 2) * 45);
 		if (x >= left && x < left + ui_s(108) && y >= top && y < top + ui_s(40)) { return hub.tiles[i].page; }
 	}
 	return page;
