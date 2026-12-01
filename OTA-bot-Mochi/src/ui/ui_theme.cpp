@@ -274,10 +274,11 @@ void ui_chrome(Arduino_GFX *gfx, const char *title, bool connected, uint8_t page
 #endif
 	gfx->fillRect(0, ui_s(258), LCD_WIDTH, ui_s(22), UI_BG);
 	if (settings_page && ui_font::Supported) { return; }
+	uint8_t dot_page = page == 1 ? 1 : (page == 5 ? 2 : (page == 7 ? 3 : 0));
 	const int16_t step = ui_s(12), pill = ui_s(16), dot = ui_s(2) < 2 ? 2 : ui_s(2);
-	int16_t x = int16_t((LCD_WIDTH - (7 * step + pill)) / 2), y = ui_s(267);
-	for (uint8_t i = 0; i < 8; ++i) {
-		if (i == page) {
+	int16_t x = int16_t((LCD_WIDTH - (3 * step + pill)) / 2), y = ui_s(267);
+	for (uint8_t i = 0; i < 4; ++i) {
+		if (i == dot_page) {
 			gfx->fillRoundRect(x, y - dot - 1, pill, 2 * dot + 3, dot + 1, UI_ACCENT);
 			x += pill + step - 2 * dot;
 		} else {
