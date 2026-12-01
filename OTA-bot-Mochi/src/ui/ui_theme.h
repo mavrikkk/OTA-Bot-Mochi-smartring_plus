@@ -49,6 +49,13 @@ inline int16_t ui_s(int16_t value) { return int16_t(int32_t(value) * ui_scale() 
  * @param size Design text size.
  * @return Effective text size.
  */
+
+/** @brief Horizontal centering offset for panels wider than the scaled 240x280 design space. */
+inline int16_t ui_ox() {
+	int16_t extra = LCD_WIDTH - ui_s(UI_DESIGN_W);
+	return extra > 0 ? extra / 2 : 0;
+}
+
 inline uint8_t ui_text_size(uint8_t size) { return (size <= 3 && ui_scale() >= 140) ? uint8_t(size + 1) : size; }
 
 /** @brief Apply the eye color to text, icons, controls and tinted cards. @param color RGB565 eye color. */
