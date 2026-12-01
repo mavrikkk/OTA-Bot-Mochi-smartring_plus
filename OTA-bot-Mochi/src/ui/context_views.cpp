@@ -223,26 +223,13 @@ bool screens_hold(UiPage page, uint32_t now) {
 /** @brief Dispatch vertical gestures without persisting session choices. @param page Page. @param scroll +1 up, -1 down. @return Target. */
 UiPage screens_scroll(UiPage page, int8_t scroll) {
 	if (!scroll) { return page; }
-	if (screens_drive(page)) {
-		if (page == UiPage::Drive) { return scroll < 0 ? UiPage::DriveHub : page; }
-		if (page == UiPage::DriveHub) { return scroll > 0 ? UiPage::Drive : page; }
-		return scroll > 0 ? UiPage::DriveHub : page;
-	}
-	if (page == UiPage::Phone && phone_view_scroll(scroll)) { return page; }
 	if (scroll > 0) {
-		if (page == UiPage::Pong || page == UiPage::Tris || page == UiPage::Dice ||
-			page == UiPage::FlappyBird) { return UiPage::Games; }
 		if (page == UiPage::Desk) { return UiPage::Clock; }
 		if (uint8_t(page) > uint8_t(UiPage::Desk)) { return UiPage::Desk; }
 		return page;
 	}
 	if (page == UiPage::Clock) { return UiPage::Desk; }
-	if (page == UiPage::Desk) { return UiPage::Games; }
-	if (page == UiPage::Navigation) {
-		view_route_temporary(!view_route_large(settings_get().route_large));
-		screens_invalidate();
-		return page;
-	}
+	if (page == UiPage::Desk) { return page; }
 	if (page == UiPage::Weather) { weather_request(); screens_invalidate(); return page; }
 	return UiPage::Eyes;
 }
