@@ -37,18 +37,18 @@ footer{position:fixed;bottom:0;left:0;right:0;background:#101615;border-top:1px 
 <script>
 const token='%TOKEN%'||location.hash.slice(1),it=document.documentElement.lang==='it',el=id=>document.getElementById(id);
 const w=it?{
- title:'Impostazioni di Mochi',intro:'Le stesse impostazioni del display. Salva per mantenerle al riavvio; l’autorotazione resta solo per la sessione. L’accesso web dura 5 minuti, la rete salvata rimane connessa.',
- facesLink:'Libreria facce',ntpLink:'Wi-Fi, ora e meteo',reload:'Ricarica',save:'Salva impostazioni display',loading:'Caricamento…',
- saved:'Impostazioni salvate.',changed:'Modifiche non salvate.',discard:'Scartare le modifiche non salvate?',
- failed:'Connessione non riuscita. Ricollegati al Wi-Fi di Mochi; se la sessione è scaduta, riaprila dal display.',
- conflict:'Le impostazioni sono cambiate. Ricarica prima di salvare.',
- storage:'Salvataggio fallito. Le modifiche restano in RAM: riprova Salva impostazioni.',
- invalid:'Valori non validi o faccia esclusa. Ricarica la lista e riprova.',
- actionsTitle:'Azioni del dispositivo',actionNote:'Salva prima le modifiche. Calibra solo da fermo. Il test rispetta audio disattivato e silenzioso notturno.',
- calibrate:'Calibra IMU',test:'Prova audio',firmware:'Aggiorna firmware…',
- firmwareConfirm:'Passare alla modalità firmware? La sincronizzazione NTP verrà interrotta e servirà un file app.bin compatibile.',
- saveFirst:'Salva prima le impostazioni.',calibration:['Non calibrato','Calibrazione in corso…','Calibrazione pronta','Calibrazione non riuscita'],
- calibrationSave:'Calibrazione in RAM: salvataggio non riuscito.',audio:'Audio',
+ title:'Настройки Mochi',intro:'Те же настройки, что и на дисплее. Сохраните, чтобы они остались после перезагрузки; автоповорот действует только в этой сессии. Веб-доступ открыт 5 минут, сохранённый Wi-Fi остаётся подключён.',
+ facesLink:'Библиотека лиц',ntpLink:'Wi-Fi, время и погода',reload:'Обновить',save:'Сохранить настройки дисплея',loading:'Загрузка…',
+ saved:'Настройки сохранены.',changed:'Есть несохранённые изменения.',discard:'Отменить несохранённые изменения?',
+ failed:'Нет соединения. Переподключитесь к Wi-Fi Mochi; если сессия истекла, откройте её заново на дисплее.',
+ conflict:'Настройки изменились. Обновите страницу перед сохранением.',
+ storage:'Ошибка сохранения. Изменения остались в RAM: нажмите «Сохранить» ещё раз.',
+ invalid:'Неверные значения или скрытое лицо. Обновите список и попробуйте снова.',
+ actionsTitle:'Действия с устройством',actionNote:'Сначала сохраните изменения. Калибруйте только в неподвижном состоянии. Тест звука учитывает отключение звука и ночную тишину.',
+ calibrate:'Калибровка IMU',test:'Тест звука',firmware:'Обновить прошивку…',
+ firmwareConfirm:'Перейти в режим прошивки? Синхронизация NTP остановится, потребуется совместимый файл app.bin.',
+ saveFirst:'Сначала сохраните настройки.',calibration:['Не откалиброван','Калибровка…','Калибровка готова','Ошибка калибровки'],
+ calibrationSave:'Калибровка в RAM: ошибка сохранения.',audio:'Звук',
 }:{
  title:'Mochi settings',intro:'The same settings as the display. Save to keep them after restart; auto-rotation is session-only. Web access lasts 5 minutes; saved Wi-Fi stays connected.',
  facesLink:'Face library',ntpLink:'Wi-Fi, time and weather',reload:'Reload',save:'Save display settings',loading:'Loading…',
@@ -95,7 +95,7 @@ function render(state){
   else{input.type='number';input.min=f.min;input.max=f.max;input.step=1;input.value=f.value;input.required=true;}
   input.oninput=()=>{dirty=true;el('status').textContent=w.changed;controls(false);};
   if(f.toggle){label.prepend(input);section.append(label);}else section.append(label,input);
-  if(f.key==='auto_rotate'){const note=document.createElement('small');note.textContent=it?'Solo sessione, come sul display.':'Session only, as on the display.';section.append(note);}
+  if(f.key==='auto_rotate'){const note=document.createElement('small');note.textContent=it?'Только для этой сессии, как на дисплее.':'Session only, as on the display.';section.append(note);}
  }
  actions(state);el('status').textContent=dirty?w.changed:w.saved;
 }
