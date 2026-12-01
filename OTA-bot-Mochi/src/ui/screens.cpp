@@ -107,7 +107,7 @@ uint8_t paragraph(Arduino_GFX *gfx, const String &text, int16_t y,
 		if (i + 1 == count && lines.count > count) {
 			line = (ui_font::active() ? line : line.substring(0, columns - 3)) + "...";
 		}
-		message_line(gfx, line, ui_s(28), ui_s(y) + i * pitch, ui_s(184), size, color, zoom);
+		message_line(gfx, line, ui_ox() +ui_s(28), ui_s(y) + i * pitch, ui_s(184), size, color, zoom);
 	}
 	return lines.count < count ? lines.count : count;
 }
@@ -123,6 +123,7 @@ void alert_label(Arduino_GFX *gfx, const String &text, int16_t x, int16_t y,
 
 /** @brief Draw the latest notification with automatic message pagination. */
 void notification_screen(Arduino_GFX *gfx, uint32_t now) {
+	int16_t ox = ui_ox();
 	if (!cached.has_notification) {
 		ui_empty(gfx, tr(Text::Quiet), tr(Text::AlertHint));
 		return;
@@ -130,8 +131,8 @@ void notification_screen(Arduino_GFX *gfx, uint32_t now) {
 	ui_card(gfx, 58, 160);
 	const Notification &n = cached.notification;
 	constexpr uint16_t zoom = ui_font::Supported ? 224 : 256;
-	message_line(gfx, n.app.length() ? n.app : tr(Text::Phone), ui_s(28), ui_s(66), ui_s(126), 2, UI_ACCENT, zoom);
-	alert_label(gfx, n.time, ui_s(164), ui_s(70), ui_s(48), UI_MUTED);
+	message_line(gfx, n.app.length() ? n.app : tr(Text::Phone), ox + ui_s(28), ui_s(66), ui_s(126), 2, UI_ACCENT, zoom);
+	alert_label(gfx, n.time, ox + ui_s(164), ui_s(70), ui_s(48), UI_MUTED);
 	const uint8_t title_lines = paragraph(gfx, n.title, 90, 2, UI_TEXT, 2, 18, zoom);
 	const int16_t divider = 94 + 20 * title_lines;
 	gfx->drawFastHLine(ui_s(28), ui_s(divider), ui_s(184), UI_LINE);
@@ -145,7 +146,7 @@ void notification_screen(Arduino_GFX *gfx, uint32_t now) {
 		message_line(gfx, lines.line[first + i], ui_s(28), ui_s(divider + 8 + 19 * i), ui_s(184), 2, UI_TEXT, zoom);
 	}
 	alert_label(gfx, String(cached.notification_index + 1) + "/" + String(cached.notification_count),
-		ui_s(166), ui_s(202), ui_s(46), UI_MUTED);
+		ox + ui_s(166), ui_s(202), ui_s(46), UI_MUTED);
 	static const char *arrows[] = {"<", nullptr, ">"};
 	for (uint8_t i = 0; i < 3; ++i) {
 		const int16_t x = alert_layout::button_left(i);
@@ -160,8 +161,8 @@ void notification_screen(Arduino_GFX *gfx, uint32_t now) {
  */
 void call_screen(Arduino_GFX *gfx) {
 	ui_card(gfx, 62, 152);
-	gfx->drawCircle(ui_s(120), ui_s(98), ui_s(28), UI_LINE);
-	gfx->fillCircle(ui_s(120), ui_s(98), ui_s(22), UI_WARM);
+	gfx->drawCircle(ui_ox() +ui_s(120), ui_s(98), ui_s(28), UI_LINE);
+	gfx->fillCircle(ui_ox() +ui_s(120), ui_s(98), ui_s(22), UI_WARM);
 	ui_center(gfx, tr(Text::CallTag), 95, 1, UI_BG);
 	ui_center(gfx, tr(Text::Incoming), 137, 2, UI_TEXT);
 	paragraph(gfx, cached.caller.length() ? cached.caller : tr(Text::UnknownCaller), 172, 3, UI_WARM);
@@ -173,6 +174,7 @@ void call_screen(Arduino_GFX *gfx) {
  * @param gfx Canvas.
  */
 void navigation_screen(Arduino_GFX *gfx) {
+	int16_t ox = ui_ox();
 	if (view_route_large(settings_get().route_large)) { context_route(gfx, cached); return; }
 	const Navigation &nav = cached.navigation;
 	if (!nav.active) {
@@ -181,14 +183,14 @@ void navigation_screen(Arduino_GFX *gfx) {
 	}
 	ui_card(gfx, 62, 98);
 	if (nav.hasIcon && cached.has_icon && cached.icon_crc == nav.iconCRC) {
-		gfx->drawBitmap(ui_s(28), ui_s(80), cached.icon, 48, 48, UI_ACCENT);
+		gfx->drawBitmap(ox + ui_s(28), ui_s(80), cached.icon, 48, 48, UI_ACCENT);
 	} else {
-		gfx->drawRoundRect(ui_s(28), ui_s(80), ui_s(48), ui_s(48), ui_s(10), UI_LINE);
-		ui_label(gfx, "...", ui_s(42), ui_s(101), ui_s(24), 1, UI_MUTED);
+		gfx->drawRoundRect(ox + ui_s(28), ui_s(80), ui_s(48), ui_s(48), ui_s(10), UI_LINE);
+		ui_label(gfx, "...", ox + ui_s(42), ui_s(101), ui_s(24), 1, UI_MUTED);
 	}
-	ui_label(gfx, nav.title, ui_s(88), ui_s(80), ui_s(124), 2, UI_TEXT);
-	ui_label(gfx, nav.distance, ui_s(88), ui_s(110), ui_s(124), 1, UI_ACCENT);
-	ui_label(gfx, nav.speed, ui_s(88), ui_s(132), ui_s(124), 1, UI_MUTED);
+	ui_label(gfx, nav.title, ox + ui_s(88), ui_s(80), ui_s(124), 2, UI_TEXT);
+	ui_label(gfx, nav.distance, ox + ui_s(88), ui_s(110), ui_s(124), 1, UI_ACCENT);
+	ui_label(gfx, nav.speed, ox + ui_s(88), ui_s(132), ui_s(124), 1, UI_MUTED);
 	ui_card(gfx, 174, 60);
 	paragraph(gfx, nav.directions, 178, 3, UI_TEXT);
 	ui_label(gfx, "ETA " + nav.eta + " / " + nav.duration, ui_s(28), ui_s(220), ui_s(184), 1, UI_MUTED);
@@ -210,6 +212,7 @@ const char *weekday(int day) {
  * @param now Millisecond timestamp.
  */
 void weather_screen(Arduino_GFX *gfx, uint32_t now) {
+	int16_t ox = ui_ox();
 	if (!cached.has_weather) {
 		ui_empty(gfx, tr(Text::WeatherMissing), tr(settings_get().phone_ios ? Text::IosWeatherHint : Text::WeatherHint));
 		return;
@@ -217,8 +220,8 @@ void weather_screen(Arduino_GFX *gfx, uint32_t now) {
 	const Weather &w = cached.weather[0];
 	ui_card(gfx, 62, 110);
 	ui_label(gfx, cached.city.length() ? cached.city : tr(Text::Weather), ui_s(28), ui_s(76), ui_s(184), 1, UI_ACCENT);
-	ui_label(gfx, String(w.temp) + "C", ui_s(28), ui_s(105), ui_s(132), 4, UI_TEXT);
-	ui_weather_icon(gfx, w.icon, ui_s(184), ui_s(124));
+	ui_label(gfx, String(w.temp) + "C", ox + ui_s(28), ui_s(105), ui_s(132), 4, UI_TEXT);
+	ui_weather_icon(gfx, w.icon, ox + ui_s(184), ui_s(124));
 	bool stale = weather_stale(now, cached.weather_received);
 	ui_label(gfx, stale ? tr(cached.weather_internet ? Text::WeatherStaleWifi : Text::Stale) :
 		(cached.weather_internet ? String("Open-Meteo ") : String(tr(Text::Updated))) + cached.weather_time,
@@ -230,7 +233,7 @@ void weather_screen(Arduino_GFX *gfx, uint32_t now) {
 	}
 	for (uint8_t i = 0; i < cached.weather_count; ++i) {
 		const Weather &day = cached.weather[i];
-		int16_t x = ui_s(int16_t(26 + i * 66));
+		int16_t x = ox + ui_s(int16_t(26 + i * 66));
 		if (i) { gfx->drawFastVLine(x - ui_s(5), ui_s(184), ui_s(34), UI_LINE); }
 		ui_label(gfx, weekday(day.day), x, ui_s(186), ui_s(60), 1, i ? UI_MUTED : UI_ACCENT);
 		ui_label(gfx, String(day.high), x, ui_s(206), ui_s(24), 1, UI_TEXT);
