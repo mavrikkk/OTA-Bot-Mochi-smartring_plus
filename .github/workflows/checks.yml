@@ -81,17 +81,6 @@ jobs:
             ${{ runner.temp }}/arduino-build
             ${{ runner.temp }}/arduino-build-amoled
           key: objects-${{ runner.os }}-${{ hashFiles('.github/workflows/checks.yml', 'versions.ini') }}-${{ hashFiles('OTA-bot-Mochi/**') }}
-      #- name: Compile, without connecting to a device
-      #  shell: bash
-      #  run: |
-      #    set -euo pipefail
-      #    arduino-cli compile --jobs 4 --warnings all \
-      #      --fqbn "$BOARD_FQBN" \
-      #      --build-property "upload.maximum_size=6553600" \
-      #      --build-property "compiler.cpp.extra_flags=-DMOCHI_BOARD_LCD_169" \
-      #      --build-path "$RUNNER_TEMP/arduino-build" \
-      #      --output-dir "$RUNNER_TEMP/firmware" \
-      #      OTA-bot-Mochi
       - name: Compile the SmartRing-Plus board profile
         shell: bash
         run: |
@@ -111,76 +100,3 @@ jobs:
           path: ${{ runner.temp }}/firmware-smartring/
           if-no-files-found: error
           retention-days: 14
-      #- name: Compile the AMOLED board profile, without connecting to a device
-      #  shell: bash
-      #  run: |
-      #    set -euo pipefail
-      #    arduino-cli compile --jobs 4 --warnings all \
-      #      --fqbn "esp32:esp32:esp32s3:CDCOnBoot=cdc,PSRAM=opi,FlashSize=16M" \
-      #      --build-property "upload.maximum_size=6553600" \
-      #      --build-property "compiler.cpp.extra_flags=-DMOCHI_BOARD_AMOLED_18" \
-      #      --build-path "$RUNNER_TEMP/arduino-build-amoled" \
-      #      --output-dir "$RUNNER_TEMP/firmware-amoled" \
-      #      OTA-bot-Mochi
-      - name: Record build profile and checksums
-        shell: bash
-        run: |
-          set -euo pipefail
-          cd "$RUNNER_TEMP/firmware"
-          {
-            printf 'Commit: %s\n' "$GITHUB_SHA"
-            printf 'Source ref: %s\n' "$GITHUB_REF"
-            printf 'Build run: %s/%s/actions/runs/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID"
-            printf 'Arduino CLI: %s\n' "$ARDUINO_CLI_VERSION"
-            printf 'ESP32 core: %s\n' "$ESP32_CORE_VERSION"
-            printf 'FQBN: %s\n' "$BOARD_FQBN"
-            printf 'Libraries: ESP32Time %s; NimBLE-Arduino %s; ChronosESP32 %s; GFX Library for Arduino %s\n' "$ESP32TIME_VERSION" "$NIMBLE_VERSION" "$CHRONOS_VERSION" "$GFX_VERSION"
-            printf 'Reference board: Waveshare ESP32-S3-Touch-LCD-1.69 OLD\n'
-            printf 'Profile: -DMOCHI_BOARD_LCD_169\n'
-            printf 'Partitions: sketch partitions.csv, Mochi 16MB OTA layout v1, two 0x640000-byte app slots\n'
-            printf 'Confirm the 16MB flash profile; PSRAM must stay disabled on the OLD board.\n'
-          } > BUILD-INFO.txt
-          sha256sum -- *.bin > SHA256SUMS.txt
-          cd "$RUNNER_TEMP/firmware-amoled"
-          {
-            printf 'Commit: %s\n' "$GITHUB_SHA"
-            printf 'Source ref: %s\n' "$GITHUB_REF"
-            printf 'Build run: %s/%s/actions/runs/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID"
-            printf 'Arduino CLI: %s\n' "$ARDUINO_CLI_VERSION"
-            printf 'ESP32 core: %s\n' "$ESP32_CORE_VERSION"
-            printf 'Libraries: ESP32Time %s; NimBLE-Arduino %s; ChronosESP32 %s; GFX Library for Arduino %s\n' "$ESP32TIME_VERSION" "$NIMBLE_VERSION" "$CHRONOS_VERSION" "$GFX_VERSION"
-            printf 'Profile: -DMOCHI_BOARD_AMOLED_18 (Waveshare ESP32-S3-Touch-AMOLED-1.8 V2)\n'
-            printf 'Partitions: sketch partitions.csv, Mochi 16MB OTA layout v1, two 0x640000-byte app slots\n'
-            printf 'FQBN: esp32:esp32:esp32s3:CDCOnBoot=cdc,PSRAM=opi,FlashSize=16M\n'
-            printf 'The 8MB octal PSRAM holds the 368x448 frame canvas; see docs/BOARDS.md.\n'
-          } > BUILD-INFO.txt
-          sha256sum -- *.bin > SHA256SUMS.txt
-          for directory in "$RUNNER_TEMP/firmware" "$RUNNER_TEMP/firmware-amoled"; do
-            profile="$BOARD_FQBN"
-            if [[ "$directory" == *firmware-amoled ]]; then
-              profile="esp32:esp32:esp32s3:CDCOnBoot=cdc,PSRAM=opi,FlashSize=16M"
-            fi
-            {
-              printf '\nResolved compiler and framework tools:\n'
-              arduino-cli compile --fqbn "$profile" --show-properties "$GITHUB_WORKSPACE/OTA-bot-Mochi" | \
-                grep -E '^(runtime.tools.*\.path|compiler\.(c|cpp)\.(cmd|flags)|build\.(partitions|flash_mode|flash_freq))='
-              arduino-cli core list
-              arduino-cli lib list
-            } >> "$directory/BUILD-INFO.txt"
-            (cd "$directory" && sha256sum --check SHA256SUMS.txt)
-          done
-      #- name: Publish downloadable firmware artifact
-      #  uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-      #  with:
-      #    name: mochi-esp32s3-${{ github.sha }}
-      #    path: ${{ runner.temp }}/firmware/
-      #    if-no-files-found: error
-      #    retention-days: 14
-
-      #- name: Publish AMOLED profile artifact
-      #  uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-      #  with:
-      #    name: mochi-esp32s3-amoled-${{ github.sha }}
-      #    path: ${{ runner.temp }}/firmware-amoled/
-      #    if-no-files-found: error
-      #    retention-days: 14
