@@ -38,7 +38,7 @@ int main() {
 		assert(ntp_sync_start("fixture-net", "", host, 0, 0) == 400);
 	}
 	assert(ntp_sync_start("fixture-net", "short", "pool.ntp.org", 0, 0) == 400);
-	assert(ntp_sync_start("fixture-net", "", "pool.ntp.org", 2, 0) == 400);
+	assert(ntp_sync_start("fixture-net", "", "pool.ntp.org", 13, 0) == 400);
 	assert(WiFi.station_begins == 0);
 	uint32_t start = UINT32_MAX - 1000;
 	assert(ntp_sync_start("fixture-net", "", "pool.ntp.org", 0, start) == 202);
