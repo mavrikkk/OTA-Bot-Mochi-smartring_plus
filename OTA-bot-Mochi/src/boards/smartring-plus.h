@@ -25,8 +25,8 @@
  * (диагональ ~359 px < 360 px — углы не срезаются).
  * Отступы: (360 - 254) / 2 = 53 px.
  */
-#define MOCHI_PANEL_OFFSET_X 53
-#define MOCHI_PANEL_OFFSET_Y 53
+#define MOCHI_PANEL_OFFSET_X 0
+#define MOCHI_PANEL_OFFSET_Y 0
 
 #define MOCHI_OTA_MARKER   "MOCHI-OTA-v1:smartring-plus-v1:16m-v1:END"
 #define MOCHI_OTA_FILENAME "mochi-smartring-plus-v1-app.bin"
@@ -42,10 +42,10 @@
 #define LCD_BL    46  /* LEDC PWM, active HIGH */
 
 #ifndef LCD_WIDTH
-#define LCD_WIDTH  254
+#define LCD_WIDTH  360
 #endif
 #ifndef LCD_HEIGHT
-#define LCD_HEIGHT 254
+#define LCD_HEIGHT 360
 #endif
 
 /* Touch CST816 (0x15) */
