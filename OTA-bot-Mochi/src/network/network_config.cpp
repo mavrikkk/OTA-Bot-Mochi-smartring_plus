@@ -50,7 +50,7 @@ void encode(const NetworkConfig &v, uint8_t *out) {
 }
 
 bool network_config_valid(const NetworkConfig &v) {
-	if (v.zone > 1 || !text(v.ssid, sizeof(v.ssid)) || !text(v.password, sizeof(v.password)) ||
+	if (v.zone > 12 || !text(v.ssid, sizeof(v.ssid)) || !text(v.password, sizeof(v.password)) ||
 		!text(v.server, sizeof(v.server)) || !text(v.city, sizeof(v.city))) { return false; }
 	size_t p = strlen(v.password), n = strlen(v.server);
 	if ((v.enabled && !v.ssid[0]) || (!v.ssid[0] && p) || (p && p < 8) || p > 64 ||
