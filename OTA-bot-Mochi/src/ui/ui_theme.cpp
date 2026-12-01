@@ -188,8 +188,9 @@ void ui_bar(Arduino_GFX *gfx, int16_t x, int16_t y, int16_t w, int16_t h, int32_
 
 void ui_status(Arduino_GFX *gfx, int16_t y, bool good, const String &text) {
 	int16_t r = ui_s(3) < 2 ? 2 : ui_s(3);
-	gfx->fillCircle(ui_s(32), ui_s(y) + 7 * ui_text_size(1) / 2, r, good ? UI_ACCENT : UI_LINE);
-	ui_label(gfx, text, ui_s(44), ui_s(y), ui_s(168), 1, good ? UI_TEXT : UI_MUTED);
+	int16_t ox = ui_ox();
+	gfx->fillCircle(ox + ui_s(32), ui_s(y) + 7 * ui_text_size(1) / 2, r, good ? UI_ACCENT : UI_LINE);
+	ui_label(gfx, text, ox + ui_s(44), ui_s(y), ui_s(168), 1, good ? UI_TEXT : UI_MUTED);
 }
 
 /** @brief Draw a content card. @param gfx Canvas. @param y Top (design space). @param height Height (design space). */
@@ -293,12 +294,13 @@ void ui_chrome(Arduino_GFX *gfx, const char *title, bool connected, uint8_t page
  * @param hint Next action.
  */
 void ui_empty(Arduino_GFX *gfx, const char *title, const char *hint) {
+	int16_t ox = ui_ox();
 	ui_card(gfx, 66, 172);
-	gfx->drawRoundRect(ui_s(96), ui_s(92), ui_s(48), ui_s(38), ui_s(12), UI_ACCENT);
-	gfx->fillCircle(ui_s(109), ui_s(110), 3, UI_TEXT);
-	gfx->fillCircle(ui_s(131), ui_s(110), 3, UI_TEXT);
-	ui_label(gfx, title, ui_s(28), ui_s(154), ui_s(184), 1, UI_TEXT);
-	ui_label(gfx, hint, ui_s(28), ui_s(181), ui_s(184), 1, UI_MUTED);
+	gfx->drawRoundRect(ox + ui_s(96), ui_s(92), ui_s(48), ui_s(38), ui_s(12), UI_ACCENT);
+	gfx->fillCircle(ox + ui_s(109), ui_s(110), 3, UI_TEXT);
+	gfx->fillCircle(ox + ui_s(131), ui_s(110), 3, UI_TEXT);
+	ui_label(gfx, title, ox + ui_s(28), ui_s(154), ui_s(184), 1, UI_TEXT);
+	ui_label(gfx, hint, ox + ui_s(28), ui_s(181), ui_s(184), 1, UI_MUTED);
 }
 
 /**
