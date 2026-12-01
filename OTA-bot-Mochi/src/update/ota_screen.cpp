@@ -21,7 +21,7 @@ char cached_url[80] = {};
 
 /** @brief Draw one bounded text line in the existing settings design space. @param text Label. @param y Design Y. @param color Ink. */
 void line(const String &text, int16_t y, uint16_t color) {
-	ui_label(canvas, text, ui_s(12), ui_s(y), ui_s(216), 1, color);
+	ui_label(canvas, text, ui_ox() + ui_s(12), ui_s(y), ui_s(216), 1, color);
 }
 
 /** @brief Draw connection instructions without scaling or tinting QR modules. @param s Session. */
@@ -71,9 +71,10 @@ void draw() {
 	bool idle = !s.receiving && !s.success && !s.error;
 	if (idle && qr_visible) { connection(s); } else { details(s); }
 	if (!s.receiving && !s.success) {
-		ui_button(canvas, ui_s(2), ui_s(232), ui_s(116), ui_s(42), tr(Text::Back));
+		int16_t ox = ui_ox();
+		ui_button(canvas, ox + ui_s(2), ui_s(232), ui_s(116), ui_s(42), tr(Text::Back));
 		if (idle && qr_ready) {
-			ui_button(canvas, ui_s(122), ui_s(232), ui_s(116), ui_s(42),
+			ui_button(canvas, ox + ui_s(122), ui_s(232), ui_s(116), ui_s(42),
 				tr(qr_visible ? Text::OtaDetails : (s.lan ? Text::WebQr : Text::OtaQr)));
 		}
 	}
@@ -100,7 +101,7 @@ void ota_screen_poll(uint32_t now) {
 	bool tap = touch_take_tap(x, y);
 	bool receiving = ota_status().receiving;
 	if (tap && y >= ui_s(232) && !receiving && !ota_status().success) {
-		if (x < ui_s(120)) { ota_stop(); }
+		if (x < ui_ox() + ui_s(120)) { ota_stop(); }
 		else if (qr_ready && !ota_status().error) { qr_visible = !qr_visible; drawn = now - 200; }
 	}
 	if (ota_status().active) {
