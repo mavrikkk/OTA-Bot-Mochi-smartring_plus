@@ -30,7 +30,7 @@ inline ContextHub context_hub(UiPage page) {
 		{UiPage::DriveObd, Text::DriveObd}
 	};
 	if (page == UiPage::DriveHub) { return ContextHub{drive, 5}; }
-	return page == UiPage::Games ? ContextHub{play, 4} : ContextHub{desk, uint8_t(settings_get().phone_ios ? 6)};
+	return page == UiPage::Games ? ContextHub{play, 4} : ContextHub{desk, 6};
 }
 /** @brief Render scaled tiles and the adjacent layer's navigation hint. @param gfx Canvas. @param page Hub page. */
 inline void context_hub_draw(Arduino_GFX *gfx, UiPage page) {
