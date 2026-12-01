@@ -116,7 +116,7 @@ static void routes() {
 	s.headers["X-Mochi-Token"] = token;
 	for (const char *route : {"GET /network", "GET /locations"}) { invoke(s, route); assert(s.code == 200); }
 	assert(std::string(s.body.c_str()).find("fixture-secret") == std::string::npos);
-	form(s); s.arguments["zone"] = "2"; invoke(s, "POST /network"); assert(s.code == 400);
+	form(s); s.arguments["zone"] = "13"; invoke(s, "POST /network"); assert(s.code == 400);
 	form(s); s.arguments["latitude"] = "nan"; invoke(s, "POST /network"); assert(s.code == 400);
 	form(s); s.arguments["ssid"] = "changed-network"; invoke(s, "POST /network"); assert(s.code == 400);
 	form(s); s.arguments["password_mode"] = "open"; s.arguments["password"] = "not-empty";
