@@ -44,10 +44,9 @@ void save_from_menu() {
 	save_glow_state = save_glow::Supported && !save_failed ? SaveGlow::Pending : SaveGlow::Idle;
 }
 
-enum MenuTab : uint8_t { TAB_LOOK, TAB_LIGHT, TAB_FACES, TAB_MOTION, TAB_AUDIO, TAB_DRIVE, TAB_SYSTEM, TAB_COUNT };
+enum MenuTab : uint8_t { TAB_LOOK, TAB_LIGHT, TAB_FACES, TAB_MOTION, TAB_AUDIO, TAB_SYSTEM, TAB_COUNT };
 enum SystemRow : uint8_t {
-	SYS_LANGUAGE, SYS_FONT, SYS_DASHBOARD = 1 + AMOLED_MENU, SYS_ROUTE, SYS_PHONE,
-	SYS_UPDATE, SYS_WEB, SYS_DIAGNOSTICS, SYS_SD
+	SYS_LANGUAGE, SYS_FONT, SYS_UPDATE = 1 + AMOLED_MENU, SYS_WEB, SYS_DIAGNOSTICS, SYS_SD
 };
 
 /** SD sounds only appears on the board with an SD slot and codec. */
@@ -83,9 +82,9 @@ void save_band(Arduino_GFX *gfx, const char *right);
 
 /** @brief Number of rows in the current panel. */
 uint8_t row_count() {
-	static const uint8_t counts[] = {3, 9, 6, 5, 5, 7, SYS_SD + HAS_SD_ROW};
-	if (tab != TAB_AUDIO) { return counts[tab]; }
-	return sound_options ? 5 : (HAS_SD_ROW ? 6 : 5);
+	static const uint8_t counts[] = {3, 8, 6, 5, 5, SYS_SD + HAS_SD_ROW};
+if (tab != TAB_AUDIO) { return counts[tab]; }
+return sound_options ? 4 : (HAS_SD_ROW ? 6 : 5);
 }
 
 }
@@ -232,8 +231,7 @@ void change_light(CompanionSettings &p, uint8_t index) {
 	if (index == 5) { p.night_start = next_hour(p.night_start, p.night_end); }
 	if (index == 6) { p.night_end = next_hour(p.night_end, p.night_start); }
 	static const uint8_t alerts[] = {5, 10, 15, 30, 60, 120}, homes[] = {0, 15, 30, 60, 120, 240};
-	if (index == 7) { p.alert_seconds = next_step(alerts, p.alert_seconds); }
-	if (index == 8) { p.home_seconds = next_step(homes, p.home_seconds); }
+	if (index == 7) { p.home_seconds = next_step(homes, p.home_seconds); }
 }
 /** @brief Format a schedule endpoint with room for the full parameter range. @param hour 24-hour value. @return HH:00. */
 String schedule_hour(uint8_t hour) {
@@ -274,21 +272,11 @@ void change_row(uint8_t index) {
 	} else if (tab == TAB_SYSTEM) {
 		if (index == SYS_LANGUAGE) { p.language = (p.language + 1) % 2; }
 		if (AMOLED_MENU && index == SYS_FONT) { p.font = ui_font::next(p.font); }
-		if (index == SYS_DASHBOARD) { p.dashboard = !p.dashboard; }
-		if (index == SYS_ROUTE) { p.route_large = !p.route_large; }
-		if (index == SYS_PHONE) { p.phone_ios = !p.phone_ios; }
-	} else if (tab == TAB_DRIVE) {
-		if (index == 0) { p.obd_scan = !p.obd_scan; }
-		if (index == 1) { p.obd_gauge = uint8_t((p.obd_gauge + 1) % OBD_GAUGES); }
-		if (index == 2) { p.obd_rpm_max = uint8_t(p.obd_rpm_max >= 120 ? 30 : p.obd_rpm_max + 5); }
-		uint8_t *slots[] = {&p.obd_slot1, &p.obd_slot2, &p.obd_slot3, &p.obd_slot4};
-		if (index >= 3 && index < 7) { uint8_t &slot = *slots[index - 3]; slot = uint8_t((slot + 1) % OBD_SLOT_CHOICES); }
 	} else if (sound_options) {
 		if (index == 0) { p.sound_faces = !p.sound_faces; }
 		if (index == 1) { p.sound_timer = !p.sound_timer; }
-		if (index == 2) { p.sound_alerts = !p.sound_alerts; }
-		if (index == 3) { p.sound_ambient = !p.sound_ambient; }
-		if (index == 4) { p.sound_charging = !p.sound_charging; }
+		if (index == 2) { p.sound_ambient = !p.sound_ambient; }
+		if (index == 3) { p.sound_charging = !p.sound_charging; }
 	} else {
 		if (index == 0) { p.sound = !p.sound; }
 		if (index == 1) { p.sound_level = p.sound_level < 5 ? 5 : (p.sound_level >= 30 ? 5 : (p.sound_level >= 25 ? 30 : p.sound_level + 5)); }
@@ -318,8 +306,7 @@ void basic_rows(Arduino_GFX *gfx, const CompanionSettings &p) {
 		row(gfx, 4, tr(Text::NightAuto), on_off(p.night_auto));
 		row(gfx, 5, tr(Text::NightStart), schedule_hour(p.night_start));
 		row(gfx, 6, tr(Text::NightEnd), schedule_hour(p.night_end));
-		row(gfx, 7, tr(Text::AlertSeconds), String(p.alert_seconds) + "S");
-		row(gfx, 8, tr(Text::HomeSeconds), p.home_seconds ? String(p.home_seconds) + "S" : String(tr(Text::Off)));
+		row(gfx, 7, tr(Text::HomeSeconds), p.home_seconds ? String(p.home_seconds) + "S" : String(tr(Text::Off)));
 	} else {
 		row(gfx, 0, tr(Text::Animation), tr_choice(3, p.animation));
 		row(gfx, 1, tr(Text::RandomMood), on_off(p.random_faces));
@@ -344,28 +331,17 @@ void extra_rows(Arduino_GFX *gfx, const CompanionSettings &p) {
 	} else if (tab == TAB_SYSTEM) {
 		row(gfx, SYS_LANGUAGE, tr(Text::Language), p.language ? "Русский" : "English");
 		if (AMOLED_MENU) { row(gfx, SYS_FONT, tr(Text::Font), ui_font::name(p.font)); }
-		row(gfx, SYS_DASHBOARD, tr(Text::Dashboard), on_off(p.dashboard));
-		row(gfx, SYS_ROUTE, tr(Text::RouteDefault), tr(p.route_large ? Text::Large : Text::Details));
-		row(gfx, SYS_PHONE, tr(Text::PhoneMode), tr(p.phone_ios ? Text::IphoneMode : Text::AndroidMode));
 		row(gfx, SYS_UPDATE, tr(Text::FirmwareUpdate), tr(Text::Open));
 		row(gfx, SYS_WEB, tr(Text::WebSettings), tr(Text::Open));
 		row(gfx, SYS_DIAGNOSTICS, tr(Text::Diagnostics), tr(Text::Open));
 #if MOCHI_HAS_SD_AUDIO
 		row(gfx, SYS_SD, tr(Text::SdFirmware), tr(Text::Open));
 #endif
-	} else if (tab == TAB_DRIVE) {
-		row(gfx, 0, tr(Text::ObdScan), on_off(p.obd_scan));
-		row(gfx, 1, tr(Text::ObdGauge), tr_choice(7, p.obd_gauge));
-		row(gfx, 2, tr(Text::ObdRpmMax), String(unsigned(p.obd_rpm_max) * 100));
-		const uint8_t slots[] = {p.obd_slot1, p.obd_slot2, p.obd_slot3, p.obd_slot4};
-		static const Text names[] = {Text::ObdSlot1, Text::ObdSlot2, Text::ObdSlot3, Text::ObdSlot4};
-		for (uint8_t i = 0; i < 4; ++i) { row(gfx, 3 + i, tr(names[i]), tr_choice(6, slots[i])); }
 	} else if (sound_options) {
 		row(gfx, 0, tr(Text::Faces), on_off(p.sound_faces));
 		row(gfx, 1, tr(Text::TimerLabel), on_off(p.sound_timer));
-		row(gfx, 2, tr(Text::CallsAlerts), on_off(p.sound_alerts));
-		row(gfx, 3, tr(Text::Ambient), on_off(p.sound_ambient));
-		row(gfx, 4, tr(Text::Charging), on_off(p.sound_charging));
+		row(gfx, 2, tr(Text::Ambient), on_off(p.sound_ambient));
+		row(gfx, 3, tr(Text::Charging), on_off(p.sound_charging));
 	} else {
 		row(gfx, 0, tr(Text::Sound), on_off(p.sound));
 		row(gfx, 1, tr(Text::Level), String(p.sound_level) + "%");
@@ -392,14 +368,14 @@ void settings_menu_draw(Arduino_GFX *gfx) {
 	painted_first = first_row;
 	const CompanionSettings &p = settings_get();
 	if (AMOLED_MENU) {
-		category_pill(gfx, tr_settings_tab(tab));
+		category_pill(gfx, tr_settings_tab(tab == TAB_SYSTEM ? 6 : tab));
 	} else {
 		int16_t ox = ui_ox();
 		ui_box(gfx, ox + ui_s(2), ui_s(52), ui_s(68), ui_s(36), UI_CARD, true);
 		ui_box(gfx, ox + ui_s(170), ui_s(52), ui_s(68), ui_s(36), UI_CARD, true);
 		ui_label(gfx, "<", ox + ui_s(30), ui_s(62), ui_s(24), 2, UI_ACCENT);
 		ui_label(gfx, ">", ox + ui_s(198), ui_s(62), ui_s(24), 2, UI_ACCENT);
-		ui_label(gfx, tr_settings_tab(tab), ox + ui_s(78), ui_s(58), ui_s(84), 1, UI_ACCENT);
+		ui_label(gfx, tr_settings_tab(tab == TAB_SYSTEM ? 6 : tab), ox + ui_s(78), ui_s(58), ui_s(84), 1, UI_ACCENT);
 		ui_label(gfx, String(tab + 1) + "/" + String(uint8_t(TAB_COUNT)), ox + ui_s(108), ui_s(74), ui_s(24), 1, UI_MUTED);
 	}
 	if (tab < 3) { basic_rows(gfx, p); } else { extra_rows(gfx, p); }
