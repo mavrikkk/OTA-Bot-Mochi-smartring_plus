@@ -381,12 +381,6 @@ void setup() {
 		screen_ready = false;
 		return;
 	}
-	ios_mode_boot = settings_get().phone_ios;
-	companion_language_init();
-	bool ble_ready = false;
-	if (ios_mode_boot) { ble_ready = ancs_begin(); }
-	else { init_chronos(); ble_ready = watch.isRunning(); }
-	if (ble_ready && !obd_begin()) { Serial.println("OBD worker unavailable"); }
 	ntp_sync_bind([](const tm &t) {
 		watch.setTime(t.tm_sec, t.tm_min, t.tm_hour, t.tm_mday, t.tm_mon + 1, t.tm_year + 1900);
 		clock_time_synced(); screens_invalidate();
@@ -402,7 +396,7 @@ void setup() {
 	weather_bind_network([] { network_weather_now(millis()); });
 	startup.begin(millis());
 	last_frame_ms = millis() - FRAME_INTERVAL_MS;
-	boot_ready = ble_ready;
+	boot_ready = true;
 	Serial.printf("UI ready, free heap: %lu bytes\n", static_cast<unsigned long>(ESP.getFreeHeap()));
 }
 
@@ -464,11 +458,6 @@ void loop() {
 	}
 	handle_power_button(watch, display, screen_ready, millis());
 	settings_usb_poll();
-	if (!ios_mode_boot) {
-		watch.loop();
-		companion_poll(watch, millis(), clock_ready());
-		music_android_poll(watch);
-	}
 	delay(1);
 	if (!screen_ready) { return; }
 	uint32_t now = millis();
@@ -490,11 +479,9 @@ void loop() {
 		apply_display_flip(flip, now);
 	}
 	handle_auto_page(now);
-	if (!ios_mode_boot && weather_sync_due(now, watch.isConnected(), watch.isSubscribed())) { watch.syncRequest(); }
 	battery_sample(now);
 	if (charging_poll(now)) { sound_request(SoundCue::Charging, now); }
 	if (charging_disconnected()) { sound_request(SoundCue::Unplugged, now); }
-	if (!ios_mode_boot) { battery_chronos_poll(watch); }
 	view_timer().tick(now);
 	break_reminder(now);
 	const auto events = ui_page_events();
