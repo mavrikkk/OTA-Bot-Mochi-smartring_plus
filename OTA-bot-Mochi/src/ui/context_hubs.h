@@ -15,10 +15,10 @@ struct ContextHub { const ContextTile *tiles; uint8_t count; };
 /** @brief Choose the visible tiles; phone tools are Android-only. @param page Desk, Games or DriveHub. @return Stable tile list. */
 inline ContextHub context_hub(UiPage page) {
 	static constexpr ContextTile desk[] = {
-		{UiPage::BigClock, Text::BigClock}, {UiPage::Overview, Text::Overview},
+		{UiPage::BigClock, Text::BigClock},
 		{UiPage::Timer, Text::TimerMenu}, {UiPage::Device, Text::Device},
 		{UiPage::AnalogClock, Text::AnalogClock}, {UiPage::Tally, Text::Tally},
-		{UiPage::Score, Text::Score}, {UiPage::Phone, Text::CompanionTitle}
+		{UiPage::Score, Text::Score}
 	};
 	static constexpr ContextTile play[] = {
 		{UiPage::Dice, Text::Dice}, {UiPage::Pong, Text::Pong}, {UiPage::Tris, Text::Tris},
@@ -30,7 +30,7 @@ inline ContextHub context_hub(UiPage page) {
 		{UiPage::DriveObd, Text::DriveObd}
 	};
 	if (page == UiPage::DriveHub) { return ContextHub{drive, 5}; }
-	return page == UiPage::Games ? ContextHub{play, 4} : ContextHub{desk, uint8_t(settings_get().phone_ios ? 7 : 8)};
+	return page == UiPage::Games ? ContextHub{play, 4} : ContextHub{desk, uint8_t(settings_get().phone_ios ? 6)};
 }
 /** @brief Render scaled tiles and the adjacent layer's navigation hint. @param gfx Canvas. @param page Hub page. */
 inline void context_hub_draw(Arduino_GFX *gfx, UiPage page) {
@@ -47,7 +47,6 @@ inline void context_hub_draw(Arduino_GFX *gfx, UiPage page) {
 			ui_label(gfx, lines.line[l], x + ui_s(15), top + l * ui_s(16), ui_s(86), 1, UI_TEXT);
 		}
 	}
-	ui_center(gfx, tr(page == UiPage::DriveHub ? Text::DriveBack2 : (page == UiPage::Games ? Text::BackDesk : Text::GamesHint)), 238, 1, UI_MUTED);
 }
 /** @brief Ignore card gaps, hidden entries and the footer hint. @param page Hub page. @param x Pixel X. @param y Pixel Y. @return Selected page or hub. */
 inline UiPage context_hub_tap(UiPage page, int16_t x, int16_t y) {
