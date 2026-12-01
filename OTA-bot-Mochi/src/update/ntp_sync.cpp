@@ -21,7 +21,7 @@ char host[64] = {};
 uint8_t local_zone = 0;
 /** @brief Check bounded strings before touching radio state. */
 bool valid(const char *ssid, const char *password, const char *server, uint8_t zone) {
-	if (!ssid || !password || !server || !strlen(ssid) || strlen(ssid) > 32 || zone > 1) { return false; }
+	if (!ssid || !password || !server || !strlen(ssid) || strlen(ssid) > 32 || zone > 12) { return false; }
 	size_t p = strlen(password), n = strlen(server);
 	if ((p && p < 8) || p > 64 || !n || n > 63 || server[0] == '.' || server[n - 1] == '.') { return false; }
 	for (const char *c = ssid; *c; ++c) { if (uint8_t(*c) < 32 || *c == 127) { return false; } }
@@ -67,7 +67,13 @@ void finish() {
 		status = "invalid_time"; return;
 	}
 	tm local{}; utc_time(epoch, local);
-	if (local_zone) { epoch += summer(local) ? 7200 : 3600; utc_time(epoch, local); }
+	if (local_zone == 1) {
+		epoch += summer(local) ? 7200 : 3600;
+		utc_time(epoch, local);
+	} else if (local_zone >= 2 && local_zone <= 12) {
+		epoch += int32_t(local_zone) * 3600;
+		utc_time(epoch, local);
+	}
 	apply_clock(local); status = "synced";
 }
 }
