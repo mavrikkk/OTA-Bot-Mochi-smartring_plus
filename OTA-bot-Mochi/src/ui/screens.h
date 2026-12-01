@@ -27,7 +27,13 @@ inline UiPage screens_parent(UiPage page) {
 /** @brief Swipe the main carousel, not all contextual tools. @param page Page. @param step Direction. @return Page. */
 inline UiPage screens_swipe(UiPage page, int8_t step) {
 	if (!step) { return page; }
-	return static_cast<UiPage>((int(screens_parent(page)) + (step > 0 ? 1 : -1) + SCREENS_PRIMARY) % SCREENS_PRIMARY);
+	static constexpr UiPage carousel[] = {UiPage::Eyes, UiPage::Clock, UiPage::Weather, UiPage::Settings};
+	UiPage parent = screens_parent(page);
+	int idx = 0;
+	for (int i = 0; i < 4; ++i) {
+		if (carousel[i] == parent) { idx = i; break; }
+	}
+	return carousel[(idx + (step > 0 ? 1 : -1) + 4) % 4];
 }
 /** @brief Dispatch short parked-use utility taps. @param page Page. @param x X. @param y Y. @param now Time. @return Target. */
 UiPage screens_tap(UiPage page, int16_t x, int16_t y, uint32_t now);
