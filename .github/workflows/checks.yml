@@ -24,11 +24,28 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Native regression tests
+        id: native
+        continue-on-error: true
         run: bash scripts/test-host.sh
       - name: Release packaging tests
+        id: release_pkg
+        continue-on-error: true
         run: python3 tests/release_package_test.py
       - name: Shared build pin tests
+        id: build_pins
+        continue-on-error: true
         run: python3 tests/build_versions_test.py
+      - name: Fail if any host check failed
+        if: always()
+        run: |
+          failed=()
+          [[ "${{ steps.native.outcome }}" != "success" ]] && failed+=("Native regression tests")
+          [[ "${{ steps.release_pkg.outcome }}" != "success" ]] && failed+=("Release packaging tests")
+          [[ "${{ steps.build_pins.outcome }}" != "success" ]] && failed+=("Shared build pin tests")
+          if [ ${#failed[@]} -gt 0 ]; then
+            printf '::error::Failed host checks: %s\n' "${failed[*]}"
+            exit 1
+          fi
 
   firmware:
     needs: host
