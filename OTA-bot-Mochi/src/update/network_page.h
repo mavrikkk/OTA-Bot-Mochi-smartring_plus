@@ -17,7 +17,7 @@ static const char NETWORK_FORM[] = R"FORM(
 <label id="netPasswordLabel" for="netPassword"></label><input id="netPassword" type="password" maxlength="64" autocomplete="new-password">
 <p id="netPrivacy" class="note"></p>
 <label id="netServerLabel" for="netServer"></label><input id="netServer" maxlength="63" value="pool.ntp.org" required autocomplete="off">
-<label id="netZoneLabel" for="netZone"></label><select id="netZone"><option value="0">UTC</option><option value="1">Europe/Rome</option></select>
+<label id="netZoneLabel" for="netZone"></label><select id="netZone"><option value="0">UTC</option><option value="1">Europe/Rome (UTC+1/+2)</option><option value="2">Калининград (UTC+2)</option><option value="3">Москва / Волгоград (UTC+3)</option><option value="4">Самара (UTC+4)</option><option value="5">Екатеринбург (UTC+5)</option><option value="6">Омск (UTC+6)</option><option value="7">Красноярск (UTC+7)</option><option value="8">Иркутск (UTC+8)</option><option value="9">Якутск (UTC+9)</option><option value="10">Владивосток (UTC+10)</option><option value="11">Магадан (UTC+11)</option><option value="12">Камчатка (UTC+12)</option></select>
 <label class="toggle"><input id="netWeather" type="checkbox"><span id="netWeatherLabel"></span></label>
 <p><span id="netCityLabel"></span> <strong id="netCity"></strong></p>
 <div class="tools"><button id="netSave" type="submit"></button><button id="netReload" type="button"></button><button id="netForget" type="button"></button></div>
@@ -34,23 +34,23 @@ static const char NETWORK_FORM[] = R"FORM(
 )FORM";
 static const char NETWORK_SCRIPT[] = R"JS(
 const nw=it?{
- netTitle:'Wi-Fi, ora e meteo',netNote:'Salva la rete per riconnettere Mochi all’avvio. La configurazione Wi-Fi si apre solo dalle impostazioni. La pagina impostazioni resta aperta solo per questa sessione.',
- netEnabledLabel:'Connessione automatica al Wi-Fi',netSsidLabel:'Nome della rete (2,4 GHz)',netModeLabel:'Password della rete',
- modes:['Mantieni la password salvata','Imposta una nuova password','Rete aperta, senza password'],netPasswordLabel:'Nuova password Wi-Fi',
- netPrivacy:'SSID e password vengono salvati sulla scheda, in memoria non cifrata. La password non viene mostrata nel browser né inviata al servizio meteo.',
- netServerLabel:'Server NTP automatico',netZoneLabel:'Fuso orario dell’orologio',netWeatherLabel:'Aggiorna il meteo via Internet ogni 15 minuti',
- netCityLabel:'Città salvata:',none:'Nessuna città selezionata',netSave:'Salva rete, ora e meteo',netReload:'Ricarica rete',netForget:'Dimentica rete',
- cityQueryLabel:'Cerca la città per il meteo',cityNote:'Prima salva il Wi-Fi e attendi la connessione e l’ora NTP. Cerca per nome (anche “Roma, Italia”), scegli un risultato e salva di nuovo.',
- cityFind:'Cerca città',cityChoiceLabel:'Risultati: scegli la città, poi salva',choose:'Scegli una città…',empty:'Nessuna città trovata. Prova un nome più preciso.',
- sync:'Sincronizza ora',weatherRefresh:'Aggiorna meteo',saved:'Rete salvata. Mochi aggiorna la connessione; se il browser perde il collegamento, scansiona di nuovo il QR sul display.',
- invalid:'Controlla nome rete, modalità password, server NTP e città selezionata.',storage:'Salvataggio non riuscito. La rete precedente è rimasta intatta; reinserisci la nuova password e riprova.',
- failed:'Collegamento perso o sessione scaduta. Apri Impostazioni Wi-Fi sul display e scansiona il nuovo QR.',
- conflict:'La configurazione è cambiata. Premi Ricarica rete prima di salvare.',changed:'Modifiche alla rete non salvate.',discard:'Scartare le modifiche alla rete?',
- forget:'Dimenticare la rete e disattivare ora e meteo automatici? Le altre impostazioni resteranno intatte.',
- forgotten:'Rete dimenticata. La riconnessione automatica è disattivata.',busy:'Attendi che Mochi sia connesso e che l’operazione in corso termini, poi riprova.',
- queued:'Aggiornamento richiesto.',limited:'Attendi almeno 30 secondi tra gli aggiornamenti.',searching:'Ricerca della città…',selected:'Città selezionata. Premi Salva rete, ora e meteo.',
- scan:'Scansiona il QR sul display di Mochi per autorizzare questa pagina.',time:'Ora',weather:'Meteo',
- states:{unconfigured:'Rete non configurata',disabled:'Wi-Fi automatico disattivato',updating:'Applicazione della nuova rete…',connecting:'Connessione al Wi-Fi…',connected:'Connesso',offline:'Rete non disponibile; nuovo tentativo automatico',wifi_failed:'Wi-Fi non disponibile',idle:'In attesa',querying:'Richiesta NTP…',synced:'Sincronizzata',timeout:'Tempo scaduto; riproverà',invalid_time:'Ora non valida; riproverà',cancelled:'Annullata',ready:'Aggiornato',loading:'Aggiornamento…',failed:'Aggiornamento fallito; dati precedenti mantenuti',unavailable:'Servizio non disponibile'}
+ netTitle:'Wi-Fi, время и погода',netNote:'Сохраните сеть, чтобы Mochi подключался при запуске. Настройка Wi-Fi открывается только из меню настроек. Эта страница доступна только в текущей сессии.',
+ netEnabledLabel:'Автоподключение к Wi-Fi',netSsidLabel:'Имя сети (2,4 ГГц)',netModeLabel:'Пароль сети',
+ modes:['Оставить сохранённый пароль','Задать новый пароль','Открытая сеть без пароля'],netPasswordLabel:'Новый пароль Wi-Fi',
+ netPrivacy:'SSID и пароль сохраняются в памяти платы без шифрования. Пароль не показывается в браузере и не передаётся в сервис погоды.',
+ netServerLabel:'NTP-сервер',netZoneLabel:'Часовой пояс',netWeatherLabel:'Обновлять погоду по интернету каждые 15 минут',
+ netCityLabel:'Сохранённый город:',none:'Город не выбран',netSave:'Сохранить сеть, время и погоду',netReload:'Перезагрузить',netForget:'Забыть сеть',
+ cityQueryLabel:'Поиск города для погоды',cityNote:'Сначала сохраните Wi-Fi и дождитесь подключения и времени NTP. Ищите по названию (например, «Москва»), выберите вариант и снова сохраните.',
+ cityFind:'Найти город',cityChoiceLabel:'Результаты: выберите город и сохраните',choose:'Выберите город…',empty:'Город не найден. Уточните название.',
+ sync:'Синхронизировать время',weatherRefresh:'Обновить погоду',saved:'Сеть сохранена. Mochi обновляет подключение; если браузер потеряет связь, снова отсканируйте QR на дисплее.',
+ invalid:'Проверьте имя сети, режим пароля, NTP-сервер и выбранный город.',storage:'Ошибка сохранения. Прежняя сеть осталась без изменений; введите новый пароль и повторите.',
+ failed:'Связь потеряна или сессия истекла. Откройте «Настройки Wi-Fi» на дисплее и отсканируйте новый QR.',
+ conflict:'Конфигурация изменилась. Нажмите «Перезагрузить» перед сохранением.',changed:'Изменения сети не сохранены.',discard:'Отменить изменения сети?',
+ forget:'Забыть эту сеть и отключить автосинхронизацию времени и погоды? Остальные настройки сохранятся.',
+ forgotten:'Сеть забыта. Автоподключение отключено.',busy:'Дождитесь подключения Mochi и завершения текущей операции, затем повторите.',
+ queued:'Обновление запрошено.',limited:'Подождите минимум 30 секунд между обновлениями.',searching:'Поиск города…',selected:'Город выбран. Нажмите «Сохранить сеть, время и погоду».',
+ scan:'Отсканируйте QR на дисплее Mochi для авторизации.',time:'Время',weather:'Погода',
+ states:{unconfigured:'Сеть не настроена',disabled:'Авто-Wi-Fi отключён',updating:'Применение новой сети…',connecting:'Подключение к Wi-Fi…',connected:'Подключено',offline:'Сеть недоступна; повтор автоматически',wifi_failed:'Wi-Fi недоступен',idle:'Ожидание',querying:'Запрос NTP…',synced:'Синхронизировано',timeout:'Таймаут; повтор автоматически',invalid_time:'Неверное время; повтор автоматически',cancelled:'Отменено',ready:'Обновлено',loading:'Обновление…',failed:'Ошибка обновления; оставлены прежние данные',unavailable:'Сервис недоступен'}
 }:{
  netTitle:'Wi-Fi, time and weather',netNote:'Save a network to reconnect at startup. Open Wi-Fi configuration manually from Settings. This settings page is available only during this session.',
  netEnabledLabel:'Connect to Wi-Fi automatically',netSsidLabel:'Network name (2.4 GHz)',netModeLabel:'Network password',
@@ -71,12 +71,12 @@ const nw=it?{
  states:{unconfigured:'Network not configured',disabled:'Automatic Wi-Fi disabled',updating:'Applying new network…',connecting:'Connecting to Wi-Fi…',connected:'Connected',offline:'Network unavailable; retrying automatically',wifi_failed:'Wi-Fi unavailable',idle:'Waiting',querying:'Requesting NTP…',synced:'Synced',timeout:'Timed out; will retry',invalid_time:'Invalid time; will retry',cancelled:'Cancelled',ready:'Updated',loading:'Updating…',failed:'Refresh failed; previous data retained',unavailable:'Service unavailable'}
 };
 for(const id of ['netTitle','netNote','netEnabledLabel','netSsidLabel','netModeLabel','netPasswordLabel','netPrivacy','netServerLabel','netZoneLabel','netWeatherLabel','netCityLabel','netSave','netReload','netForget','cityQueryLabel','cityNote','cityFind','sync','weatherRefresh'])el(id).textContent=nw[id];
-el('cityOptions').ariaLabel=it?'Risultati città':'City results';
+el('cityOptions').ariaLabel=it?'Результаты поиска':'City results';
 for(const [index,value] of ['keep','replace','open'].entries())el('netMode').add(new Option(nw.modes[index],value));
-el('netChoiceLabel').textContent=it?'Reti Wi-Fi vicine (2,4 GHz)':'Nearby Wi-Fi networks (2.4 GHz)';
-el('netScan').textContent=it?'Cerca reti':'Find networks';
-el('netChoice').options[0].textContent=it?'Scegli una rete…':'Choose a network…';
-el('netSsidLabel').textContent=it?'Nome rete, anche nascosta':'Network name, including hidden networks';
+el('netChoiceLabel').textContent=it?'Ближайшие сети Wi-Fi (2,4 ГГц)':'Nearby Wi-Fi networks (2.4 GHz)';
+el('netScan').textContent=it?'Найти сети':'Find networks';
+el('netChoice').options[0].textContent=it?'Выберите сеть…':'Choose a network…';
+el('netSsidLabel').textContent=it?'Имя сети (включая скрытые)':'Network name, including hidden networks';
 let scanBusy=false;
 let netRevision=0,netDirty=false,netBusy=false,netLoaded=false,netOnline=false,netAlive=true,cityBusy=false,choices=[],chosen=null;
 function netControls(){
@@ -143,19 +143,19 @@ async function scanPoll(attempt=0){
   const state=await response.json();
   if(state.status==='scanning'&&attempt<16){setTimeout(()=>scanPoll(attempt+1),1000);return;}
   if(state.status!=='ready')throw Error();
-  el('netChoice').replaceChildren(new Option(it?'Scegli una rete…':'Choose a network…',''));
+  el('netChoice').replaceChildren(new Option(it?'Выберите сеть…':'Choose a network…',''));
   for(const name of state.networks)el('netChoice').add(new Option(name,name));
-  el('scanState').textContent=state.networks.length?(it?'Scegli la rete e inserisci la password, poi salva.':'Choose a network and enter its password, then save.'):(it?'Nessuna rete trovata. Riprova o inserisci il nome manualmente.':'No networks found. Retry or enter the name manually.');
- }catch{el('scanState').textContent=it?'Ricerca non riuscita. Attendi la connessione o riprova tra 15 secondi.':'Scan failed. Wait for connection or retry in 15 seconds.';}
+  el('scanState').textContent=state.networks.length?(it?'Выберите сеть, введите пароль и сохраните.':'Choose a network and enter its password, then save.'):(it?'Сети не найдены. Повторите или введите имя вручную.':'No networks found. Retry or enter the name manually.');
+ }catch{el('scanState').textContent=it?'Поиск не удался. Дождитесь подключения или повторите через 15 секунд.':'Scan failed. Wait for connection or retry in 15 seconds.';}
  scanBusy=false;netControls();
 }
 el('netScan').onclick=async()=>{
  if(scanBusy||netBusy)return;scanBusy=true;netControls();
- el('scanState').textContent=it?'Ricerca reti…':'Finding networks…';
+ el('scanState').textContent=it?'Поиск сетей…':'Finding networks…';
  try{
   const response=await request('/network/scan',{method:'POST',body:'action=scan'});
   if(response.status!==202)throw Error();scanPoll();
- }catch{scanBusy=false;netControls();el('scanState').textContent=it?'Wi-Fi occupato. Attendi e riprova.':'Wi-Fi busy. Wait and retry.';}
+ }catch{scanBusy=false;netControls();el('scanState').textContent=it?'Wi-Fi занят. Подождите и повторите.':'Wi-Fi busy. Wait and retry.';}
 };
 el('netForget').onclick=async()=>{
  if(netBusy||!confirm(nw.forget))return;netBusy=true;netControls();
