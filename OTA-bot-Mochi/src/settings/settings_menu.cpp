@@ -230,7 +230,7 @@ void change_light(CompanionSettings &p, uint8_t index) {
 	if (index == 4) { p.night_auto = !p.night_auto; }
 	if (index == 5) { p.night_start = next_hour(p.night_start, p.night_end); }
 	if (index == 6) { p.night_end = next_hour(p.night_end, p.night_start); }
-	static const uint8_t alerts[] = {5, 10, 15, 30, 60, 120}, homes[] = {0, 15, 30, 60, 120, 240};
+	static const uint8_t homes[] = {0, 15, 30, 60, 120, 240};
 	if (index == 7) { p.home_seconds = next_step(homes, p.home_seconds); }
 }
 /** @brief Format a schedule endpoint with room for the full parameter range. @param hour 24-hour value. @return HH:00. */
