@@ -26,6 +26,10 @@ int16_t ui_scale() {
 	return base < 100 ? 100 : (base > 200 ? 200 : base);
 }
 
+int16_t ui_ox() {
+	int16_t extra = LCD_WIDTH - ui_s(UI_DESIGN_W);
+	return extra > 0 ? extra / 2 : 0;
+}
 /**
  * @brief Minimal dark palette: neutral ink and surfaces, the eye color only as accent.
  *
