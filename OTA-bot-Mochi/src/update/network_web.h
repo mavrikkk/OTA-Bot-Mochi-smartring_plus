@@ -50,7 +50,7 @@ inline bool candidate(WebServer &s, NetworkConfig &next) {
 		if (!s.hasArg(key)) { return false; }
 	}
 	if (!integer(s.arg("enabled"), 0, 1, enabled) || !integer(s.arg("weather"), 0, 1, weather) ||
-		!integer(s.arg("zone"), 0, 1, zone) || !integer(s.arg("latitude"), -90000000, 90000000, next.latitude) ||
+		!integer(s.arg("zone"), 0, 12, zone) || !integer(s.arg("latitude"), -90000000, 90000000, next.latitude) ||
 		!integer(s.arg("longitude"), -180000000, 180000000, next.longitude) ||
 		!copy(s, "ssid", next.ssid, sizeof(next.ssid)) || !copy(s, "server", next.server, sizeof(next.server)) ||
 		!copy(s, "city", next.city, sizeof(next.city)) || !s.hasArg("password")) { return false; }
