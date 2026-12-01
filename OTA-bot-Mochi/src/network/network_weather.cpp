@@ -46,7 +46,7 @@ void fetch(const WeatherJob &job, WeatherReply &reply) {
 	if (job.search) {
 		char encoded[193]; query_value(job.query, encoded);
 		snprintf(url, sizeof(url), "https://geocoding-api.open-meteo.com/v1/search?name=%s&count=5&language=%s&format=json",
-			encoded, job.italian ? "it" : "en");
+			encoded, job.italian ? "ru" : "en");
 	} else {
 		snprintf(url, sizeof(url), "https://api.open-meteo.com/v1/forecast?latitude=%.6f&longitude=%.6f"
 			"&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,weather_code"
