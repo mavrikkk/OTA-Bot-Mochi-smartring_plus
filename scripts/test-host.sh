@@ -4,6 +4,7 @@ set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 output="$(mktemp -d)"
 trap 'rm -rf "$output"' EXIT
+failed_tests=()
 runtime=(
 	"$root/OTA-bot-Mochi/src/bus/i2c_bus.cpp"
 	"$root/OTA-bot-Mochi/src/sound/es8311_output.cpp"
@@ -53,8 +54,16 @@ build_test() {
 		companion+=("$root/tests/stubs/backlight_activity.cpp")
 	fi
 	# Frozen native rasters require separate multiply/add rounding even on FMA hosts.
-	g++ -std=c++17 -Wall -Wextra -Werror -ffp-contract=off -I "$root/tests/stubs" "${board[@]}" "$@" "${network[@]}" "${companion[@]}" -o "$output/$name"
-	"$output/$name"
+	if ! g++ -std=c++17 -Wall -Wextra -Werror -ffp-contract=off -I "$root/tests/stubs" "${board[@]}" "$@" "${network[@]}" "${companion[@]}" -o "$output/$name"; then
+		printf '::error::[BUILD FAILED] %s\n' "$name"
+		failed_tests+=("$name (build)")
+		return 0
+	fi
+	if ! "$output/$name"; then
+		printf '::error::[TEST FAILED] %s\n' "$name"
+		failed_tests+=("$name")
+		return 0
+	fi
 }
 python3 "$root/tests/board_profiles_test.py"
 g++ -std=c++17 -Wall -Wextra -Werror -I "$root/tests/stubs" "$root/tools/export-sounds.cpp" -o "$output/export-sounds"
@@ -193,4 +202,13 @@ build_test es8311 -DMOCHI_BOARD_AMOLED_18 "$root/tests/es8311_test.cpp" \
 	"$root/OTA-bot-Mochi/src/sound/buzzer_output.cpp" \
 	"$root/OTA-bot-Mochi/src/sound/es8311_output.cpp" "$root/OTA-bot-Mochi/src/sound/sound.cpp" \
 	"$root/OTA-bot-Mochi/src/bus/i2c_bus.cpp"
+if [ ${#failed_tests[@]} -gt 0 ]; then
+	printf '\n========================================\n'
+	printf 'FAILED HOST TESTS (%d):\n' "${#failed_tests[@]}"
+	for t in "${failed_tests[@]}"; do
+		printf '  - %s\n' "$t"
+	done
+	printf '========================================\n'
+	exit 1
+fi
 printf 'All host tests passed\n'
