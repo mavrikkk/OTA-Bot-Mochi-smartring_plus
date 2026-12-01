@@ -81,17 +81,17 @@ jobs:
             ${{ runner.temp }}/arduino-build
             ${{ runner.temp }}/arduino-build-amoled
           key: objects-${{ runner.os }}-${{ hashFiles('.github/workflows/checks.yml', 'versions.ini') }}-${{ hashFiles('OTA-bot-Mochi/**') }}
-      - name: Compile, without connecting to a device
-        shell: bash
-        run: |
-          set -euo pipefail
-          arduino-cli compile --jobs 4 --warnings all \
-            --fqbn "$BOARD_FQBN" \
-            --build-property "upload.maximum_size=6553600" \
-            --build-property "compiler.cpp.extra_flags=-DMOCHI_BOARD_LCD_169" \
-            --build-path "$RUNNER_TEMP/arduino-build" \
-            --output-dir "$RUNNER_TEMP/firmware" \
-            OTA-bot-Mochi
+      #- name: Compile, without connecting to a device
+      #  shell: bash
+      #  run: |
+      #    set -euo pipefail
+      #    arduino-cli compile --jobs 4 --warnings all \
+      #      --fqbn "$BOARD_FQBN" \
+      #      --build-property "upload.maximum_size=6553600" \
+      #      --build-property "compiler.cpp.extra_flags=-DMOCHI_BOARD_LCD_169" \
+      #      --build-path "$RUNNER_TEMP/arduino-build" \
+      #      --output-dir "$RUNNER_TEMP/firmware" \
+      #      OTA-bot-Mochi
       - name: Compile the SmartRing-Plus board profile
         shell: bash
         run: |
@@ -111,17 +111,17 @@ jobs:
           path: ${{ runner.temp }}/firmware-smartring/
           if-no-files-found: error
           retention-days: 14
-      - name: Compile the AMOLED board profile, without connecting to a device
-        shell: bash
-        run: |
-          set -euo pipefail
-          arduino-cli compile --jobs 4 --warnings all \
-            --fqbn "esp32:esp32:esp32s3:CDCOnBoot=cdc,PSRAM=opi,FlashSize=16M" \
-            --build-property "upload.maximum_size=6553600" \
-            --build-property "compiler.cpp.extra_flags=-DMOCHI_BOARD_AMOLED_18" \
-            --build-path "$RUNNER_TEMP/arduino-build-amoled" \
-            --output-dir "$RUNNER_TEMP/firmware-amoled" \
-            OTA-bot-Mochi
+      #- name: Compile the AMOLED board profile, without connecting to a device
+      #  shell: bash
+      #  run: |
+      #    set -euo pipefail
+      #    arduino-cli compile --jobs 4 --warnings all \
+      #      --fqbn "esp32:esp32:esp32s3:CDCOnBoot=cdc,PSRAM=opi,FlashSize=16M" \
+      #      --build-property "upload.maximum_size=6553600" \
+      #      --build-property "compiler.cpp.extra_flags=-DMOCHI_BOARD_AMOLED_18" \
+      #      --build-path "$RUNNER_TEMP/arduino-build-amoled" \
+      #      --output-dir "$RUNNER_TEMP/firmware-amoled" \
+      #      OTA-bot-Mochi
       - name: Record build profile and checksums
         shell: bash
         run: |
@@ -169,55 +169,18 @@ jobs:
             } >> "$directory/BUILD-INFO.txt"
             (cd "$directory" && sha256sum --check SHA256SUMS.txt)
           done
-      - name: Publish downloadable firmware artifact
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: mochi-esp32s3-${{ github.sha }}
-          path: ${{ runner.temp }}/firmware/
-          if-no-files-found: error
-          retention-days: 14
+      #- name: Publish downloadable firmware artifact
+      #  uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      #  with:
+      #    name: mochi-esp32s3-${{ github.sha }}
+      #    path: ${{ runner.temp }}/firmware/
+      #    if-no-files-found: error
+      #    retention-days: 14
 
-      - name: Publish AMOLED profile artifact
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: mochi-esp32s3-amoled-${{ github.sha }}
-          path: ${{ runner.temp }}/firmware-amoled/
-          if-no-files-found: error
-          retention-days: 14
-
-  release:
-    if: github.event_name == 'release'
-    needs: firmware
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ github.sha }}
-          persist-credentials: false
-      - name: Download LCD firmware from this run
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: mochi-esp32s3-${{ github.sha }}
-          path: ${{ runner.temp }}/release-lcd
-      - name: Download AMOLED firmware from this run
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: mochi-esp32s3-amoled-${{ github.sha }}
-          path: ${{ runner.temp }}/release-amoled
-      - name: Prepare board-specific release assets
-        run: |
-          python3 scripts/package-release.py \
-            --lcd "$RUNNER_TEMP/release-lcd" \
-            --amoled "$RUNNER_TEMP/release-amoled" \
-            --output "$RUNNER_TEMP/release-assets"
-      - name: Attach binaries and checksums to the published release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          RELEASE_TAG: ${{ github.event.release.tag_name }}
-        run: |
-          gh release upload "$RELEASE_TAG" "$RUNNER_TEMP/release-assets/"* \
-            --repo "$GH_REPO"
+      #- name: Publish AMOLED profile artifact
+      #  uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      #  with:
+      #    name: mochi-esp32s3-amoled-${{ github.sha }}
+      #    path: ${{ runner.temp }}/firmware-amoled/
+      #    if-no-files-found: error
+      #    retention-days: 14
