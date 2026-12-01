@@ -341,7 +341,7 @@ void extra_rows(Arduino_GFX *gfx, const CompanionSettings &p) {
 		row(gfx, 3, tr(Text::AutoRotate), on_off(imu_orientation().enabled));
 		row(gfx, 4, tr(Text::ScreenFlip), tr(p.flipped ? Text::Flipped : Text::Normal));
 	} else if (tab == TAB_SYSTEM) {
-		row(gfx, SYS_LANGUAGE, tr(Text::Language), p.language ? "Italiano" : "English");
+		row(gfx, SYS_LANGUAGE, tr(Text::Language), p.language ? "Русский" : "English");
 		if (AMOLED_MENU) { row(gfx, SYS_FONT, tr(Text::Font), ui_font::name(p.font)); }
 		row(gfx, SYS_DASHBOARD, tr(Text::Dashboard), on_off(p.dashboard));
 		row(gfx, SYS_ROUTE, tr(Text::RouteDefault), tr(p.route_large ? Text::Large : Text::Details));
