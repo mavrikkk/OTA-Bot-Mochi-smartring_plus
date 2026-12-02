@@ -21,12 +21,12 @@ char cached_url[80] = {};
 
 /** @brief Draw one bounded text line in the existing settings design space. @param text Label. @param y Design Y. @param color Ink. */
 void line(const String &text, int16_t y, uint16_t color) {
-	ui_label(canvas, text, ui_ox() + ui_s(12), ui_s(y), ui_s(216), 1, color);
+	ui_label(canvas, text, ui_ox() + ui_s(24), ui_s(y), ui_s(192), 1, color);
 }
 
 /** @brief Draw connection instructions without scaling or tinting QR modules. @param s Session. */
 void connection(const OtaStatus &s) {
-	line(tr(s.lan ? Text::WebScan : Text::OtaScan), 32, UI_MUTED);
+	line(tr(s.lan ? Text::WebScan : Text::OtaScan), 38, UI_MUTED);
 	int16_t side = ui_s(124);
 	ota_qr_draw(canvas, (canvas->width() - side) / 2, ui_s(52), side);
 	line(s.ssid, 183, UI_TEXT);
@@ -67,7 +67,7 @@ void draw() {
 	if (!s.active) { return; }
 	backlight_update(now, false, true);
 	canvas->fillScreen(UI_BG);
-	line(tr(s.faces ? (s.lan ? Text::WebSettings : Text::FacesWifi) : Text::FirmwareUpdate), 12, UI_TEXT);
+	line(tr(s.faces ? (s.lan ? Text::WebSettings : Text::FacesWifi) : Text::FirmwareUpdate), 22, UI_TEXT);
 	bool idle = !s.receiving && !s.success && !s.error;
 	if (idle && qr_visible) { connection(s); } else { details(s); }
 	if (!s.receiving && !s.success) {
