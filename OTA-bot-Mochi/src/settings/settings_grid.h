@@ -61,18 +61,19 @@ void grid_header(Arduino_GFX *gfx) {
 	uint8_t first = grid_count() ? uint8_t(grid_first_row * GRID_COLS + 1) : 0;
 	uint8_t last = uint8_t(first + GRID_ROWS * GRID_COLS - 1);
 	if (last > grid_count()) { last = grid_count(); }
-	ui_box(gfx, ui_s(2), ui_s(52), ui_s(236), ui_s(36), UI_CARD, true);
+	const int16_t ox = ui_ox();
+	ui_box(gfx, ox + ui_s(2), ui_s(52), ui_s(236), ui_s(36), UI_CARD, true);
 	if (filter_open) {
-		ui_label(gfx, tr(keep_one ? Text::KeepOneFace : Text::FaceLibrary), ui_s(14), ui_s(58), ui_s(146), 1, UI_ACCENT);
+		ui_label(gfx, tr(keep_one ? Text::KeepOneFace : Text::FaceLibrary), ox + ui_s(14), ui_s(58), ui_s(146), 1, UI_ACCENT);
 		ui_label(gfx, String(face_filter().count()) + "/" + String(EXPRESSION_COUNT) + " " + tr(Text::Enabled),
-			ui_s(14), ui_s(74), ui_s(146), 1, UI_MUTED);
-		ui_button(gfx, ui_s(170), ui_s(52), ui_s(68), ui_s(36), "WI-FI", true);
+			ox + ui_s(14), ui_s(74), ui_s(146), 1, UI_MUTED);
+		ui_button(gfx, ox + ui_s(170), ui_s(52), ui_s(68), ui_s(36), "WI-FI", true);
 		return;
 	}
 	ui_label(gfx, tr(favorites_open ? (favorites_edit ? Text::EditFavorites : Text::Favorites) : Text::MoodLabel),
-		ui_s(14), ui_s(66), ui_s(130), 1, UI_ACCENT);
+		ox + ui_s(14), ui_s(66), ui_s(130), 1, UI_ACCENT);
 	ui_label(gfx, String(first) + "-" + String(last) + "/" +
-		String(grid_count()), ui_s(150), ui_s(66), ui_s(76), 1, UI_MUTED);
+		String(grid_count()), ox + ui_s(150), ui_s(66), ui_s(76), 1, UI_MUTED);
 }
 /** @brief Draw an enabled checkbox or a muted excluded entry without relying on color alone. */
 void grid_entry(Arduino_GFX *gfx, uint8_t index, int16_t x, int16_t y) {
@@ -97,19 +98,20 @@ void grid_entry(Arduino_GFX *gfx, uint8_t index, int16_t x, int16_t y) {
 /** @brief Draw the expression grid overlay, replacing the tab rows. @param gfx Canvas. */
 void grid_draw(Arduino_GFX *gfx) {
 	if (grid_first_row > grid_limit()) { grid_first_row = grid_limit(); }
+	const int16_t ox = ui_ox();
 	grid_header(gfx);
-	if (!grid_count()) { ui_label(gfx, tr(Text::NoFavorites), ui_s(14), ui_s(140), ui_s(212), 1, UI_MUTED); }
+	if (!grid_count()) { ui_label(gfx, tr(Text::NoFavorites), ox + ui_s(14), ui_s(140), ui_s(212), 1, UI_MUTED); }
 	for (uint8_t cell = 0; cell < GRID_ROWS * GRID_COLS; ++cell) {
 		uint16_t index = grid_index(uint16_t(grid_first_row) * GRID_COLS + cell);
 		if (index >= EXPRESSION_COUNT) { break; }
-		int16_t x = ui_s(int16_t(GRID_X0 + (cell % GRID_COLS) * (GRID_W + 4)));
+		int16_t x = ox + ui_s(int16_t(GRID_X0 + (cell % GRID_COLS) * (GRID_W + 4)));
 		int16_t y = ui_s(int16_t(GRID_Y0 + (cell / GRID_COLS) * GRID_ROW_PX));
 		grid_entry(gfx, uint8_t(index), x, y);
 	}
 	if (grid_limit()) {
 		int16_t track = int16_t(GRID_ROWS * GRID_ROW_PX) - 2;
-		gfx->fillRoundRect(ui_s(234), ui_s(GRID_Y0), ui_s(3), ui_s(track), ui_s(1), UI_LINE);
-		gfx->fillRect(ui_s(234), ui_s(int16_t(GRID_Y0 + grid_first_row * (track - 40) / grid_limit())),
+		gfx->fillRoundRect(ox + ui_s(234), ui_s(GRID_Y0), ui_s(3), ui_s(track), ui_s(1), UI_LINE);
+		gfx->fillRect(ox + ui_s(234), ui_s(int16_t(GRID_Y0 + grid_first_row * (track - 40) / grid_limit())),
 			ui_s(3), ui_s(40), UI_ACCENT);
 	}
 	save_band(gfx, tr(Text::Back));
@@ -125,7 +127,7 @@ bool grid_cell(int16_t x, int16_t y) {
 		int16_t cell_y = ui_s(int16_t(GRID_Y0 + row * GRID_ROW_PX));
 		if (y < cell_y || y >= ui_s(int16_t(GRID_Y0 + (row + 1) * GRID_ROW_PX))) { continue; }
 		for (uint8_t col = 0; col < GRID_COLS; ++col) {
-			int16_t cell_x = ui_s(int16_t(GRID_X0 + col * (GRID_W + 4)));
+			int16_t cell_x = ui_ox() + ui_s(int16_t(GRID_X0 + col * (GRID_W + 4)));
 			if (x < cell_x || x >= cell_x + ui_s(GRID_W)) { continue; }
 			if (grid_first_row > grid_limit()) { grid_first_row = grid_limit(); }
 			uint16_t index = grid_index(uint16_t(grid_first_row + row) * GRID_COLS + col);
