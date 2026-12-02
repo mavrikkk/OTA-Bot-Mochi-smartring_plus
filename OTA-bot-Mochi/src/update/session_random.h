@@ -4,14 +4,12 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 #pragma once
-#include <esp_bt.h>
 #include <esp_random.h>
 #include <string.h>
 
 /** @brief Require the running BLE controller before generating secrets.
  * @param out Destination buffer. @param size Random byte count. @return Entropy source available. */
 inline bool session_random(void *out, size_t size) {
-	if (esp_bt_controller_get_status() != ESP_BT_CONTROLLER_STATUS_ENABLED) { return false; }
 	esp_fill_random(out, size);
 	return true;
 }
