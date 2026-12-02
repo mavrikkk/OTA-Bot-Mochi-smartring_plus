@@ -235,7 +235,7 @@ void finish() {
 bool random_hex(char (&out)[33]) {
 	uint8_t random[16];
 	static_assert(sizeof(out) == sizeof(random) * 2 + 1, "Token capacity must match entropy bytes");
-	if (!session_random(random, sizeof(random))) { return false; }
+	esp_fill_random(random, sizeof(random));
 	for (size_t i = 0; i < sizeof(random); ++i) { snprintf(out + i * 2, 3, "%02x", unsigned(random[i])); }
 	memset(random, 0, sizeof(random));
 	return true;
