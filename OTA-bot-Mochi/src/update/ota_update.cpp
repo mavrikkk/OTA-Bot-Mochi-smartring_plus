@@ -293,9 +293,9 @@ void ota_begin(uint32_t now, void (*progress)(), bool faces) {
 	snprintf(state.url, sizeof(state.url), "http://%s/#%s", state.address, token);
 	WiFi.persistent(false);
 	wifi_started = true;
-	if (!state.lan && (!WiFi.mode(network_config().enabled ? WIFI_AP_STA : WIFI_AP) || !WiFi.softAPConfig(IPAddress(192,168,4,1),
-		IPAddress(192,168,4,1), IPAddress(255,255,255,0)) ||
-		!WiFi.softAP(state.ssid, state.password, 1, false, 1))) {
+	if (!state.lan && (!WiFi.mode(WIFI_AP_STA) || !WiFi.softAPConfig(IPAddress(192,168,4,1),
+	IPAddress(192,168,4,1), IPAddress(255,255,255,0)) ||
+	!WiFi.softAP(state.ssid, state.password, 1, false, 1))) {
 		fail("Wi-Fi failed. Close and retry."); network_restore_radio(); wifi_started = false; return;
 	}
 	install_routes();
