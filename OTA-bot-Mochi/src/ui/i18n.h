@@ -92,9 +92,9 @@
 	X(BigClock, "BIG CLOCK", "БОЛЬШИЕ ЧАСЫ") \
 	X(Overview, "DESK OVERVIEW", "СВОДКА") \
 	X(Timer, "FOCUS TIMER", "ТАЙМЕР") \
-	X(Device, "DEVICE STATUS", "СТАТУС УСТРОЙСТВА") \
+	X(Device, "DEVICE STATUS", "СТАТУС УСТР.") \
 	X(Pong, "PONG", "ПОНГ") \
-	X(AnalogClock, "ANALOG CLOCK", "СТРЕЛОЧНЫЕ ЧАСЫ") \
+	X(AnalogClock, "ANALOG CLOCK", "СТРЕЛКИ") \
 	X(Tris, "TIC TAC TOE", "КРЕСТИКИ-НОЛИКИ") \
 	X(TrisTurn, "YOUR TURN / X", "ТВОЙ ХОД / X") \
 	X(TrisThinking, "MOCHI THINKS / O", "MOCHI ДУМАЕТ / O") \
