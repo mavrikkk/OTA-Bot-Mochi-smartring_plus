@@ -31,6 +31,7 @@ inline DeskCounters &desk_counters() { static DeskCounters value; return value; 
 /** @brief Draw TALLY or SCORE. @param gfx Canvas. @param page Tally or Score. */
 inline void desk_count_draw(Arduino_GFX *gfx, UiPage page) {
 	const DeskCounters &c = desk_counters();
+	const int16_t ox = ui_ox();
 	ui_card(gfx, 56, 148);
 	if (page == UiPage::Tally) {
 		ui_center(gfx, tr(Text::TallyHint), 70, 1, UI_MUTED);
@@ -39,18 +40,18 @@ inline void desk_count_draw(Arduino_GFX *gfx, UiPage page) {
 		gfx->drawFastVLine(LCD_WIDTH / 2, ui_s(70), ui_s(120), UI_LINE);
 		for (uint8_t side = 0; side < 2; ++side) {
 			int16_t x = side ? LCD_WIDTH / 2 : 0;
-			ui_label(gfx, side ? "B" : "A", x + ui_s(14), ui_s(68), ui_s(30), 1, c.last == side ? UI_ACCENT : UI_MUTED);
+			ui_label(gfx, side ? "B" : "A", side ? LCD_WIDTH / 2 + ui_s(14) : ox + ui_s(24),
+				ui_s(68), ui_s(30), 1, c.last == side ? UI_ACCENT : UI_MUTED);
 			String value(c.score[side]);
 			uint8_t size = value.length() > 2 ? 3 : 5;
 			int16_t w = int16_t(value.length() * 6 * ui_text_size(size));
 			ui_label(gfx, value, x + (LCD_WIDTH / 2 - w) / 2, ui_s(110), LCD_WIDTH / 2, size, UI_TEXT);
 		}
 	}
-	ui_button(gfx, ui_s(2), ui_s(212), ui_s(116), ui_s(40), "-1", false);
-	ui_button(gfx, ui_s(122), ui_s(212), ui_s(116), ui_s(40), tr(Text::Reset), false);
+	ui_button(gfx, ox + ui_s(2), ui_s(212), ui_s(116), ui_s(40), "-1", false);
+	ui_button(gfx, ox + ui_s(122), ui_s(212), ui_s(116), ui_s(40), tr(Text::Reset), false);
 }
 
-/** @brief Handle one tap. @param page Tally or Score. @param x Pixel X. @param y Pixel Y. @return Changed. */
 inline bool desk_count_tap(UiPage page, int16_t x, int16_t y) {
 	DeskCounters &c = desk_counters();
 	if (y >= ui_s(56) && y < ui_s(204)) {
@@ -59,7 +60,7 @@ inline bool desk_count_tap(UiPage page, int16_t x, int16_t y) {
 		return true;
 	}
 	if (y < ui_s(212) || y >= ui_s(252)) { return false; }
-	if (x >= ui_s(122)) { c.reset(page); return true; }
+	if (x >= ui_ox() + ui_s(122)) { c.reset(page); return true; }
 	DeskCounters::add(page == UiPage::Tally ? c.tally : c.score[c.last], -1);
 	return true;
 }
