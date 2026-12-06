@@ -21,12 +21,13 @@ inline void start(WebServer &s) {
 	if (!network_web::form(s, 1) || !(s.arg("action") == "scan")) {
 		s.send(400, "application/json", "{\"error\":\"Invalid form\"}"); return;
 	}
-	if (running || (network_config().enabled && !network_connected()) || ntp_sync_busy()) {
+	if (running || ntp_sync_busy()) {
 		s.send(409, "application/json", "{\"error\":\"Wi-Fi busy\"}"); return;
 	}
 	if (attempted && uint32_t(millis() - started) < 15000) {
 		s.send(429, "application/json", "{\"error\":\"Wait before scanning again\"}"); return;
 	}
+	if (WiFi.getMode() == WIFI_AP) { WiFi.mode(WIFI_AP_STA); }
 	WiFi.scanDelete();
 	int result = WiFi.scanNetworks(true, false, false, 120);
 	started = millis(); attempted = true; running = result == WIFI_SCAN_RUNNING;
