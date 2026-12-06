@@ -33,11 +33,11 @@ namespace {
 UiPage last_drive_tool = UiPage::DriveHub;	/**< Session-only target of a tap on the Drive home. */
 /** @brief Draw a bounded action button. @param gfx Canvas. @param x Left (design). @param y Top (design). @param w Width (design). @param label Text. @param h Height (design). @param accent Accent fill for primary actions. */
 void button(Arduino_GFX *gfx, int16_t x, int16_t y, int16_t w, const char *label, int16_t h = 30, bool accent = false) {
-	ui_button(gfx, ui_s(x), ui_s(y), ui_s(w), ui_s(h), label, accent);
+	ui_button(gfx, ui_ox() + ui_s(x), ui_s(y), ui_s(w), ui_s(h), label, accent);
 }
 /** @brief Return valid or waiting time. @param watch Clock. @return HH:MM. */
 String time_text(ChronosESP32 &watch) {
-	return clock_ready() ? watch.getHourZ() + watch.getTime(":%M") : "--:--";
+	return clock_ready() ? watch.getTime("%H:%M") : "--:--";
 }
 /**
  * @brief Geometry of the timer's reset/mode button row.
@@ -58,7 +58,7 @@ void large_clock(Arduino_GFX *gfx, ChronosESP32 &watch) {
 	if (clock_ready()) {
 		// Thin seconds sweep under the digits instead of a second text line.
 		ui_bar(gfx, ui_s(40), ui_s(152), LCD_WIDTH - 2 * ui_s(40), ui_s(4), watch.getTime("%S").toInt() * 1000L / 59, UI_ACCENT);
-		ui_center(gfx, watch.getTime("%d / %m / %Y") + " " + watch.getAmPmC(), 172, 1, UI_TEXT);
+		ui_center(gfx, watch.getTime("%d / %m / %Y"), 172, 1, UI_TEXT);
 		return;
 	}
 	ui_center(gfx, tr(settings_get().phone_ios ? Text::IosTimeHint : Text::OpenSync), 162, 1, UI_ACCENT);
@@ -93,8 +93,8 @@ void timer_screen(Arduino_GFX *gfx) {
 	if (!watch) {	// Countdown share left in the current phase.
 		uint32_t total = timer.resting ? 300000 : timer.length();
 		if (timer.mode == DeskTimer::CUSTOM && !timer.running) {	// Paused custom timer: side taps set minutes.
-			ui_label(gfx, "-", ui_s(24), ui_s(92), ui_s(20), 3, UI_ACCENT);
-			ui_label(gfx, "+", LCD_WIDTH - ui_s(42), ui_s(92), ui_s(20), 3, UI_ACCENT);
+			ui_label(gfx, "-", ui_ox() + ui_s(24), ui_s(92), ui_s(20), 3, UI_ACCENT);
+			ui_label(gfx, "+", LCD_WIDTH - ui_ox() - ui_s(42), ui_s(92), ui_s(20), 3, UI_ACCENT);
 		}
 		ui_bar(gfx, ui_s(28), ui_s(132), LCD_WIDTH - 2 * ui_s(28), ui_s(5), int32_t(uint64_t(timer.remaining) * 1000 / total), UI_ACCENT);
 	}
@@ -118,8 +118,8 @@ void device(Arduino_GFX *gfx, const UiSnapshot &data) {
 	uint8_t charge = battery_percent();
 	ui_status(gfx, 180, charge != BATTERY_UNAVAILABLE, tr(Text::BatteryPrefix) +
 		(charge == BATTERY_UNAVAILABLE ? tr(Text::BatteryMissing) : String(charge) + "%"));
-	if (charge != BATTERY_UNAVAILABLE) { ui_bar(gfx, ui_s(44), ui_s(196), ui_s(150), ui_s(4), charge * 10, charge < 20 ? UI_WARM : UI_ACCENT); }
-	if (charging_active()) { ui_charge_badge(gfx, ui_s(206), ui_s(176)); }
+	if (charge != BATTERY_UNAVAILABLE) { ui_bar(gfx, ui_ox() + ui_s(44), ui_s(196), ui_s(150), ui_s(4), charge * 10, charge < 20 ? UI_WARM : UI_ACCENT); }
+	if (charging_active()) { ui_charge_badge(gfx, ui_ox() + ui_s(206), ui_s(176)); }
 }
 }
 
@@ -203,7 +203,7 @@ UiPage screens_tap(UiPage page, int16_t x, int16_t y, uint32_t now) {
 		if (side && view_timer().adjust(x < LCD_WIDTH / 3 ? -1 : 1, now)) { screens_invalidate(); }
 		else if (y >= ui_s(56) && y < ui_s(208)) { view_timer().toggle(now); screens_invalidate(); }
 		if (y >= ui_s(208) && y < ui_s(262)) {
-			int16_t split = ui_s(timer_row().split);
+			int16_t split = ui_ox() + ui_s(timer_row().split);
 			if (x < split) { view_timer().reset(now); }
 			else { view_timer().cycle(now); }
 			screens_invalidate();
