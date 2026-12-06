@@ -47,7 +47,6 @@ inline void desk_analog_draw(Arduino_GFX *gfx, ChronosESP32 &watch) {
 		ui_empty(gfx, tr(Text::TimeUnavailable), tr(settings_get().phone_ios ? Text::IosTimeHint : Text::OpenSync));
 		return;
 	}
-	mini_clock_draw(gfx, ui_s(120), ui_s(146), ui_s(72), seconds, UI_TEXT, UI_ACCENT);
-	ui_label(gfx, watch.getHourZ() + watch.getTime(":%M") + watch.getTime(":%S"),
-		ui_s(48), ui_s(232), ui_s(156), 2, UI_TEXT);
+	mini_clock_draw(gfx, ui_ox() + ui_s(120), ui_s(146), ui_s(72), seconds, UI_TEXT, UI_ACCENT);
+	ui_center(gfx, watch.getTime("%H:%M:%S"), 232, 2, UI_TEXT);
 }
